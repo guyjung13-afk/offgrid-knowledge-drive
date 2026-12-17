@@ -76,14 +76,10 @@ def zim_block(rng):
             if errors > 20: raise RuntimeError(f"too many unreadable entries, last: {ex}")
     return out
 def pdf_doc(m):
-    import logging; logging.getLogger("pypdf").setLevel(logging.ERROR)
     from pypdf import PdfReader
-    r = PdfReader(STAGING / m["dest"]); cs = []
-    for n, pg in enumerate(r.pages, 1):
-        try: t = pg.extract_text() or ""
-        except Exception: continue
-        cs += [("", c, n) for c in chunks(re.sub(r"-\n(?=[a-z])", "", t))]
-    return m, len(r.pages), cs
+    from pdf_sections import units
+    f = STAGING / m["dest"]; skip = re.compile(r"^(references|index|glossary|prepared by|species coordinator|contributed by|table of contents|contents|bibliography)\b", re.I)
+    return m, len(PdfReader(f).pages), [u for u in units(f) if not skip.match(u[0]) and u[1].count(". . .") + u[1].count(".....") < 4]
 
 def add(db, source, path, title, kind, cat, cs):
     """Store one document. Manuals get ids from MANUAL_ID up, so they can be replaced without touching the rest."""
@@ -158,7 +154,12 @@ def build_select():
                 db.execute(f"INSERT INTO {'fts_man' if r[8] == 'pdf' else 'fts_enc'}(rowid,title,section,body) VALUES(?,?,?,?)", (r[0], r[7], r[2], r[3]))
     for t in ("fts_man", "fts_enc"): db.execute(f"INSERT INTO {t}({t}) VALUES('optimize')")
     db.commit(); db.execute("VACUUM"); db.close()
-    for f in ("vectors.bin", "vector_ids.bin"): (OUT / f).unlink(missing_ok=True)
+    if (OUT / "vector_ids.bin").exists():  # encyclopedia vectors stay valid; only the manuals are embedded again
+        ids = array.array("I", (OUT / "vector_ids.bin").read_bytes()); raw = (OUT / "vectors.bin").read_bytes(); n_zim = sum(i < MANUAL_ID for i in ids)
+        want = [r[0] for r in sqlite3.connect(DB).execute("SELECT id FROM chunks WHERE vec=1 AND id<? ORDER BY id", (MANUAL_ID,))]
+        if list(ids[:n_zim]) == want: (OUT / "vectors.bin").write_bytes(raw[:n_zim * VB]); print("reusing", n_zim, "encyclopedia vectors")
+        else: (OUT / "vectors.bin").unlink()
+        (OUT / "vector_ids.bin").unlink()
     print("kept", n, "chunks, to embed", v, "db MB", round(DB.stat().st_size / 1e6), flush=True)
 
 def low_battery(limit=15):
