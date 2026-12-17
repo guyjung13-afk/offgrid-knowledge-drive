@@ -1,0 +1,4 @@
+[
+ {"id": "region", "title": "Texas, OK, NM, AR, LA and northern Mexico border, highways (zoom 0-10)", "source": "https://build.protomaps.com/20261216.pmtiles", "bbox": "-109.06,24.5,-88.8,37.01", "maxzoom": 10, "dest": "maps/region-z10.pmtiles"},
+ {"id": "texas", "title": "Texas street map (zoom 0-15)", "source": "https://build.protomaps.com/20261216.pmtiles", "bbox": "-106.65,25.83,-93.50,36.51", "maxzoom": 15, "dest": "maps/texas-z15.pmtiles"}
+]

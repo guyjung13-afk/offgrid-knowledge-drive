@@ -1,0 +1,98 @@
+[
+ {
+  "id": "ollama-engine",
+  "category": "software",
+  "title": "llama.cpp server, signed build shipped by Ollama 0.40.23",
+  "dest": "tools/ollama-windows-amd64.zip",
+  "publisher": "Ollama Inc. / ggml-org",
+  "source": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
+  "license": "MIT",
+  "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
+  "size": 1819531063,
+  "sha256": "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358"
+ },
+ {
+  "id": "python",
+  "category": "software",
+  "title": "Python 3.14.11 embeddable runtime",
+  "dest": "tools/python-3.14.11-embed-amd64.zip",
+  "publisher": "Python Software Foundation",
+  "source": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+  "license": "PSF-2.0",
+  "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+  "size": 12663205,
+  "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+ },
+ {
+  "id": "kiwix-tools",
+  "category": "software",
+  "title": "kiwix-serve 3.8.1",
+  "dest": "tools/kiwix-tools_win-x86_64-3.8.1.zip",
+  "publisher": "Association Kiwix",
+  "source": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-3.8.1.zip",
+  "license": "GPL-3.0-or-later",
+  "url": "https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-3.8.1.zip",
+  "size": 18301924,
+  "sha256": "fcd01ed2b93e9a68632c7863c83b9f66bf64406a66357be1df7b8b75596f3e45"
+ },
+ {
+  "id": "go-pmtiles",
+  "category": "software",
+  "title": "pmtiles 1.31.2 (build only, not on the drive)",
+  "dest": "tools/go-pmtiles_1.31.2_Windows_x86_64.zip",
+  "publisher": "Protomaps",
+  "source": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip",
+  "size": 17842310,
+  "sha256": "a658baa4d7e55020aef6ca17bd9ff9faa1582671266b36f58c52db0ac8e785a1"
+ },
+ {
+  "id": "maplibre-gl",
+  "category": "software",
+  "title": "MapLibre GL JS 6.22.0",
+  "dest": "tools/web/maplibre-gl-6.22.0.tgz",
+  "publisher": "MapLibre",
+  "source": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.22.0.tgz",
+  "license": "BSD-3-Clause",
+  "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.22.0.tgz",
+  "size": 6581152,
+  "sha256": "5657f8287ad8dfa11fb82594579788d68ed3b72448e348d047c6f97b4e1b188f"
+ },
+ {
+  "id": "pmtiles-js",
+  "category": "software",
+  "title": "PMTiles JS 4.5.0",
+  "dest": "tools/web/pmtiles-4.5.0.tgz",
+  "publisher": "Protomaps",
+  "source": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+  "license": "BSD-3-Clause",
+  "url": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+  "size": 96124,
+  "sha256": "23ae7c575578ad24cd579377d69c46550631da219e6f179997ec2cf3b8c937e5"
+ },
+ {
+  "id": "basemaps-js",
+  "category": "software",
+  "title": "Protomaps basemap style 5.7.2",
+  "dest": "tools/web/protomaps-basemaps-5.7.2.tgz",
+  "publisher": "Protomaps",
+  "source": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+  "license": "BSD-3-Clause",
+  "url": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+  "size": 59103,
+  "sha256": "2d5d41b29cdd2364f7092ad439bd9d170b4f38cbec8858cefbe84d0f98125ce6"
+ },
+ {
+  "id": "basemaps-assets",
+  "category": "software",
+  "title": "Noto Sans map fonts and map icons",
+  "dest": "tools/web/assets.tgz",
+  "publisher": "Noto Project / Protomaps",
+  "source": "https://codeload.github.com/protomaps/basemaps-assets/tar.gz/028c18f713baecad011301ff7a69acc39bcc2ae7",
+  "license": "OFL-1.1 (fonts), BSD-3-Clause (icons)",
+  "url": "https://codeload.github.com/protomaps/basemaps-assets/tar.gz/028c18f713baecad011301ff7a69acc39bcc2ae7",
+  "size": 6379327,
+  "sha256": "57e40e8c512bd8042d0a3a251f19d0d1c8523ad963c666c3c6643bada4dc92d0"
+ }
+]

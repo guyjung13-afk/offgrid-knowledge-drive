@@ -1,0 +1,8 @@
+{
+ "name": "Off-Grid Knowledge Drive",
+ "ports": {"ui": 8460, "kiwix": 8461, "chat": 8462, "embed": 8463},
+ "chat_model": "models/chat.gguf",
+ "embed_model": "models/bge-small-en-v1.5-f16.gguf",
+ "context": 6144, "threads": 4, "max_tokens": 450,
+ "passages": 5, "passage_chars": 1100, "min_similarity": 0.0
+}

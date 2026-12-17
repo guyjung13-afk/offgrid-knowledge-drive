@@ -1,0 +1,8 @@
+/staging/
+/dist/
+/reference/
+__pycache__/
+*.pyc
+.venv/
+*.log
+/private/

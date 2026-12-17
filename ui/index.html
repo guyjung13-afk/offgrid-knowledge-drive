@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off-Grid Knowledge Drive</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/ui/vendor/maplibre-gl.css"><link rel="stylesheet" href="/ui/style.css"></head>
+<body>
+<header><h1>Off-Grid Knowledge Drive</h1>
+ <nav role="tablist"><button role="tab" data-tab="ask" aria-selected="true">Ask</button><button role="tab" data-tab="library" aria-selected="false">Library</button><button role="tab" data-tab="maps" aria-selected="false">Maps</button></nav>
+ <div id="status" role="status">Starting…</div></header>
+<main>
+ <section id="ask"><div class="col">
+  <form id="askform"><label for="q">What do you need to know?</label>
+   <div class="row"><textarea id="q" rows="2" maxlength="1000" placeholder="How do I stop a deep cut from bleeding?"></textarea><button id="go">Ask</button></div></form>
+  <div id="examples"></div>
+  <div id="answer" hidden><p id="note"></p><div id="text" aria-live="polite"></div><h2>Sources on this drive</h2><ol id="sources"></ol></div>
+  <p class="fine">Answers come from the documents on this drive and can be wrong. Open the source before you act on a dose, a temperature or a plant.</p></div></section>
+ <section id="library" hidden><aside><form id="libform"><label for="lq">Search the library</label><div class="row"><input id="lq" type="search" maxlength="300"><button>Search</button></div></form><div id="hits"></div><div id="shelf"></div></aside>
+  <div class="reader"><p id="readerhint">Pick a document or article to read it here.</p><iframe id="reader" title="Document reader" hidden></iframe></div></section>
+ <section id="maps" hidden><div id="jump"></div><div id="map"></div><p id="maperr" hidden></p></section>
+</main><script type="module" src="/ui/app.js"></script></body></html>

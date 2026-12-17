@@ -1,0 +1,68 @@
+[
+ {
+  "id": "bge-small",
+  "category": "model",
+  "dest": "models/bge-small-en-v1.5-f16.gguf",
+  "publisher": "CompendiumLabs",
+  "source": "https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf",
+  "license": "MIT",
+  "url": "https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/d32f8c040ea3b516330eeb75b72bcc2d3a780ab7/bge-small-en-v1.5-f16.gguf",
+  "size": 67308128,
+  "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999"
+ },
+ {
+  "id": "qwen3-8b",
+  "category": "model",
+  "dest": "models/Qwen3-8B-Q4_K_M.gguf",
+  "publisher": "Qwen",
+  "source": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+  "size": 5027783488,
+  "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+ },
+ {
+  "id": "qwen3-14b",
+  "category": "model",
+  "dest": "models/Qwen3-14B-Q4_K_M.gguf",
+  "publisher": "Qwen",
+  "source": "https://huggingface.co/Qwen/Qwen3-14B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/530227a7d994db8eca5ab5ced2fb692b614357fd/Qwen3-14B-Q4_K_M.gguf",
+  "size": 9001752960,
+  "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0"
+ },
+ {
+  "id": "qwen3-30b-a3b",
+  "category": "model",
+  "dest": "models/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+  "publisher": "unsloth",
+  "source": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/eea7b2be5805a5f151f8847ede8e5f9a9284bf77/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+  "size": 18556686752,
+  "sha256": "6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0"
+ },
+ {
+  "id": "qwen4-35b-a3b-1",
+  "category": "model",
+  "dest": "models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "publisher": "unsloth",
+  "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "size": 20516282464,
+  "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+ },
+ {
+  "id": "qwen4-35b-a3b-2",
+  "category": "model",
+  "dest": "models/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+  "publisher": "unsloth",
+  "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+  "size": 11520258240,
+  "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+ }
+]

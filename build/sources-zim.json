@@ -1,0 +1,38 @@
+[
+ {
+  "id": "wikimed",
+  "category": "library",
+  "title": "WikiMed medical encyclopedia",
+  "dest": "library/zim/wikipedia_en_medicine_maxi_2026-10.zim",
+  "publisher": "Wikimedia contributors, packaged by Kiwix",
+  "source": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim",
+  "license": "CC BY-SA 4.0",
+  "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim",
+  "size": 1864210320,
+  "sha256": "9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6"
+ },
+ {
+  "id": "wikivoyage",
+  "category": "library",
+  "title": "Wikivoyage travel guide",
+  "dest": "library/zim/wikivoyage_en_all_maxi_2026-12.zim",
+  "publisher": "Wikimedia contributors, packaged by Kiwix",
+  "source": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim",
+  "license": "CC BY-SA 4.0",
+  "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim",
+  "size": 1081020568,
+  "sha256": "61101566fa74bef7a2e5f3d02eb0174e9b15f9fa8a9d1b6015fcb29dd72019ac"
+ },
+ {
+  "id": "post-disaster",
+  "category": "library",
+  "title": "Post Disaster Resource Library",
+  "dest": "library/zim/zimgit-post-disaster_en_2024-05.zim",
+  "publisher": "openZIM compilation",
+  "source": "https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim",
+  "license": "UNVERIFIED: EXCLUDED, contains commercial books",
+  "url": "https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim",
+  "size": 644665513,
+  "sha256": "0ba9bb358b768b94eb0d7920752fe356bf097de514ee61843f3a4da6cce174f8"
+ }
+]
