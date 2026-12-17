@@ -66,8 +66,8 @@ def build(model):
 
 def day(p): return datetime.date.fromtimestamp(p.stat().st_mtime).isoformat()
 
-def copy(to):
-    to = Path(to); files = [p for p in DIST.rglob("*") if p.is_file()]
+def copy(to, skip=()):
+    to = Path(to); files = [p for p in DIST.rglob("*") if p.is_file() and p.relative_to(DIST).parts[0] not in skip]
     need = sum(p.stat().st_size for p in files if not (to / p.relative_to(DIST)).exists())
     if shutil.disk_usage(to).free - need < 6 * 10**9: sys.exit("not enough room: would leave under 6 GB free")
     for p in sorted(files, key=lambda p: p.stat().st_size):
@@ -78,6 +78,6 @@ def copy(to):
     print("verified", len(files) - len(bad), "of", len(files)); sys.exit("\n".join(bad) if bad else 0)
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--model"); a.add_argument("--to"); a.add_argument("--draft", action="store_true", help="allow a build without vectors, for testing"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--model"); a.add_argument("--to"); a.add_argument("--skip", default="", help="comma-separated top-level names to leave for later"); a.add_argument("--draft", action="store_true", help="allow a build without vectors, for testing"); a = a.parse_args()
     if a.model: build(a.model)
-    if a.to: copy(a.to)
+    if a.to: copy(a.to, a.skip.split(","))
