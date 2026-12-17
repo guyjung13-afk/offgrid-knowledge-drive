@@ -364,19 +364,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-tyla",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Cattail",
-  "dest": "library/pdf/plants/usda-cs-tyla.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_tyla.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_tyla.pdf",
-  "size": 85272,
-  "sha256": "e9cf89a02b6eb344dcd1722f7f0dc1b1e1f70d6b28c948e93a07e80f587257ad",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-cail2",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Pecan",
@@ -390,19 +377,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-cail2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Pecan",
-  "dest": "library/pdf/plants/usda-cs-cail2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_cail2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_cail2.pdf",
-  "size": 77304,
-  "sha256": "d963fb2cdb570ae97dadc845c43bc56892198e99b8a1202f8a5194d1a023c5c4",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-prgl2",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Honey mesquite",
@@ -413,19 +387,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_prgl2.pdf",
   "size": 181458,
   "sha256": "1f82f0b28d137726f24d206bf4c60e971045d3cc9322afa75eaf05b0580c664c",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-prgl2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Honey mesquite",
-  "dest": "library/pdf/plants/usda-cs-prgl2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_prgl2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_prgl2.pdf",
-  "size": 89651,
-  "sha256": "84fe23a235d0f2bfb84c73cd3e02b5a91424f1f508370596fe7d1eb5c222dbd2",
   "fetched": "2026-12-17"
  },
  {
@@ -455,19 +416,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-sanic4",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Elderberry",
-  "dest": "library/pdf/plants/usda-cs-sanic4.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_sanic4.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_sanic4.pdf",
-  "size": 111177,
-  "sha256": "cafe12a8f085635aa8fdbec51fcbb9a28f5c27f8f282fffd857829edb614f392",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-ilvo",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Yaupon",
@@ -478,19 +426,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_ilvo.pdf",
   "size": 160451,
   "sha256": "2c04f79b037b9f68eb87279c100520fa7ca547f35192de9028a22aba68b7f8c9",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-ilvo",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Yaupon",
-  "dest": "library/pdf/plants/usda-cs-ilvo.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_ilvo.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_ilvo.pdf",
-  "size": 94714,
-  "sha256": "6f3e21e7ed62d90198a901cea29b489a944000e5b7662608d07b052815af7564",
   "fetched": "2026-12-17"
  },
  {
@@ -520,19 +455,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-moru2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Red mulberry",
-  "dest": "library/pdf/plants/usda-cs-moru2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_moru2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_moru2.pdf",
-  "size": 144302,
-  "sha256": "c5b6596dc405de784b6542675e56459d291a3295bceabfef87501ca40e8491cf",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-sala2",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Arrowhead",
@@ -543,19 +465,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_sala2.pdf",
   "size": 158377,
   "sha256": "c8da7d7c568af853a783a20db444e8b649e6891ad9017b12ce6f494ec02d243d",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-sala2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Arrowhead",
-  "dest": "library/pdf/plants/usda-cs-sala2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_sala2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_sala2.pdf",
-  "size": 277572,
-  "sha256": "d9fee0494ce8bef1a5e09e40faebb91103661562bb8bf3372d891638b208882e",
   "fetched": "2026-12-17"
  },
  {
@@ -585,19 +494,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-astr",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Pawpaw",
-  "dest": "library/pdf/plants/usda-cs-astr.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_astr.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_astr.pdf",
-  "size": 80490,
-  "sha256": "7beb4d4ef7a83f1be355975a5294393f5b8ae6eea27c87d4593cfdba5f22574d",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-pain6",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Passionflower",
@@ -608,19 +504,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_pain6.pdf",
   "size": 190893,
   "sha256": "59642af857ab45995b916c911258c824674993f11d9d6ee9a94d8afc0c9504b3",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-pain6",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Passionflower",
-  "dest": "library/pdf/plants/usda-cs-pain6.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_pain6.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_pain6.pdf",
-  "size": 121663,
-  "sha256": "14a73251b55cd51f845d79893efef5fa00d53ef6206591f2fd05e538e2f872d6",
   "fetched": "2026-12-17"
  },
  {
@@ -637,19 +520,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-assy",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Common milkweed",
-  "dest": "library/pdf/plants/usda-cs-assy.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_assy.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_assy.pdf",
-  "size": 106814,
-  "sha256": "78ddbed06b48a1276c4666a22d33eb4c9e5e2ac288c9472c31335d47d5f2bb4e",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-astu",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Butterfly milkweed",
@@ -660,19 +530,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_astu.pdf",
   "size": 200409,
   "sha256": "a97e070174e0f91eddf6088c7b76575ad7cdd10e1abc96bd15822e4ac1a7dd97",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-astu",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Butterfly milkweed",
-  "dest": "library/pdf/plants/usda-cs-astu.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_astu.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_astu.pdf",
-  "size": 108419,
-  "sha256": "6347152d9cc73cd8242ec84a7dcf55b0ce66073d6673f205a1725e24e2fea792",
   "fetched": "2026-12-17"
  },
  {
@@ -689,19 +546,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-hean3",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Sunflower",
-  "dest": "library/pdf/plants/usda-cs-hean3.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_hean3.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_hean3.pdf",
-  "size": 87287,
-  "sha256": "dd5cc6fd8e0967837c0ca661f9e7c1374cd2227a58a5017da040a34a818a68ba",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-juni",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Black walnut",
@@ -712,19 +556,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_juni.pdf",
   "size": 145367,
   "sha256": "44e295e1f47b2948d0a9e0d52d25872c2cd8666f7c50f247f7bdc1884f9cfea3",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-juni",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Black walnut",
-  "dest": "library/pdf/plants/usda-cs-juni.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_juni.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_juni.pdf",
-  "size": 167369,
-  "sha256": "5bfd2755ab4f7b5e4a9f05e5392602e046cdc427ff8b852d5ac11345c4fed7e6",
   "fetched": "2026-12-17"
  },
  {
@@ -754,19 +585,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-caam2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: American beautyberry",
-  "dest": "library/pdf/plants/usda-cs-caam2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_caam2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_caam2.pdf",
-  "size": 108870,
-  "sha256": "548c47242fd61713853135a98d07c5c20a516f8467b019ca3f0f1e04d0973689",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-acmi2",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Yarrow",
@@ -780,19 +598,6 @@
   "fetched": "2026-12-17"
  },
  {
-  "id": "usda-cs-acmi2",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Yarrow",
-  "dest": "library/pdf/plants/usda-cs-acmi2.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_acmi2.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_acmi2.pdf",
-  "size": 97402,
-  "sha256": "1c98e83b607e597b6b41f150964b524e7f3024ca897e8eb224e5a6a5eadf61a5",
-  "fetched": "2026-12-17"
- },
- {
   "id": "usda-pg-ecpu",
   "category": "plants",
   "title": "USDA PLANTS Plant Guide: Purple coneflower",
@@ -803,19 +608,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_ecpu.pdf",
   "size": 220291,
   "sha256": "7df4718544702021cf5539fe130831ccfa4e510f6b2e1d02d75aa31dc6b1a161",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-ecpu",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Purple coneflower",
-  "dest": "library/pdf/plants/usda-cs-ecpu.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_ecpu.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_ecpu.pdf",
-  "size": 121127,
-  "sha256": "01cb769a73feef689b2f7294b5c8f8cd4380295323a6b55e6d882af282e91b90",
   "fetched": "2026-12-17"
  },
  {
@@ -868,19 +660,6 @@
   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_apam.pdf",
   "size": 153106,
   "sha256": "cecf4b1faa6b5e6dd15f1e731b6257c7b05cd0a6ff30e4c9fb455737777ee887",
-  "fetched": "2026-12-17"
- },
- {
-  "id": "usda-cs-apam",
-  "category": "plants",
-  "title": "USDA PLANTS Plant Guide: Groundnut",
-  "dest": "library/pdf/plants/usda-cs-apam.pdf",
-  "publisher": "USDA NRCS",
-  "source": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_apam.pdf",
-  "license": "US Government work, public domain",
-  "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_apam.pdf",
-  "size": 77043,
-  "sha256": "f57b4226b497324420efbe0c4b954a4261d1bb4ab4247a54152aacf827fca165",
   "fetched": "2026-12-17"
  }
 ]

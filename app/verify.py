@@ -1,0 +1,72 @@
+"""Check an answer line by line against the passages it cites. Plain text matching, no model involved."""
+import re
+from retrieval import STOP
+WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())} | {"fifteen": "15", "twenty": "20", "thirty": "30", "forty": "40", "sixty": "60", "half": "1/2"}
+FILL = STOP | set("may might also make sure ensure keep get take put using used use any all very until then than more most such other have has had been being both each into onto over under after before while during if when without within between only not no never avoid don t s immediately example e g".split())
+NEG = re.compile(r"\b(not|don['’]t|never|avoid|unsafe|cannot|can['’]t|isn['’]t)\b", re.I)          # the line itself is a warning
+ORDER = re.compile(r"(?:^|[.;:!?•\n—-]\s*|\b(?:and|but|should|must|you)\s+)(?:do not|don['’]t|never|avoid|not)\s+(?!have\b|need\b)", re.I)   # the source forbids something
+CITE = re.compile(r"\[([\d,\s]+)\]")
+
+def stem(w):
+    w = re.sub(r"(ing|edly|ed|es|s|ly|ies|y|e)$", "", w) if len(w) > 4 else w.rstrip("s")
+    return w[:7]
+def stems(t): return {stem(w) for w in re.findall(r"[a-z]{3,}", t.lower()) if w not in FILL}
+def numbers(t):
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", t.lower()); t = re.sub(r"\b(" + "|".join(WORDS) + r")\b", lambda m: WORDS[m[1]], t)
+    t = t.replace("½", " 1/2").replace("¼", " 1/4").replace("¾", " 3/4")
+    return {n.rstrip(".").lstrip("0") or "0" for n in re.findall(r"\d+/\d+|\d+(?:\.\d+)?", t)}
+def sentences(t): return [s.strip() for s in re.split(r"(?<=[.!?:;])\s+|\n(?=[•\-–—(]|\d+[.)]|[A-Z])", t) if len(s.strip()) > 3]
+
+def best_window(line, passage, span=3):
+    """The few neighbouring sentences of the passage that share most words with the line. Returns (share 0..1, text)."""
+    want = stems(line); sents = sentences(passage); best = (0.0, "")
+    if not want: return 1.0, ""
+    for i in range(len(sents)):
+        for n in range(1, span + 1):
+            w = " ".join(sents[i:i + n]); share = len(want & stems(w)) / len(want)
+            if share > best[0] + 0.04 * (n > 1): best = (share, w)
+    return best
+
+def contradicts(line, passage):
+    """True if the passage says not to do the very thing the line tells the reader to do."""
+    if NEG.search(line): return False
+    mine = stems(line)
+    for m in ORDER.finditer(passage):
+        clause = re.split(r"[.;:!?•\n]|,| or | because | unless | as it | if ", passage[m.end():m.end() + 160].replace("\n", " "))[0]; words = [stem(w) for w in re.findall(r"[a-z]{3,}", " ".join(clause.split()[:7]).lower()) if w not in FILL]; theirs = set(words)
+        if len(theirs) >= 2 and words[0] in mine and len(theirs & mine) / len(theirs) >= 0.8: return True
+    return False
+
+def names(q):
+    """Two-word names in the question, like "water hemlock" or "green beans"."""
+    w = re.findall(r"[a-z]+", q.lower()); return {(stem(a), stem(b)) for a, b in zip(w, w[1:]) if len(a) > 3 and len(b) > 3 and a not in FILL and b not in FILL}
+
+def swapped_name(line, passage, q):
+    """A name from the question that the line uses but the source never does, such as water hemlock for poison hemlock."""
+    def pairs(t, gap=1): w = [stem(x) for x in re.findall(r"[a-z]+", t.lower())]; return {frozenset(p) for g in range(1, gap + 1) for p in zip(w, w[g:])}
+    return bool(({frozenset(n) for n in names(q)} & pairs(line)) - pairs(passage, 3))  # either order, up to two words apart
+
+def pieces(text):
+    """One claim per piece: split lines after each citation, keeping the list number with the first piece."""
+    for line in text.split("\n"):
+        for p in re.split(r"(?<=\])[.;]?\s+(?=[A-Z*])", line.strip()):
+            if p.strip(" ."): yield p.strip()
+
+def check(text, contexts, q="", need=0.55):
+    """contexts: {source number: passage}. Returns [{text, cites, ok, why, quote}] for every claim in the answer."""
+    out = []
+    for line in pieces(text):
+        cites = sorted({int(x) for g in CITE.findall(line) for x in g.split(",") if x.strip()}); body = re.sub(r"^\s*(\d+[.)]|[-*•])\s+", "", CITE.sub("", line)).replace("**", "").strip()
+        r = dict(text=line, cites=cites, ok=True, why="", quote="")
+        if body.endswith(":") and not cites: out.append(r | {"heading": True}); continue
+        valid = [c for c in cites if c in contexts]
+        if not valid: r.update(ok=False, why="no source cited")
+        else:
+            share, quote, src = max((best_window(body, contexts[c]) + (c,) for c in valid), key=lambda x: x[0]); joined = " ".join(contexts[c] for c in valid)
+            r.update(quote=quote[:400], quote_source=src, match=round(share, 2)); odd = numbers(body) - numbers(joined)
+            if odd: r.update(ok=False, why="number not in source: " + ", ".join(sorted(odd)))
+            elif share < need: r.update(ok=False, why="source does not say this")
+            elif swapped_name(body, joined, q): r.update(ok=False, why="source is about something else")
+            elif contradicts(body, joined): r.update(ok=False, why="source warns against this")
+        out.append(r)
+    while out and out[-1].get("heading"): out.pop()
+    return out

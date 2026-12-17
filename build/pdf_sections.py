@@ -50,7 +50,8 @@ def canning_tables(text):
         if rows: out.append((h[1], f"In a {h[2]}: " + " ".join(rows)))
     merged = {}
     for food, text in out: merged.setdefault(food.lower(), [food, []])[1].append(text)
-    return [(food, f"USDA process times for {food}.\n" + "\n".join(ts)) for food, ts in merged.values()]
+    also = lambda f: " (also called green beans, string beans or wax beans)" if f.lower().startswith("snap and") else ""
+    return [(food + also(food), f"USDA process times for {food}{also(food)}.\n" + "\n".join(ts)) for food, ts in merged.values()]
 
 def sections(path):
     pages = [page_lines(p) for p in PdfReader(path).pages]
@@ -65,7 +66,7 @@ def sections(path):
         for i, (t, bold, size) in enumerate(pg):
             if (i < 4 or i >= len(pg) - 4) and (edge[norm(t)] >= limit or re.fullmatch(r"[\divx\W]+(-\d+)?", t)): continue
             big = size >= body + 1.5
-            if (bold or big) and 3 < len(t) < 90 and not NOT_HEADING.match(t) and not t.endswith((",", ";")) and re.search(r"[A-Za-z]{3}", t):
+            if (bold or big) and 3 < len(t) < 90 and not NOT_HEADING.match(t) and not t.endswith((",", ";", ".", "—")) and re.match(r"[A-Z0-9“\"(§•]", t) and not re.match(r"DO NOT|NOT |REMEMBER", t) and re.search(r"[A-Za-z]{3}", t):
                 if last_head and not buf: head = f"{head} {t}" if len(head) < 60 else t
                 else: flush(); head = t
                 start, last_head = n, True; continue

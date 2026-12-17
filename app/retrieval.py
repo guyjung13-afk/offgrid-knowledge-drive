@@ -17,7 +17,7 @@ EXPAND = [
     (r"\bstroke\b", "cerebrovascular FAST face arm speech"), (r"\bcpr\b", "cardiopulmonary resuscitation chest compressions"), (r"\bchok(e|ing)\b", "airway obstruction abdominal thrusts"),
 ]
 # Newer first-aid doctrine replaces older advice on the same subject.
-WEIGHT = {"pdf/medical/atp-4-02-11": 1.35, "pdf/medical/fm-4-25-11": 0.85}
+WEIGHT = {"pdf/medical/atp-4-02-11": 1.2, "pdf/medical/fm-4-25-11": 0.85}
 DIMS = 384
 VB = DIMS // 8
 
@@ -100,9 +100,9 @@ class Index:
         while len(text) < chars:
             r = self.db().execute("SELECT id, page FROM chunks WHERE id=? AND doc=?", (i + 1, p["doc"])).fetchone()
             n = self.rows([r[0]]).get(r[0]) if r else None
-            if not n or (p["kind"] == "zim" and n["section"] != p["section"]) or r[0] in taken: break
+            if not n or re.sub(r" \(part .*", "", n["section"]) != re.sub(r" \(part .*", "", p["section"]) or r[0] in taken: break  # same section only
             i = r[0]; taken.add(i); text += "\n" + n["text"]
-        return text[:chars]
+        return text[:max(chars, len(p["text"]))]
 
     def search(self, q, vec=None, final=5, per_doc=2, chars=0):
         """Fused search. Returns (passages, best_similarity). With chars, each passage also gets "context": itself plus what follows."""

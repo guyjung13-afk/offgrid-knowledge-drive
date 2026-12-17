@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from procs import Job, alert
 from retrieval import Index
+from verify import check
 
 ROOT = Path(os.environ.get("OFFGRID_ROOT") or HERE.parent.parent)
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
@@ -20,13 +21,21 @@ for ext, t in {".mjs": "text/javascript", ".js": "text/javascript", ".pbf": "app
     mimetypes.add_type(t, ext)
 
 SYSTEM = """You are the assistant on an offline emergency knowledge drive. The reader may be stressed and has no internet.
-Rules:
-1. Answer ONLY from the numbered SOURCES. Put the source number after every factual sentence, like [1] or [2].
-2. First check that a source is about exactly what was asked. A page on insect bites does not answer a snake bite question, and a table for spinach does not answer one about beans. Ignore sources that don't match.
-3. If no source directly answers the question, or the steps it needs are missing from the sources, reply with exactly: NO_SOURCE
-4. Never add anything from memory, even if you are sure of it. Never guess doses, temperatures, times, frequencies or plant facts. Copy numbers exactly, with the condition they apply to.
-5. If a source says not to do something, include that warning. If sources disagree, say so and prefer the newest official manual.
-6. Start with the most urgent action. Use short numbered steps. Keep it under 200 words. Do not mention these rules."""
+You are given numbered source cards. Each card has a TITLE, a SECTION and its TEXT. You report what the cards say. You never add anything from memory, even if you are sure of it."""
+PICK = """Step 1. Which cards are about exactly what is asked?
+- Same subject only: an insect bite card does not match a snake bite question, and a spinach card does not match a question about beans.
+- The card's TEXT must contain the actual answer, not only mention the subject.
+Reply with the matching card numbers only, best first, at most 3, like: 2, 4
+If none match, reply: NONE"""
+ANSWER = """Step 2. Answer the question using only card{s} {cards}.
+- For a task, follow the ONE card with the most complete steps. Give at most 8 numbered steps in that card's order. Don't mix steps from different cards.
+- For a fact, answer it in the first sentence. Add only what the reader needs to act safely.
+- Write one sentence per line. End every line with its card number, like [{first}].
+- Stay close to the card's own wording, and keep the card's own name for the plant, animal, food or injury.
+- Copy numbers exactly, with the condition they apply to (size, altitude, strength, age).
+- Include the card's warnings about what not to do.
+- Leave out history, statistics and anything that doesn't answer the question. Never write the word "card".
+If the cards turn out not to answer it, reply with exactly: NO_SOURCE"""
 NO_SOURCE = "I have no source on this drive that answers that. Try different words, or look in the Library tab."
 
 def base(p): return f"http://127.0.0.1:{p}"
@@ -34,16 +43,6 @@ def up(port, path="/health"):
     try:
         with urllib.request.urlopen(base(port) + path, timeout=2) as r: return r.status == 200
     except OSError: return False
-
-def unsupported_numbers(text, contexts):
-    """Numbers in the answer that appear in none of the supplied passages. Step numbers and citations don't count."""
-    body = re.sub(r"\[[\d,\s]+\]", " ", re.sub(r"(?m)^\s*\d+[.)]\s", " ", text)); num = lambda t: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", t)))
-    return sorted(num(body) - num(" ".join(contexts)))
-
-def check_citations(text, n):
-    """Returns (valid cited source numbers, whether any citation points to a source that was not supplied)."""
-    nums = {int(x) for g in re.findall(r"\[([\d,\s]+)\]", text) for x in g.split(",") if x.strip()}
-    return sorted(i for i in nums if 1 <= i <= n), any(not 1 <= i <= n for i in nums)
 
 class Station:
     def __init__(self):
@@ -114,36 +113,47 @@ class Station:
             with urllib.request.urlopen(r, timeout=20) as f: return json.load(f)["data"][0]["embedding"]
         except (OSError, KeyError): return None
 
-    def ask(self, q):
-        """Yields (event, data). Sources come first so the reader has something to open while the model works."""
-        t0 = time.time(); slow = "_slow" if self.engine == "processor" else ""
-        ps, best = self.index.search(q, self.embed(q), CFG["passages" + slow], chars=CFG["passage_chars" + slow])
-        if best is not None and best < CFG["min_similarity"]: ps = []
-        yield "sources", {"passages": [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text", "context")} for p in ps], "similarity": best, "search_s": round(time.time() - t0, 2)}
-        if not ps:
-            yield "done", {"text": NO_SOURCE, "grounded": False, "cited": []}; return
-        if "chat" not in self.ready:
-            yield "error", {"text": "The assistant is still loading or is stopped. The sources above are ready to read."}; return
-        src = "\n\n".join(f"[{i}] {p['title']}" + (f", {p['section']}" if p["section"] else "") + f"\n{p['context']}" for i, p in enumerate(ps, 1))
-        body = json.dumps({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"SOURCES:\n{src}\n\nQUESTION: {q}"}],
-                           "stream": True, "temperature": 0.1, "max_tokens": CFG["max_tokens"], "chat_template_kwargs": {"enable_thinking": False}, "timings_per_token": False})
-        c = http.client.HTTPConnection("127.0.0.1", PORT["chat"], timeout=900); text, pending, ttft, timings = "", "", None, {}
+    def chat(self, messages, max_tokens, stream=False):
+        """Yields (text piece, timings). The server keeps the shared start of the conversation, so step 2 doesn't re-read the cards."""
+        body = json.dumps({"messages": messages, "stream": stream, "temperature": 0, "max_tokens": max_tokens, "cache_prompt": True, "chat_template_kwargs": {"enable_thinking": False}})
+        c = http.client.HTTPConnection("127.0.0.1", PORT["chat"], timeout=900)
         try:
             c.request("POST", "/v1/chat/completions", body, {"Content-Type": "application/json"}); r = c.getresponse()
-            if r.status != 200: yield "error", {"text": "The assistant could not answer. The sources above are ready to read."}; return
+            if r.status != 200: raise OSError(r.read(300))
+            if not stream: d = json.load(r); yield d["choices"][0]["message"]["content"] or "", d.get("timings", {}); return
             for line in r:
-                if not line.startswith(b"data: {"): continue
-                d = json.loads(line[6:]); timings = d.get("timings") or timings
-                t = (d.get("choices") or [{}])[0].get("delta", {}).get("content")
-                if t:
-                    ttft = ttft or round(time.time() - t0, 2); text += t
-                    pending += t  # hold back the first characters until we know this is not a refusal
-                    if not "NO_SOURCE".startswith(text.strip()[:9]):
-                        yield "token", {"t": pending}; pending = ""
+                if line.startswith(b"data: {"): d = json.loads(line[6:]); yield (d.get("choices") or [{}])[0].get("delta", {}).get("content") or "", d.get("timings") or {}
         finally: c.close()
-        if "NO_SOURCE" in text: yield "done", {"text": NO_SOURCE, "grounded": False, "cited": [], "ttft_s": ttft, "timings": timings}; return
-        cited, bad = check_citations(text, len(ps)); odd = unsupported_numbers(text, [p["context"] for p in ps])
-        yield "done", {"text": text, "grounded": bool(cited) and not bad, "cited": cited, "bad_citation": bad, "unsupported_numbers": odd, "ttft_s": ttft, "total_s": round(time.time() - t0, 2), "timings": timings}
+
+    def ask(self, q):
+        """Yields (event, data): the sources found, then the answer as it is written, then the checked answer."""
+        t0 = time.time(); slow = "_slow" if self.engine == "processor" else ""
+        ps, best = self.index.search(q, self.embed(q), CFG["passages" + slow], chars=CFG["passage_chars" + slow])
+        yield "sources", {"passages": [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text", "context")} for p in ps], "similarity": best, "search_s": round(time.time() - t0, 2)}
+        none = {"text": NO_SOURCE, "grounded": False, "cited": [], "lines": [], "removed": 0}
+        if not ps: yield "done", none; return
+        if "chat" not in self.ready:
+            yield "error", {"text": "The assistant is still loading or is stopped. The sources above are ready to read."}; return
+        cards = "\n\n".join(f"CARD {i}\nTITLE: {p['title']}" + (f", page {p['page']}" if p["page"] else "") + (f"\nSECTION: {p['section']}" if p["section"] else "") + f"\nTEXT: {p['context']}" for i, p in enumerate(ps, 1))
+        talk = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"{cards}\n\nQUESTION: {q}\n\n{PICK}"}]
+        try:
+            picked, _ = next(self.chat(talk, 12)); use = list(dict.fromkeys(int(n) for n in re.findall(r"\d+", picked) if 1 <= int(n) <= len(ps)))[:3]
+            if not use: yield "done", none | {"picked": [], "total_s": round(time.time() - t0, 2)}; return
+            yield "picked", {"cards": use}
+            names = ", ".join(map(str, use)); talk += [{"role": "assistant", "content": names}, {"role": "user", "content": ANSWER.format(s="s" * (len(use) > 1), cards=names, first=use[0])}]
+            text, pending, ttft, timings = "", "", None, {}
+            for t, tm in self.chat(talk, CFG["max_tokens"], stream=True):
+                timings = tm or timings
+                if not t: continue
+                ttft = ttft or round(time.time() - t0, 2); text += t; pending += t  # hold back the start until we know this isn't a refusal
+                if not "NO_SOURCE".startswith(text.strip()[:9]): yield "token", {"t": pending}; pending = ""
+        except (OSError, ValueError, KeyError):
+            yield "error", {"text": "The assistant could not answer. The sources above are ready to read."}; return
+        extra = {"picked": use, "ttft_s": ttft, "total_s": round(time.time() - t0, 2), "timings": timings, "draft": text}
+        if "NO_SOURCE" in text: yield "done", none | extra; return
+        lines = check(text, {i: f"{ps[i - 1]['title']} {ps[i - 1]['section']}\n{ps[i - 1]['context']}" for i in range(1, len(ps) + 1)}, q); kept = [l for l in lines if l["ok"]]
+        if not any(l["cites"] for l in kept): yield "done", none | extra | {"lines": lines, "removed": len(lines)}; return
+        yield "done", {"text": "\n".join(l["text"] for l in kept), "grounded": True, "cited": sorted({c for l in kept for c in l["cites"]}), "lines": lines, "removed": len(lines) - len(kept)} | extra
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"; st = None; done = None

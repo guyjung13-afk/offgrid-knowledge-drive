@@ -43,9 +43,12 @@ async function ask(q) {
   const on = {
     sources: d => { sources = d.passages; $('#sources').replaceChildren(...sources.map(p => el('li', {}, docLink(p), el('p', { textContent: p.text })))); note.textContent = sources.length ? 'Sources found. Writing an answer, which can take a minute. You can open a source now.' : ''; },
     token: d => { text += d.t; out.replaceChildren(render(text, sources)); },
+    picked: d => { note.textContent = `Reading source${d.cards.length > 1 ? 's' : ''} ${d.cards.join(', ')}…`; [...$('#sources').children].forEach((li, i) => li.classList.toggle('unused', !d.cards.includes(i + 1))); },
     done: d => {
-      out.replaceChildren(render(d.text, sources)); const odd = d.unsupported_numbers?.length; note.className = d.grounded && !odd ? '' : 'warn';
-      note.textContent = odd ? `Check this one: ${d.unsupported_numbers.join(', ')} is not in the sources. Open them before you act.` : d.grounded ? 'Written from the sources below. Open the source to confirm before you act.' : text ? 'This answer is not backed by a source on the drive. Do not rely on it.' : 'No source found.';
+      out.replaceChildren(render(d.text, sources)); note.className = d.grounded ? '' : 'warn';
+      note.textContent = !d.grounded ? 'No source on this drive answers that. The closest pages found are listed below.' : 'Every line below was matched to the source it cites. Open the source to confirm before you act.' + (d.removed ? ` ${d.removed} line${d.removed > 1 ? 's were' : ' was'} left out because the source didn't back ${d.removed > 1 ? 'them' : 'it'} up, so check the source for the full steps.` : '');
+      const quotes = d.lines.filter(l => l.ok && l.quote);
+      if (quotes.length) out.append(el('details', {}, el('summary', { textContent: 'Show the source wording' }), ...quotes.map(l => el('blockquote', { textContent: `[${l.quote_source}] ${l.quote}` }))));
       [...$('#sources').children].forEach((li, i) => li.classList.toggle('unused', !d.cited.includes(i + 1)));
     },
     error: d => { note.className = 'warn'; note.textContent = d.text; }

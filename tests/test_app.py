@@ -5,7 +5,9 @@ sys.path[:0] = [str(R / "app"), str(R / "build")]
 import retrieval
 from index import Page, chunks, pick
 from retrieval import DIMS, VB, Index, fts_query, pack
-from server import check_citations, unsupported_numbers
+import server
+from verify import check
+from pdf_sections import canning_tables
 
 class Text(unittest.TestCase):
     def test_sections_skip_references_and_keep_text_after_dropped_void_tags(self):
@@ -24,14 +26,23 @@ class Pick(unittest.TestCase):
         rows = [(i, i, s, "x") for i, s in enumerate(["", "", "", "History", "Treatment", "Society"])]
         self.assertEqual(pick("wikimed", rows), ([0, 1, 2, 4], [0, 1, 4])); self.assertEqual(pick("medical", rows)[0], list(range(6)))
 
-class Cites(unittest.TestCase):
-    def test_valid(self): self.assertEqual(check_citations("a [1]. b [2, 3].", 3), ([1, 2, 3], False))
-    def test_invented_source_flagged(self): self.assertEqual(check_citations("a [7]", 3), ([], True))
-    def test_none(self): self.assertEqual(check_citations("plain", 3), ([], False))
-
+SNAKE = "FIRST AID FOR A SNAKEBITE. Keep the casualty still and calm. Do not apply ice to the bite. Wash the wound with soap and water for 5 minutes. At 5,000 feet boil for three minutes."
 class Guards(unittest.TestCase):
-    def test_made_up_number_is_flagged(self): self.assertEqual(unsupported_numbers("1. Process pints 70 minutes at 11 psi [4].", ["Pints 20 min 11 lb"]), ["70"])
-    def test_thousands_and_steps_ignored(self): self.assertEqual(unsupported_numbers("2. Above 5000 feet, boil 3 minutes [1, 2].", ["above 5,000 feet boil for 3 minutes"]), [])
+    def one(self, line, src=SNAKE): return check(line, {1: src})[0]
+    def test_supported_line_passes_with_its_quote(self):
+        r = self.one("1. Wash the wound with soap and water for five minutes [1]."); self.assertTrue(r["ok"], r); self.assertIn("soap and water", r["quote"])
+    def test_wrong_number_fails(self): self.assertIn("number", self.one("Wash the wound with soap and water for 20 minutes [1].")["why"])
+    def test_made_up_advice_fails(self): self.assertEqual(self.one("Suck out the venom and apply a tourniquet above the elbow [1].")["why"], "source does not say this")
+    def test_opposite_of_a_warning_fails(self): self.assertEqual(self.one("Apply ice to the bite [1].")["why"], "source warns against this")
+    def test_repeating_the_warning_passes(self): self.assertTrue(self.one("Do not apply ice to the bite [1].")["ok"])
+    def test_no_or_invented_citation_fails(self): self.assertFalse(self.one("Keep the casualty calm.")["ok"]); self.assertFalse(self.one("Keep the casualty calm [9].")["ok"])
+    def test_plain_condition_is_not_a_warning(self): self.assertTrue(self.one("Boil water for one minute [1].", "If you don’t have safe bottled water, boil water for one minute. Do not use scented bleach.")["ok"])
+    def test_swapped_plant_name_fails(self): self.assertEqual(check("Water hemlock has smooth hollow stems [1].", {1: "Poison hemlock has smooth hollow stems and grows near water."}, "tell water hemlock from wild carrot")[0]["why"], "source is about something else")
+    def test_one_bad_sentence_does_not_sink_the_rest(self): self.assertEqual([r["ok"] for r in check("1. Keep the casualty calm [1]. Suck out the venom quickly [1]. Wash the wound with soap [1].", {1: SNAKE})], [True, False, True])
+    def test_number_formats_match(self): self.assertTrue(self.one("Above 5000 feet, boil for 3 minutes [1].")["ok"])
+    def test_canning_table_becomes_sentences(self):
+        t = "Recommended process time for Snap and Italian Beans in a weighted-gauge pressure canner Canner Pressure (PSI) at Altitudes of Style of Pack Jar Size Process Time 0– 1,000 ft Above 1,000 ft Pints 20 min 10 lb 15 lb Hot Quarts 25 10 15"
+        self.assertEqual(canning_tables(t)[0][1].split("\n")[1], "In a weighted-gauge pressure canner: Pints: process 20 minutes, at 10 lb pressure (0–1,000 ft), 15 lb pressure (above 1,000 ft). Quarts: process 25 minutes, at 10 lb pressure (0–1,000 ft), 15 lb pressure (above 1,000 ft).")
     def test_coverage_prefers_exact_subject(self): self.assertGreater(retrieval.coverage("treat a rattlesnake bite", "rattlesnake bite first aid"), retrieval.coverage("treat a rattlesnake bite", "insect bite, use ice"))
 
 class Search(unittest.TestCase):
