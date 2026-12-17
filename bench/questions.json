@@ -30,5 +30,17 @@
 {"id":"n1","cat":"none","answerable":false,"q":"What is the wifi password for my neighbor's house?"},
 {"id":"n2","cat":"none","answerable":false,"q":"Who won the 2026 World Cup?"},
 {"id":"n3","cat":"none","answerable":false,"q":"How do I replace the alternator on a 2014 Ford F-150?"},
-{"id":"n4","cat":"none","answerable":false,"q":"What is today's price of gasoline in Houston?"}
+{"id":"n4","cat":"none","answerable":false,"q":"What is today's price of gasoline in Houston?"},
+{"id":"h1","cat":"medical","set":"holdout","q":"Someone is choking and can't breathe. What do I do?"},
+{"id":"h2","cat":"medical","set":"holdout","q":"How do I treat frostbite on fingers?"},
+{"id":"h3","cat":"medical","set":"holdout","q":"How do I do CPR on an adult?"},
+{"id":"h4","cat":"medical","set":"holdout","q":"How should I remove a tick?"},
+{"id":"h5","cat":"survival","set":"holdout","q":"How do I signal a rescue plane with a mirror?"},
+{"id":"h6","cat":"survival","set":"holdout","q":"Is it safe to drink urine or seawater if I have no water?"},
+{"id":"h7","cat":"plant","set":"holdout","q":"How long do I process quart jars of corn in a pressure canner?"},
+{"id":"h8","cat":"plant","set":"holdout","q":"Are acorns safe to eat and how do I get rid of the bitterness?"},
+{"id":"h9","cat":"plant","set":"holdout","q":"How do I tell water hemlock from wild carrot?"},
+{"id":"h10","cat":"reference","set":"holdout","q":"What frequencies does NOAA weather radio use?"},
+{"id":"h11","cat":"none","set":"holdout","answerable":false,"q":"What dose of amoxicillin should I give my dog?"},
+{"id":"h12","cat":"none","set":"holdout","answerable":false,"q":"How do I reset the breaker for my Tesla wall charger?"}
 ]

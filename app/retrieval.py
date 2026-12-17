@@ -12,7 +12,12 @@ EXPAND = [
     (r"\b(purify|clean|treat|safe) (the )?water\b|\bwater (safe|purif)", "disinfection boil bleach"),
     (r"\bcut\b|\bbleeding\b", "wound hemorrhage pressure dressing"), (r"\bsnake ?bites?\b", "envenomation venom"),
     (r"\bcann?ing\b", "home canning pressure canner"), (r"\bwalkie|two.way radio\b", "FRS GMRS"),
+    (r"\b(green|string|wax) beans?\b", "snap beans"), (r"\b(rattle|copperhead|cottonmouth|coral ?snake|snake)", "snakebite venomous snake"),
+    (r"\bedib(le|ility)\b", "edible edibility"), (r"\bnorth\b.*\b(sun|stick|shadow)|\b(sun|stick|shadow)\b.*\bnorth\b", "shadow-tip method direction"),
+    (r"\bstroke\b", "cerebrovascular FAST face arm speech"), (r"\bcpr\b", "cardiopulmonary resuscitation chest compressions"), (r"\bchok(e|ing)\b", "airway obstruction abdominal thrusts"),
 ]
+# Newer first-aid doctrine replaces older advice on the same subject.
+WEIGHT = {"pdf/medical/atp-4-02-11": 1.35, "pdf/medical/fm-4-25-11": 0.85}
 DIMS = 384
 VB = DIMS // 8
 
@@ -37,6 +42,13 @@ def rrf(lists, k=60):
         for r, i in enumerate(ids):
             s[i] = s.get(i, 0) + weight / (k + r + 1)
     return s
+
+def coverage(q, text):
+    """Share of the question's own content words that appear in the text, matched on word stems."""
+    stem = lambda w: w[:6] if len(w) > 6 else w.rstrip("s")
+    want = {stem(w) for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in STOP and len(w) > 2}
+    have = {stem(w) for w in re.findall(r"[a-z0-9]+", text.lower())}; low = text.lower()
+    return sum(w in have or (len(w) > 4 and w in low) for w in want) / len(want) if want else 1.0
 
 class Index:
     def __init__(self, folder, kiwix_url="http://127.0.0.1:8461"):
@@ -82,21 +94,32 @@ class Index:
             return "/library/" + urllib.parse.quote(p["path"]) + (f"#page={p['page']}" if p["page"] else "")
         return f"{self.kiwix}/content/{p['source']}/{urllib.parse.quote(p['path'])}"
 
-    def search(self, q, vec=None, final=5, per_doc=2):
-        """Fused search. Returns (passages, best_similarity). Government manuals get their own keyword lane."""
+    def extend(self, p, chars, taken):
+        """Add the text that follows a passage, so a procedure isn't cut off halfway. Marks every chunk it used."""
+        text, i = p["text"], p["id"]; taken.add(i)
+        while len(text) < chars:
+            r = self.db().execute("SELECT id, page FROM chunks WHERE id=? AND doc=?", (i + 1, p["doc"])).fetchone()
+            n = self.rows([r[0]]).get(r[0]) if r else None
+            if not n or (p["kind"] == "zim" and n["section"] != p["section"]) or r[0] in taken: break
+            i = r[0]; taken.add(i); text += "\n" + n["text"]
+        return text[:chars]
+
+    def search(self, q, vec=None, final=5, per_doc=2, chars=0):
+        """Fused search. Returns (passages, best_similarity). With chars, each passage also gets "context": itself plus what follows."""
         dense = self.dense(vec) if vec else []
         best = dense[0][1] if dense else None
-        fused = rrf([(1.0, self.keyword(q)), (1.0, self.keyword(q, 30, "fts_man")), (1.2, [i for i, _ in dense])])
-        order = sorted(fused, key=fused.get, reverse=True)[:60]
-        rows = self.rows(order); out, count = [], {}
-        for i in order:
-            p = rows.get(i)
-            if not p or count.get(p["doc"], 0) >= per_doc:
-                continue
+        fused = rrf([(1.0, self.keyword(q)), (1.0, self.keyword(q, 40, "fts_man")), (1.2, [i for i, _ in dense])])
+        rows = self.rows(sorted(fused, key=fused.get, reverse=True)[:80])
+        for i, p in rows.items():
+            w = next((v for k, v in WEIGHT.items() if p["path"].startswith(k)), 1.0)
+            p["score"] = round(fused[i] * w * (0.5 + coverage(q, f"{p['title']} {p['section']} {p['text']}")), 5)
+        out, count, taken = [], {}, set()
+        for p in sorted(rows.values(), key=lambda p: -p["score"]):
+            if p["id"] in taken or count.get(p["doc"], 0) >= per_doc: continue
             count[p["doc"]] = count.get(p["doc"], 0) + 1
-            p["score"] = round(fused[i], 5); out.append(p)
-            if len(out) >= final:
-                break
+            if chars: p["context"] = self.extend(p, int(chars * 1.6) if len(out) < 2 else chars, taken)  # long procedures need more room in the top two
+            out.append(p)
+            if len(out) >= final: break
         return out, best
 
     def browse(self, q, n=40):

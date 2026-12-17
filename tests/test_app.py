@@ -5,7 +5,7 @@ sys.path[:0] = [str(R / "app"), str(R / "build")]
 import retrieval
 from index import Page, chunks, pick
 from retrieval import DIMS, VB, Index, fts_query, pack
-from server import check_citations
+from server import check_citations, unsupported_numbers
 
 class Text(unittest.TestCase):
     def test_sections_skip_references_and_keep_text_after_dropped_void_tags(self):
@@ -29,6 +29,11 @@ class Cites(unittest.TestCase):
     def test_invented_source_flagged(self): self.assertEqual(check_citations("a [7]", 3), ([], True))
     def test_none(self): self.assertEqual(check_citations("plain", 3), ([], False))
 
+class Guards(unittest.TestCase):
+    def test_made_up_number_is_flagged(self): self.assertEqual(unsupported_numbers("1. Process pints 70 minutes at 11 psi [4].", ["Pints 20 min 11 lb"]), ["70"])
+    def test_thousands_and_steps_ignored(self): self.assertEqual(unsupported_numbers("2. Above 5000 feet, boil 3 minutes [1, 2].", ["above 5,000 feet boil for 3 minutes"]), [])
+    def test_coverage_prefers_exact_subject(self): self.assertGreater(retrieval.coverage("treat a rattlesnake bite", "rattlesnake bite first aid"), retrieval.coverage("treat a rattlesnake bite", "insect bite, use ice"))
+
 class Search(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); db = sqlite3.connect(d / "library.sqlite")
@@ -46,6 +51,9 @@ class Search(unittest.TestCase):
         self.assertTrue(self.i.browse("edible")[0]["link"].endswith("/content/wm/Cattail"))
     def test_dense_finds_without_keywords(self):
         ps, best = self.i.search("zzz", [-1.0] * DIMS); self.assertEqual(ps[0]["title"], "Cattail"); self.assertEqual(best, 1.0)
+    def test_context_follows_the_passage(self):
+        db = sqlite3.connect(self.i.path / "library.sqlite"); db.executescript("INSERT INTO chunks VALUES(3,2,1,NULL); INSERT INTO fts_enc(rowid,title,section,body) VALUES(3,'Cattail','Uses','Boil them first');"); db.commit(); db.close()
+        self.i.db().close(); del self.i._l.db; p = self.i.search("edible roots", chars=500)[0][0]; self.assertIn("Boil them first", p["context"])
     def test_empty(self): self.assertEqual(self.i.search("???")[0], [])
 
 if __name__ == "__main__": unittest.main()

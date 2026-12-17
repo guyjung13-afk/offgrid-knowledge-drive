@@ -1,0 +1,25 @@
+{
+ "model": "qwen3-14b",
+ "size_gb": 9.0,
+ "threads_4": {
+  "load_from_internal_s": 8.2,
+  "prompt_tok_s": [
+   406.7,
+   350.9,
+   346.1
+  ],
+  "decode_tok_s": [
+   8.7,
+   8.5,
+   8.4
+  ],
+  "ttft_s": [
+   2.4,
+   2.8,
+   2.9
+  ],
+  "prompt_tokens": 988,
+  "peak_ram_gb": 10.99
+ },
+ "engine": "gpu"
+}

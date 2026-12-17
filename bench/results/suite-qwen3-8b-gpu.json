@@ -1,0 +1,2172 @@
+{
+ "model": "qwen3-8b",
+ "peak_ram_gb": 12.47,
+ "mean_ttft_s": 1.96,
+ "mean_decode_tok_s": 15.41,
+ "answers": [
+  {
+   "id": "m1",
+   "cat": "medical",
+   "q": "How do I stop severe bleeding from a cut on the arm?",
+   "sources": [
+    {
+     "title": "ATP 4-02.11 Casualty Response and First Aid (2026)",
+     "section": "",
+     "page": 70,
+     "link": "/library/pdf/medical/atp-4-02-11-first-aid.pdf#page=70",
+     "kind": "pdf",
+     "text": "348BAxillary Junctional Hemorrhage Control \n 4-77. The axillary (upper armpit) area is an area where the arm attaches to the torso. The axillary artery runs\n from the torso through the armpit and feeds oxygenated blood to both arms. Axillary junctional hemorrhage\n is very difficult to treat if attention to detail is not observed. The steps for controlling Axillary Junctional\n Hemorrhage are:\n \u2022 Consider body substance isolation.\n \u2022 Cut away any clothing (to expose injury) and lift the arm to assess the bleeding source.\n \u2022 Apply direct pressure to the most active bleed. Prepare hemostatic dressing.\n \u2022 Extend the casualty\u2019s arm at a 90-degree angle by placing it on your shoulder.\n \u2022 Pack the wound tightly with the hemostatic gauze until the wound cavity is filled.\n Note. These steps should be performed within 90 seconds. \n \u2022 Ensure that the gauze extends 1 to 2 inches above the skin.\n \u2022 Hold pressure for a minimum of three minutes.\n \u2022 If the bleeding has not been controlled."
+    },
+    {
+     "title": "ATP 4-02.11 Casualty Response and First Aid (2026)",
+     "section": "",
+     "page": 64,
+     "link": "/library/pdf/medical/atp-4-02-11-first-aid.pdf#page=64",
+     "kind": "pdf",
+     "text": "Chapter 4 \n 50 ATP 4-02.11 23 March 2026 \n \u2022 Lift the lever arm of the ratcheting buckle and tighten by ratcheting the TQ until bleeding has\n stopped (complete steps 1-5 in under 1 min).\n \u2022 Lock the ratchet on itself (it will click into place).\n \u2022 If no other major bleeding is present, move the casualty to cover.\n Note. If bleeding is not controlled, continue to ratchet the maneuver device until bleeding has \n stopped. Do not document TQ application time until the TFC phase. \n 63BAPPLICATION OF HEMOSTATIC DRESSING AND WOUND PACKING \n 4-45. Hemostatic dressings serve as effective tools for controlling bleeding in areas where a TQ cannot be\n applied effectively, such as the groin, armpit, or neck. These dressings should be applied with direct and firm\n pressure and held for at least three minutes.\n CAUTION \n Do not pack hemostatic dressings into the abdomen or chest. \n 4-46. After the bleeding has been controlled, it's crucial to check for a distal pulse to ensure the dressing"
+    },
+    {
+     "title": "FM 4-25.11 First Aid (2002)",
+     "section": "",
+     "page": 19,
+     "link": "/library/pdf/medical/fm-4-25-11-first-aid.pdf#page=19",
+     "kind": "pdf",
+     "text": "1-10\n FM 4-25.11/NTRP 4-02.1/AFMAN 44-163(I)\n (4) Check for bleeding. Look for spurts of blood or bloodsoaked clothes. Also check for both entry and exit wounds. If the casualty is\n bleeding from an open wound, stop the evaluation and begin first aid\n procedures as follows for a\u2014\n (a) Wound of the arm or leg (refer to paragraphs 2-16\n through 2-18 for information on putting on a field or pressure dressing).\n (b) Partial or complete amputation, apply dressing\n (refer to paragraph 2-16 to 2-18) and then apply tourniquet if bleeding is not\n stopped (refer to paragraph 2-20 for information on putting on a tourniquet).\n (c) Open head wound (refer to paragraph 3-10 for\n information on applying a dressing to an open head wound).\n (d) Open chest wound (refer to paragraph 3-5 for\n information on applying a dressing to an open chest wound).\n (e) Open abdominal wound (refer to paragraph 3-7 for\n information on applying a dressing to an open abdominal wound).\n WARNING"
+    },
+    {
+     "title": "FM 4-25.11 First Aid (2002)",
+     "section": "",
+     "page": 48,
+     "link": "/library/pdf/medical/fm-4-25-11-first-aid.pdf#page=48",
+     "kind": "pdf",
+     "text": "2-26\n FM 4-25.11/NTRP 4-02.1/AFMAN 44-163(I)\n after a period of time bleeding will start as the blood vessels relax or the clot\n may be knocked loose by moving the casualty. Bleeding from a major artery\n of the thigh, lower leg, or arm and bleeding from multiple arteries (which\n occurs in a traumatic amputation) may prove to be beyond control by manual\n pressure. If the pressure dressing (see paragraph 2-18, above) under firm\n hand pressure becomes soaked with blood and the wound continues to bleed,\n apply a tourniquet.\n WARNING\n Casualty should be continually monitored for\n development of conditions which may require the\n performance of necessary basic lifesaving measures,\n such as:  clearing the airway, performing mouth-tomouth resuscitation, preventing shock, and/or bleeding\n control. All open (or penetrating) wounds should be\n checked for a point of entry or exit and treated\n accordingly.\n The tourniquet should not be used unless a pressure dressing has failed to"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 58,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=58",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 4-28\n 4-94. If a wound is gaping, you can bring the edges together with\n adhesive tape cut in the form of a \u201cbutterfly\u201d or \u201cdumbbell\u201d\n (Figure 4-7). Use this method with extreme caution in the absence\n of antibiotics. You must always allow for proper drainage of the\n wound to avoid infection.\n Figure 4-7. Butterfly Closure\n 4-95. In a survival situation, some degree of wound infection is\n almost inevitable. Pain, swelling, and redness around the wound,\n increased temperature, and pus in the wound or on the dressing\n indicate infection is present.\n 4-96. If the wound becomes infected, you should treat as follows:\n \u2022 Place a warm, moist compress directly on the infected\n wound. Change the compress when it cools, keeping a\n warm compress on the wound for a total of 30 minutes.\n Apply the compresses three or four times daily.\n \u2022 Drain the wound. Open and gently probe the infected\n wound with a sterile instrument.\n \u2022 Dress and bandage the wound.\n \u2022 Drink a lot of water."
+    }
+   ],
+   "similarity": 0.7317708333333333,
+   "text": "1. Consider body substance isolation [1].  \n2. Cut away any clothing to expose the injury and lift the arm to assess the bleeding source [1].  \n3. Apply direct pressure to the most active bleed and prepare a hemostatic dressing [1].  \n4. Extend the casualty\u2019s arm at a 90-degree angle by placing it on your shoulder [1].  \n5. Pack the wound tightly with hemostatic gauze until the wound cavity is filled, ensuring the gauze extends 1 to 2 inches above the skin [1].  \n6. Hold pressure for a minimum of three minutes [1].  \n7. If bleeding has not been controlled, continue to ratchet the maneuver device until bleeding has stopped [2].  \n8. Check for a distal pulse to ensure the dressing is not blocking blood flow [2].  \n9. If bleeding persists despite these steps, apply a tourniquet after a pressure dressing has failed [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    2,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.11,
+   "total_s": 16.87,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1506,
+    "prompt_ms": 1973.101,
+    "prompt_per_token_ms": 1.310160026560425,
+    "prompt_per_second": 763.2655398785972,
+    "predicted_n": 201,
+    "predicted_ms": 14758.369,
+    "predicted_per_token_ms": 73.79184500000001,
+    "predicted_per_second": 13.551632975161414
+   }
+  },
+  {
+   "id": "m2",
+   "cat": "medical",
+   "q": "How do I treat a second degree burn?",
+   "sources": [
+    {
+     "title": "Burn",
+     "section": "Burn",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Burn",
+     "kind": "zim",
+     "text": "Burn\n Second-degree burn of the hand\n Specialty Dermatology, critical care medicine, plastic surgery\n Symptoms First degree: Red without blisters\n Second degree: Blisters and pain\n Third degree: Area stiff and not painful\n Fourth degree: Bone and tendon loss\n Complications Infection\n Duration Days to weeks\n Types First degree, second degree, third degree, fourth degree\n Causes Heat, cold, electricity, chemicals, friction, radiation\n Risk factors Open cooking fires, unsafe cooking stoves, smoking, alcoholism, dangerous work environment\n Treatment Depends on the severity\n Medication Pain medication, intravenous fluids, tetanus toxoid\n Frequency 67 million (2015)\n Deaths 176,000 (2015)\n A burn is an injury to skin, or other tissues, caused by heat, electricity, chemicals, friction, or ionizing radiation (such as sunburn, caused by ultraviolet radiation). Most burns are thermal burns caused by contact with heat from hot fluids (called scalding), solids, or fire."
+    },
+    {
+     "title": "Mafenide",
+     "section": "Dosage",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Mafenide",
+     "kind": "zim",
+     "text": "For use as adjunctive therapy for second- and third-degree burns to prevent infection, adults and children should apply topically to a thickness of approximately 1.6 mm to cleaned and debrided wound once or twice per day with a sterile gloved hand. The burned area should be covered with cream at all times."
+    },
+    {
+     "title": "Thermal burn",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Thermal_burn",
+     "kind": "zim",
+     "text": "The most important first action is to stop the burning process. The source of the burn should promptly be removed (or the patient removed from the source). If the person is on fire, they must be told to stop, drop and roll, or extinguish the fire by covering them with heavy blanket, wool, coat, or rug. Burning clothing should be removed as should all jewelry that could act as a tourniquet as swelling occurs, but burned clothing stuck to the skin must not be removed. Cooling the burn with cold running water has been shown to be beneficial if accomplished within 30 minutes of the injury. The pain or inflammation can then be effectively treated using acetaminophen (paracetamol), or ibuprofen. Ice, butter, cream and ointment cannot be used since they can worsen the burn.\n Severe burn patients are often treated through trauma resuscitation, airway management, fluid resuscitation, blood transfusion, wound management, and skin grafting, as well as the use of antibiotics."
+    },
+    {
+     "title": "ATP 4-02.11 Casualty Response and First Aid (2026)",
+     "section": "",
+     "page": 129,
+     "link": "/library/pdf/medical/atp-4-02-11-first-aid.pdf#page=129",
+     "kind": "pdf",
+     "text": "\u2022 Partial thickness or Second Degree Burns (figure 12-2 on page 116): Partial thickness burns reach\n the second layer of the skin and can cause blisters, severe pain, redness, and swelling. Healing times\n vary, and these burns may leave scars.\n \u2022 Full thickness or Third Degree Burns (figure 12-3 on page 116): Full thickness burns are the most\n severe, these burns go through the entire thickness of the skin and can damage muscles or bones\n underneath. The skin may look white, blackened, or charred, and there might be no feeling in the\n area because of nerve damage. These burns require immediate medical attention and often need skin\n grafts to heal."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 45,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=45",
+     "kind": "pdf",
+     "text": "The following field treatment for burns relieves the pain somewhat, seems to help speed \n healing, and offers some protection against infection:  \n \u2022 First, stop the burning process. Put out the fire by removing clothing, dousing \n with water or sand, or by rolling on the ground. Cool the burning skin with ice or \n water. For burns caused by white phosphorous, pick out the white phosphorous \n with tweezers; do not douse with water. \n \u2022 Soak dressings or clean rags for 10 minutes in a boiling tannic acid solution \n (obtained from tea, inner bark of hardwood trees, or acorns boiled in water). \n \u2022 Cool the dressings or clean rags and apply over burns. \n \u2022 Treat as an open wound. \n \u2022 Replace fluid loss. \n \u2022 Maintain airway. \n \u2022 Treat for shock. \n \u2022 Consider using morphine, unless the burns are near the face. \n ENVIRONMENTAL INJURIES  \n Heatstroke, hypothermia, diarrhea, and intestinal parasites are environmental injuries you \n could face. \n Heatstroke"
+    }
+   ],
+   "similarity": 0.7552083333333334,
+   "text": "1. Stop the burning process by removing the source of the burn or the patient from the source [3].  \n2. Cool the burn with cold running water for at least 30 minutes [3].  \n3. Apply a topical medication like Mafenide to the cleaned and debrided wound, applying a thickness of approximately 1.6 mm once or twice per day with a sterile gloved hand [2].  \n4. Cover the burn with a cream at all times [2].  \n5. Use acetaminophen (paracetamol) or ibuprofen to treat pain or inflammation [3].  \n6. Treat as an open wound [5].  \n7. Replace fluid loss [5].  \n8. Maintain airway and treat for shock [5].  \n9. Consider using morphine, unless the burns are near the face [5].",
+   "grounded": true,
+   "cited": [
+    2,
+    3,
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.37,
+   "total_s": 15.51,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 969,
+    "prompt_ms": 1908.305,
+    "prompt_per_token_ms": 1.9693550051599589,
+    "prompt_per_second": 507.7804648627971,
+    "predicted_n": 179,
+    "predicted_ms": 13146.099,
+    "predicted_per_token_ms": 73.85448876404494,
+    "predicted_per_second": 13.540138409120456
+   }
+  },
+  {
+   "id": "m3",
+   "cat": "medical",
+   "q": "What are the signs of shock and what should I do?",
+   "sources": [
+    {
+     "title": "Shock (circulatory)",
+     "section": "Signs and symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Shock_%28circulatory%29",
+     "kind": "zim",
+     "text": "The presentation of shock is variable, with some people having only minimal symptoms such as confusion and weakness. While the general signs for all types of shock are low blood pressure, decreased urine output, and confusion, these may not always be present. While a fast heart rate is common, in those on \u03b2-blockers, those who are athletic, and in 30% of cases of those with shock due to intra abdominal bleeding, heart rate may be normal or slow. Specific subtypes of shock may have additional symptoms.\n Dry mucous membrane, reduced skin turgor, prolonged capillary refill time, weak peripheral pulses, and cold extremities can be early signs of shock."
+    },
+    {
+     "title": "Rewarming shock",
+     "section": "Clinical features",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Rewarming_shock",
+     "kind": "zim",
+     "text": "Patients show signs of respiratory and cardiovascular compromise due to a mismatch between oxygen supply and demand. Specific signs and symptoms include:\n Hypotension\n Bradycardia\n Heart failure\n Respiratory compromise\n Acidosis\n Overall, the patient is unable to regulate their body temperature resulting in a distributive shock."
+    },
+    {
+     "title": "Cardiogenic shock",
+     "section": "Signs and symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Cardiogenic_shock",
+     "kind": "zim",
+     "text": "Cardiogenic shock may present as shortness of breath (respiratory distress) due to fluid buildup in the lungs (pulmonary edema). Reduced perfusion to the brain can cause drowsiness, with anoxic brain injury causing coma and death. Low blood pressure due to decrease in cardiac output may cause circulatory shock with symptoms of a rapid, weak pulse due to decreased circulation, cool, clammy, and mottled skin (cutis marmorata) due to vasoconstriction and subsequent hypoperfusion of the skin, low urine output, confusion. Increased heart filling pressures can cause orthopnea and distended jugular veins due to increased jugular venous pressure."
+    },
+    {
+     "title": "Obstructive shock",
+     "section": "Signs and symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Obstructive_shock",
+     "kind": "zim",
+     "text": "As in all types of shock, low blood pressure is a key finding in patients with obstructive shock. In response to low blood pressure, heart rate increases. Shortness of breath, tachypnea, and hypoxia may be present. Because of poor blood flow to the tissues, patients may have cold extremities. Less blood to the kidneys and brain can cause decreased urine output and altered mental status, respectively.\n Other signs may be seen depending on the underlying cause. For example, jugular venous distension is a significant finding in evaluating shock. This occurs in cardiogenic and obstructive shock. This is not observed in the other two types of shock, hypovolemic and distributive. Some particular clinical findings are described below.\n A classic finding of cardiac tamponade is Beck's triad. The triad includes hypotension, jugular vein distension, and muffled heart sounds. Kussmaul's sign and pulsus paradoxus may also be seen."
+    },
+    {
+     "title": "FM 4-25.11 First Aid (2002)",
+     "section": "",
+     "page": 52,
+     "link": "/library/pdf/medical/fm-4-25-11-first-aid.pdf#page=52",
+     "kind": "pdf",
+     "text": "2-30\n FM 4-25.11/NTRP 4-02.1/AFMAN 44-163(I)\n \u2022 The heart is damaged and fails to work as a pump.\n \u2022 Blood loss (heavy bleeding) causes the volume of fluid\n within the vascular system to be insufficient.\n \u2022 The blood vessels dilate (open wider) so that the blood\n within the system (even though it is a normal volume [the casualty is not\n bleeding or dehydrated]) is insufficient to provide adequate circulation within\n the body.\n b. Shock may be the result of a number of conditions. These\n include\u2014\n \u2022 Dehydration.\n \u2022 Allergic reaction to foods, drugs, insect stings, and\n snakebites.\n \u2022 Significant loss of blood.\n \u2022 Reaction to the sight of a wound, blood, or other\n traumatic scene.\n \u2022 Traumatic injuries, such as\u2014\n \u2022 Burns.\n \u2022 Gunshot or shrapnel wounds.\n \u2022 Crush injuries.\n \u2022 Blows to the body (which can cause broken bones\n or damage to internal organs).\n \u2022 Head injuries.\n \u2022 Penetrating wounds (such as from a knife, bayonet,\n or missile).\n 2-23. Signs and Symptoms of Shock"
+    }
+   ],
+   "similarity": 0.7604166666666666,
+   "text": "The signs of shock include low blood pressure, decreased urine output, confusion, fast heart rate, dry mucous membrane, reduced skin turgor, prolonged capillary refill time, weak peripheral pulses, and cold extremities [1]. In some cases, bradycardia, hypotension, heart failure, respiratory compromise, and acidosis may also be present [2]. For cardiogenic shock, signs may include shortness of breath, drowsiness, rapid weak pulse, cool clammy skin, low urine output, and confusion [3]. Obstructive shock may present with shortness of breath, tachypnea, hypoxia, cold extremities, decreased urine output, and altered mental status [4].\n\nImmediate actions include laying the person down with legs elevated, ensuring airway patency, providing supplemental oxygen if available, and seeking immediate medical help. Do not give fluids orally. Call for emergency assistance. [5]",
+   "grounded": true,
+   "cited": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.75,
+   "total_s": 14.73,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 887,
+    "prompt_ms": 1520.725,
+    "prompt_per_token_ms": 1.7144588500563698,
+    "prompt_per_second": 583.2744250275362,
+    "predicted_n": 192,
+    "predicted_ms": 12970.974,
+    "predicted_per_token_ms": 67.91085863874346,
+    "predicted_per_second": 14.725185633708001
+   }
+  },
+  {
+   "id": "m4",
+   "cat": "medical",
+   "q": "Someone has stopped sweating in the heat and is confused. What do I do?",
+   "sources": [
+    {
+     "title": "Heat stroke",
+     "section": "Heat stroke",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Heat_stroke",
+     "kind": "zim",
+     "text": "Heat stroke or heatstroke, also known as sun-stroke, is a severe heat illness that results in a body temperature greater than 40.0 \u00b0C (104.0 \u00b0F), along with red skin, headache, dizziness, and confusion. Sweating is generally present in exertional heatstroke, but not in classic heatstroke. The start of heat stroke can be sudden or gradual. Heatstroke is a life-threatening condition due to the potential for multi-organ dysfunction, with typical complications including seizures, rhabdomyolysis, or kidney failure.\n Heat stroke occurs because of high external temperatures and/or physical exertion. It usually occurs under preventable prolonged exposure to extreme environmental or exertional heat. However, certain health conditions can increase the risk of heat stroke, and patients, especially children, with certain genetic predispositions are vulnerable to heatstroke under relatively mild conditions.\n Preventive measures include drinking sufficient fluids and avoiding excessive heat."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 214,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=214",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 13-8\n Lack of the required amount of water causes a rapid decline in an\n individual\u2019s ability to make decisions and to perform tasks\n efficiently.\n 13-31. Your body\u2019s normal temperature is 36.9 degrees C (98.6\n degrees F). Your body gets rid of excess heat (cools off) by\n sweating. The warmer your body becomes\u2014whether caused by\n work, exercise, or air temperature\u2014the more you sweat. The\n more you sweat, the more moisture you lose. Sweating is the\n principal cause of water loss. If you stop sweating during periods\n of high air temperature and heavy work or exercise, you will\n quickly develop heat stroke. This is an emergency that requires\n immediate medical attention.\n 13-32. Figure 13-2, page 13-9, shows daily water requirements for\n various levels of work. Understanding how the air temperature\n and your physical activity affect your water requirements allows\n you to take measures to get the most from your water supply.\n These measures are\u2014\n \u2022 Find shade!"
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 176,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=176",
+     "kind": "pdf",
+     "text": "mental confusion, irritability, excessive sweating, weakness, dizziness, cramps, and pale, \n moist, cold (clammy) skin. Immediately get the patient under shade. Make him lie on a \n stretcher or similar item about 45 centimeters off the ground. Loosen his clothing. \n Sprinkle him with water and fan him. Have him drink small amounts of water every 3 \n minutes. Ensure he stays quiet and rests. \n Heat Stroke  \n A severe heat injury caused by extreme loss of water and salt and the body's inability to \n cool itself. The patient may die if not cooled immediately. Symptoms are the lack of \n sweat, hot and dry skin, headache, dizziness, fast pulse, nausea and vomiting, and mental \n confusion leading to unconsciousness. Immediately get the person to shade. Lay him on a \n stretcher or similar item about 45 centimeters off the ground. Loosen his clothing. Pour \n water on him (it does not matter if the water is polluted or brackish) and fan him. \n Massage his arms, legs, and body."
+    },
+    {
+     "title": "Hyperthermia",
+     "section": "Signs and symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Hyperthermia",
+     "kind": "zim",
+     "text": "An early stage of hyperthermia can be \"heat exhaustion\" (or \"heat prostration\" or \"heat stress\"), whose symptoms can include heavy sweating, rapid breathing and a fast, weak pulse. If the condition progresses to heat stroke, then hot, dry skin is typical as blood vessels dilate in an attempt to increase heat loss. An inability to cool the body through perspiration may cause dry skin. Hyperthermia from neurological disease may include little or no sweating, cardiovascular problems, and confusion or delirium.\n Other signs and symptoms vary. Accompanying dehydration can produce nausea, vomiting, headaches, and low blood pressure and the latter can lead to fainting or dizziness, especially if the standing position is assumed quickly.\n In severe heat stroke, confusion and aggressive behavior may be observed. Heart rate and respiration rate will increase (tachycardia and tachypnea respectively) as blood pressure drops and the heart attempts to maintain adequate circulation."
+    },
+    {
+     "title": "Heat intolerance",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Heat_intolerance",
+     "kind": "zim",
+     "text": "Treatment is directed at making the affected person feel more comfortable, and, if possible, resolving the underlying cause of the heat intolerance.\n Symptoms can be reduced by staying in a cool environment. Drinking more fluids, especially if the person is sweating excessively, may help.\n Cooling vests can be used as a preventative tool to reduce a person's body temperature or when symptoms present to feel more comfortable."
+    }
+   ],
+   "similarity": 0.7109375,
+   "text": "1. Get the person under shade immediately [3].  \n2. Lay them on a stretcher or similar item about 45 centimeters off the ground [3].  \n3. Loosen their clothing [3].  \n4. Sprinkle them with water and fan them [3].  \n5. Have them drink small amounts of water every 3 minutes [3].  \n6. Ensure they stay quiet and rest [3].  \n7. Monitor for signs of severe heat stroke, such as hot, dry skin, fast pulse, nausea, and unconsciousness [3].  \n8. Seek immediate medical attention [1].",
+   "grounded": true,
+   "cited": [
+    1,
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.39,
+   "total_s": 11.27,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1033,
+    "prompt_ms": 2106.126,
+    "prompt_per_token_ms": 2.0388441432720232,
+    "prompt_per_second": 490.47397923960864,
+    "predicted_n": 128,
+    "predicted_ms": 8886.297,
+    "predicted_per_token_ms": 69.97084251968505,
+    "predicted_per_second": 14.291667271530537
+   }
+  },
+  {
+   "id": "m5",
+   "cat": "medical",
+   "q": "How do I splint a broken forearm?",
+   "sources": [
+    {
+     "title": "FM 4-25.11 First Aid (2002)",
+     "section": "",
+     "page": 101,
+     "link": "/library/pdf/medical/fm-4-25-11-first-aid.pdf#page=101",
+     "kind": "pdf",
+     "text": "4-11\n FM 4-25.11/NTRP 4-02.1/AFMAN 44-163(I)\n Figure 4-14. Board splint applied to fractured forearm.\n Figure 4-15. Fractured forearm or wrist splinted with sticks and supported\n with tail of shirt and strips of material.\n Figure 4-16. Board splint applied to fractured wrist and hand\n (Illustrated A\u2014B).\n Figure 4-17. SAM\u00ae splint applied to fractured wrist or forearm."
+    },
+    {
+     "title": "ATP 4-02.11 Casualty Response and First Aid (2026)",
+     "section": "",
+     "page": 145,
+     "link": "/library/pdf/medical/atp-4-02-11-first-aid.pdf#page=145",
+     "kind": "pdf",
+     "text": "Fractures and Splinting \n 23 March 2026 ATP 4-02.11 131 \n Figure 13-17. Board splint applied to a fractured wrist and hand \n Figure 13-18. Semi-rigid splint applied to a fractured wrist or forearm \n 367BImmobilizing a Lower Extremity Fracture \n 13-43. To splint a lower extremity fracture\u2014\n \u2022 Have the casualty sit or lie down.\n \u2022 Have another person manually immobilize the fractured extremity.\n \u2022 Remove the footgear and expose the fracture site.\n \u2022 Check distal (at the wrist) pulse and capillary refill on the injured extremity. Prepare the splint for\n application.\n Note. Measuring and forming of splints should be done on the unbroken extremity prior to placing \n on the broken one. \n 13-44. Figure 13-19 on page 132 through figure 13-25 on page 135 show how to apply splints to immobilize\n fractures of the lower extremities. Although padding is not visible in some of the illustrations, it is always"
+    },
+    {
+     "title": "Forearm",
+     "section": "Clinical significance",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Forearm",
+     "kind": "zim",
+     "text": "A fracture of the forearm can be classified as to whether it involves only the ulna (ulnar fracture), only the radius (radius fracture), or both radioulnar fracture.\n For treatment of children with torus fractures of the forearm splinting appears to work better than casting.\n Genetically determined disorders like hereditary multiple exostoses can lead to hand and forearm deformities. Hereditary multiple exostoses is due growth disturbance of the epiphyses of the radius and ulna, the two bones of the forearm."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 35,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=35",
+     "kind": "pdf",
+     "text": "traction by wedging a hand or foot in the V-notch of a tree and pushing against the tree \n with the other extremity. You can then splint the break. \n Very strong muscles hold a broken thighbone (femur) in place making it difficult to \n maintain traction during healing. You can make an improvised traction splint using \n natural material (Figure 4-6) as follows:  \n \u2022 Get two forked branches or saplings at least 5 centimeters in diameter. Measure \n one from the patient's armpit to 20 to 30 centimeters past his unbroken leg. \n Measure the other from the groin to 20 to 30 centimeters past the unbroken leg. \n Ensure that both extend an equal distance beyond the end of the leg. \n \u2022 Pad the two splints. Notch the ends without forks and lash a 20- to 30-centimeter \n cross member made from a 5-centimeter diameter branch between them. \n \u2022 Using available material (vines, cloth, rawhide), tie the splint around the upper \n portion of the body and down the length of the broken leg."
+    },
+    {
+     "title": "ATP 4-02.11 Casualty Response and First Aid (2026)",
+     "section": "",
+     "page": 8,
+     "link": "/library/pdf/medical/atp-4-02-11-first-aid.pdf#page=8",
+     "kind": "pdf",
+     "text": "........................................................................................................................................................... 129\n Figure 13-13. Chest wall used as a splint for the upper arm fracture when no splint is available ..... 130\n Figure 13-14. Chest wall, sling, and cravat used to immobilize the fractured elbow when the elbow is \n bent .................................................................................................................................................... 130\n Figure 13-15. Board splint applied to the fractured forearm .............................................................. 130\n Figure 13-16. Fractured forearm or wrist splinted with sticks, and supported with a tail of the shirt and \n strips of material ................................................................................................................................. 130\n Figure 13-17."
+    }
+   ],
+   "similarity": 0.7421875,
+   "text": "1. Immobilize the fractured forearm using a board splint as shown in Figure 4-14 [1].  \n2. If a board splint is not available, use sticks and support the forearm with a tail of a shirt and strips of material as shown in Figure 4-15 [1].  \n3. For a fractured wrist or hand, apply a SAM\u00ae splint as illustrated in Figure 4-17 [1].  \n4. If no splint is available, use the chest wall as a splint for the upper arm fracture, as shown in Figure 13-13 [5].  \n5. For a fractured elbow, use a sling and cravat to immobilize it when the elbow is bent, as shown in Figure 13-14 [5].",
+   "grounded": true,
+   "cited": [
+    1,
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.78,
+   "total_s": 13.53,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1008,
+    "prompt_ms": 1564.201,
+    "prompt_per_token_ms": 1.5517867063492063,
+    "prompt_per_second": 644.4184602873928,
+    "predicted_n": 169,
+    "predicted_ms": 11750.407,
+    "predicted_per_token_ms": 69.94289880952381,
+    "predicted_per_second": 14.297377103618624
+   }
+  },
+  {
+   "id": "m6",
+   "cat": "medical",
+   "q": "How do I make oral rehydration solution at home?",
+   "sources": [
+    {
+     "title": "Oral rehydration therapy",
+     "section": "Oral rehydration therapy",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Oral_rehydration_therapy",
+     "kind": "zim",
+     "text": "If vomiting occurs, it is recommended that use be paused for 10 minutes and then gradually restarted. The recommended formulation includes sodium chloride, sodium citrate, potassium chloride, and glucose. Glucose may be replaced by sucrose and sodium citrate may be replaced by sodium bicarbonate, if not available, although the resulting mixture is not shelf stable in high-humidity environments. It works as glucose increases the uptake of sodium and thus water by the intestines, and the potassium chloride and sodium citrate help prevent hypokalemia and acidosis, respectively, which are both common side effects of diarrhea. A number of other formulations are also available including versions that can be made at home. However, the use of homemade solutions has not been well studied."
+    },
+    {
+     "title": "Oral rehydration therapy",
+     "section": "Medical uses",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Oral_rehydration_therapy",
+     "kind": "zim",
+     "text": "ORT is less invasive than the other strategies for fluid replacement, specifically intravenous (IV) fluid replacement. Mild to moderate dehydration in children seen in an emergency department is best treated with ORT. Persons taking ORT should eat within six hours and return to their full diet within 24\u201348 hours.\n Oral rehydration therapy may also be used as a treatment for the symptoms of dehydration and rehydration in burns in resource-limited settings."
+    },
+    {
+     "title": "Management of dehydration",
+     "section": "In diarrhea",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Management_of_dehydration",
+     "kind": "zim",
+     "text": "When diarrhea occurs, hydration should increase to prevent dehydration.\n The WHO recommends using the oral rehydration solution (ORS) if available, but homemade solutions such as salted rice water, salted yogurt drinks, vegetable and chicken soups with salt can also be given. The goal is to provide both water and salt: drinks can be mixed with half a teaspoon to full teaspoon of salt (from one-and-a-half to three grams) added per liter. Clean plain water can also be one of several fluids given.\n ORS is mass-produced as commercial solutions such as Pedialyte, and relief agencies such as UNICEF widely distribute packets of pre-mixed salts and sugar. The World Health Organization (WHO) describes a homemade ORS with one liter water with one teaspoon salt (or 3 grams) and six teaspoons sugar (or 18 grams) added (approximately the \"taste of tears\"). However, the WHO does not generally recommend homemade solutions as how to make them is easily forgotten."
+    },
+    {
+     "title": "Management of dehydration",
+     "section": "Management of dehydration",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Management_of_dehydration",
+     "kind": "zim",
+     "text": "Management of dehydration\n A person begins drinking oral rehydration solution (ORS) to prevent dehydration and electrolyte loss. This strategy adds modest amounts of sugar and salt to water. There are prepackaged ORS products available. A person can also use home products such as lightly salted soup or lightly salted water from the cooking of rice.\n Dehydration can occur as a result of diarrhea, vomiting, water scarcity, physical activity, and alcohol consumption. Management of dehydration (or rehydration) seeks to reverse dehydration by replenishing the lost water and electrolytes. Water and electrolytes can be given through a number of routes, including oral, intravenous, and rectal."
+    },
+    {
+     "title": "Vibrio cholerae",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Vibrio_cholerae",
+     "kind": "zim",
+     "text": "The basic, overall treatment for Cholera is re-hydration, to replace the fluids that have been lost. Those with mild dehydration can be treated orally with an oral rehydration solution (ORS). When patients are severely dehydrated and unable to take in the proper amount of ORS, IV fluid treatment is generally pursued. Antibiotics are used in some cases, typically fluoroquinolones and tetracyclines."
+    }
+   ],
+   "similarity": 0.7552083333333334,
+   "text": "To make oral rehydration solution at home, mix 1 liter of clean water with 1 teaspoon of salt (approximately 3 grams) and 6 teaspoons of sugar (approximately 18 grams) [3]. This mixture is referred to as the \"taste of tears\" [3]. However, the World Health Organization does not generally recommend homemade solutions as the method is easily forgotten [3]. If homemade solutions are used, they should be prepared fresh and consumed promptly to avoid spoilage in high-humidity environments [1]. Alternatively, lightly salted soup or lightly salted water from rice cooking can be used [4]. Ensure the solution is safe to drink and not contaminated [3].",
+   "grounded": true,
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.52,
+   "total_s": 10.67,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 742,
+    "prompt_ms": 1197.454,
+    "prompt_per_token_ms": 1.6138194070080862,
+    "prompt_per_second": 619.6480198821833,
+    "predicted_n": 141,
+    "predicted_ms": 9150.09,
+    "predicted_per_token_ms": 65.35778571428571,
+    "predicted_per_second": 15.30039595238954
+   }
+  },
+  {
+   "id": "m7",
+   "cat": "medical",
+   "q": "What are the symptoms of carbon monoxide poisoning?",
+   "sources": [
+    {
+     "title": "Carbon monoxide poisoning",
+     "section": "Carbon monoxide poisoning",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Carbon_monoxide_poisoning",
+     "kind": "zim",
+     "text": "Carbon monoxide poisoning\n Other names Carbon monoxide intoxication, carbon monoxide toxicity, carbon monoxide overdose\n Carbon monoxide\n Specialty Toxicology, emergency medicine\n Symptoms Headache, dizziness, weakness, vomiting, chest pain, confusion\n Complications Loss of consciousness, arrhythmias, seizures\n Causes Breathing in carbon monoxide\n Diagnostic method Carboxyhemoglobin level:\n 3% (nonsmokers)\n 10% (smokers)\n Differential diagnosis Cyanide toxicity, alcoholic ketoacidosis, aspirin poisoning, upper respiratory tract infection\n Prevention Carbon monoxide detectors, venting of gas appliances, maintenance of exhaust systems\n Treatment Supportive care, 100% oxygen, hyperbaric oxygen therapy\n Prognosis Risk of death: 1\u201331%\n Frequency >20,000 emergency visits for non-fire related cases per year (US)\n Deaths >400 non-fire related a year (US)\n Carbon monoxide poisoning typically occurs from breathing in carbon monoxide (CO) at excessive levels."
+    },
+    {
+     "title": "Carbon monoxide poisoning",
+     "section": "Chronic poisoning",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Carbon_monoxide_poisoning",
+     "kind": "zim",
+     "text": "Chronic exposure to relatively low levels of carbon monoxide may cause persistent headaches, lightheadedness, depression, confusion, memory loss, nausea, hearing disorders and vomiting. It is unknown whether low-level chronic exposure may cause permanent neurological damage. Typically, upon removal from exposure to carbon monoxide, symptoms usually resolve themselves, unless there has been an episode of severe acute poisoning. However, one case noted permanent memory loss and learning problems after a three-year exposure to relatively low levels of carbon monoxide from a faulty furnace.\n Chronic exposure may worsen cardiovascular symptoms in some people. Chronic carbon monoxide exposure might increase the risk of developing atherosclerosis. Long-term exposures to carbon monoxide present the greatest risk to persons with coronary heart disease and in females who are pregnant."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 241,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=241",
+     "kind": "pdf",
+     "text": "a ventilated shelter, incomplete combustion can cause carbon\n monoxide poisoning. Usually, there are no symptoms.\n Unconsciousness and death can occur without warning.\n Sometimes, however, pressure at the temples, burning of the eyes,"
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 197,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=197",
+     "kind": "pdf",
+     "text": "Any time you have an open flame, it may generate \n carbon monoxide. Always check your ventilation. Even in a ventilated shelter, \n incomplete combustion can cause carbon monoxide poisoning. Usually, there are no \n symptoms. Unconsciousness and death can occur without warning. Sometimes, however, \n pressure at the temples, burning of the eyes, headache, pounding pulse, drowsiness, or \n nausea may occur. The one characteristic, visible sign of carbon monoxide poisoning is a \n cherry red coloring in the tissues of the lips, mouth, and inside of the eyelids. Get into \n fresh air at once if you have any of these symptoms. \n There are several types of field-expedient shelters you can quickly build or employ. \n Many use snow for insulation. \n Snow Cave Shelter  \n The snow cave shelter (Figure 15-4) is a most effective shelter because of the insulating \n qualities of snow. Remember that it takes time and energy to build and that you will get \n wet while building it."
+    },
+    {
+     "title": "Wildfire Smoke: A Guide for Public Health Officials",
+     "section": "",
+     "page": 82,
+     "link": "/library/pdf/medical/epa-wildfire-smoke.pdf#page=82",
+     "kind": "pdf",
+     "text": "E-2\n 4. Carbon monoxide.\n \u2022 Wildland fire cleanup activities may involve the use of  gasoline or diesel powered pumps, generators, and\n pressure washers. This equipment releases carbon monoxide (CO), a deadly, colorless, odorless gas. It is\n important that homeowners and workers protect themselves from CO poisoning.\n       Safety Measures\n       To avoid the risk of  CO poisoning:\n \u2022 Never bring gas or diesel powered machines indoors.\n \u2022 Only operate these machines in well-ventilated areas.\n \u2022 Do not work near exhaust gases (CO poisoning can occur even outdoors near exhaust from engines that\n generate high concentrations of  CO).\n \u2022 Shut off  the equipment immediately and seek medical attention if  you experience symptoms of  CO\n poisoning.\n \u2022 To learn more, visit NIOSH\u2019s webpages: Carbon Monoxide (https://www.cdc.gov/niosh/topics/cocomp/) or Carbon Monoxide Hazards from Small Gasoline Powered Engines (https://www.cdc.gov/\n niosh/topics/co/).\n 5. Confined spaces."
+    }
+   ],
+   "similarity": 0.8125,
+   "text": "Headache, dizziness, weakness, vomiting, chest pain, confusion [1]. Unconsciousness and death can occur without warning [3]. Pressure at the temples, burning of the eyes, headache, pounding pulse, drowsiness, or nausea may occur [4]. The one characteristic, visible sign of carbon monoxide poisoning is a cherry red coloring in the tissues of the lips, mouth, and inside of the eyelids [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.9,
+   "total_s": 8.26,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 951,
+    "prompt_ms": 1613.831,
+    "prompt_per_token_ms": 1.6969831756046265,
+    "prompt_per_second": 589.2810337637585,
+    "predicted_n": 90,
+    "predicted_ms": 6362.652,
+    "predicted_per_token_ms": 71.49047191011236,
+    "predicted_per_second": 13.987878010615699
+   }
+  },
+  {
+   "id": "m8",
+   "cat": "medical",
+   "q": "How do I treat a rattlesnake bite?",
+   "sources": [
+    {
+     "title": "FM 4-25.11 First Aid (2002)",
+     "section": "",
+     "page": 141,
+     "link": "/library/pdf/medical/fm-4-25-11-first-aid.pdf#page=141",
+     "kind": "pdf",
+     "text": "may occur.\n \u2022 In most cases of insect bites the reaction will be mild and\n localized; use ice or cold compresses (if available) on the site of the bite/\n sting. This will help reduce swelling, ease the pain, and slow the\n absorption of venom. Meat tenderizer (to neutralize the venom) or\n calamine lotion (to reduce itching) may be applied locally. If necessary,\n seek medical assistance.\n \u2022 In more serious reactions (severe and rapid swelling,\n allergic symptoms, and so forth) treat the bite/sting like you would treat a\n snakebite; that is, apply constricting bands above and below the site.\n \u2022 Be prepared to perform basic life-support measures, such\n as rescue breathing.\n \u2022 Reassure the casualty and keep him calm.\n \u2022 In serious reactions, attempt to capture the insect for\n positive identification; however, be careful not to become a casualty yourself.\n \u2022 If the reaction to the bite/sting appears serious, seek\n medical assistance."
+    },
+    {
+     "title": "Cat bite",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Cat_bite",
+     "kind": "zim",
+     "text": "Cat bites are treated by washing and then irrigating the bite wound with water and isopropyl alcohol. Often, a tetanus shot is prescribed. Suturing may be required in severe injuries. A person who has been bitten by a cat with rabies will need specialized treatment. If a cat has bitten someone, and there is no evidence that the cat has been vaccinated against rabies, the person will be treated for rabies infection."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 469,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=469",
+     "kind": "pdf",
+     "text": "Mojave rattlesnake  \n Crotalus scutulatus  \n  \n Description: This snake's entire body is a pallid or sandy odor with darker diamondshaped markings bordered by lighter-colored scales and black bands around the tail. \n Characteristics: Although this rattlesnake is of moderate size, its bite is very serious. Its \n venom has quantities of neurotoxic elements that affect the central nervous system. \n Deaths have resulted from this snake's bite. \n Habitat: Found in arid regions, deserts, and rocky hillsides from sea level to 2400-meter \n elevations. \n Length: Average 75 centimeters, maximum 1.2 meters. \n Distribution: Mojave Desert in California, Nevada, southwest Arizona, and Texas into \n Mexico."
+    },
+    {
+     "title": "Mangum",
+     "section": "Do",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Mangum",
+     "kind": "zim",
+     "text": "Rattlesnake Derby. Every April, Mangum hosts its annual Rattlesnake Derby. Attractions include the rattlesnake hunt for professional and amateur rattlesnake hunters (guides are available to show newbie hunters the ropes), a bus safari, the snake tent (where you can come nose to nose with captured rattlesnakes), carnival rides, flea market stalls, fantastic food (including fried rattlesnake find out for yourself if it really tastes like chicken), live music, and the crowning of the Rattlesnake Princess. Admission is free. For exact dates and times contact the Mangum City Hall."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 559,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=559",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n E-30\n Western diamondback rattlesnake\n Crotalus atrox \n Description: The body is a light buff color with darker brown diamond-shaped\n markings. The tail has heavy black and white bands. \n Characteristics: This bold rattlesnake holds its ground. When coiled and rattling,\n it is ready to defend itself. It injects a large amount of venom when it bites,\n making it one of the most dangerous snakes. Its venom is hemotoxic, causing\n considerable pain and tissue damage. \n Habitat: It is a very common snake over its range. It is found in grasslands,\n deserts, woodlands, and canyons. \n Length: Average 1.5 meters (5 feet), maximum 2 meters (7 feet).\n Distribution: Southwest United States, particularly southeast California,\n Oklahoma, Texas, New Mexico, and Arizona (Figure E-17, page E-31)."
+    }
+   ],
+   "similarity": 0.7552083333333334,
+   "text": "1. Apply constricting bands above and below the site of the bite to slow the spread of venom [1].  \n2. Use ice or cold compresses on the bite site to reduce swelling and ease pain [1].  \n3. Seek medical assistance immediately, as rattlesnake venom can be severe and life-threatening [1].  \n4. Do not attempt to capture the snake for identification; this can put you at risk [1].  \n5. If available, wash the wound with water and isopropyl alcohol, and consider a tetanus shot [2].  \n6. Monitor for severe reactions such as swelling, allergic symptoms, or difficulty breathing, and be prepared to perform basic life-support measures [1].",
+   "grounded": true,
+   "cited": [
+    1,
+    2
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.7,
+   "total_s": 11.25,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 889,
+    "prompt_ms": 1458.699,
+    "prompt_per_token_ms": 1.6408312710911137,
+    "prompt_per_second": 609.4471854714373,
+    "predicted_n": 149,
+    "predicted_ms": 9553.477,
+    "predicted_per_token_ms": 64.55052027027027,
+    "predicted_per_second": 15.49174190716113
+   }
+  },
+  {
+   "id": "m9",
+   "cat": "medical",
+   "q": "How can I tell if a wound is infected?",
+   "sources": [
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 42,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=42",
+     "kind": "pdf",
+     "text": "on the dressing indicate infection is present. \n To treat an infected wound-- \n \u2022 Place a warm, moist compress directly on the infected wound. Change the \n compress when it cools, keeping a warm compress on the wound for a total of 30 \n minutes. Apply the compresses three or four times daily. \n \u2022 Drain the wound. Open and gently probe the infected wound with a sterile \n instrument. \n \u2022 Dress and bandage the wound. \n \u2022 Drink a lot of water."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 57,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=57",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 4-27\n \u2022 Use heat after 24 to 48 hours to help prevent the spread of\n local infection. Heat also helps to draw out an infection.\n \u2022 Keep the wound covered with a dry, sterile dressing.\n \u2022 Have the victim drink large amounts of fluids until the\n infection is gone.\n WOUNDS\n 4-89. An interruption of the skin\u2019s integrity characterizes\n wounds. These wounds could be open wounds, skin diseases,\n frostbite, trench foot, or burns.\n  OPEN WOUNDS\n 4-90. Open wounds are serious in a survival situation, not only\n because of tissue damage and blood loss, but also because they\n may become infected. Bacteria on the object that made the\n wound, on the individual\u2019s skin and clothing, or on other foreign\n material or dirt that touches the wound may cause infection.\n 4-91. By taking proper care of the wound you can reduce further\n contamination and promote healing. Clean the wound as soon as\n possible after it occurs by\u2014\n \u2022 Removing or cutting clothing away from the wound."
+    },
+    {
+     "title": "Surgical site infection",
+     "section": "Symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Surgical_site_infection",
+     "kind": "zim",
+     "text": "The symptoms of a surgical site infection (SSI) can vary depending on the severity and type of infection. Common signs include redness and pain around the area of the surgical wound. A cloudy or purulent fluid may drain from the wound, indicating infection. Fever is another common symptom, which may accompany other signs such as increased warmth, swelling, or delayed healing at the surgical site. Additional symptoms may also occur, depending on the nature and extent of the infection."
+    },
+    {
+     "title": "Livedoid dermatitis",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Livedoid_dermatitis",
+     "kind": "zim",
+     "text": "Depending on the extent and state of infection of the wound, the condition may require antibiotics, wound debridement in early stages, and corrective plastic surgery in late stages."
+    },
+    {
+     "title": "Chronic wound",
+     "section": "Chronic wound",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Chronic_wound",
+     "kind": "zim",
+     "text": "A chronic wound is a wound that does not progress through the normal stages of wound healing\u2014hemostasis, inflammation, proliferation, and remodeling\u2014in a predictable and timely manner. Typically, wounds that do not heal within three months are classified as chronic. Chronic wounds may remain in the inflammatory phase due to factors like infection or bacterial burden, ischaemia, presence of necrotic tissue, improper moisture balance of wound site, or underlying diseases such as diabetes mellitus.\n In acute wounds, a regulated balance of pro-inflammatory cytokines (signalling molecules) and proteases (enzymes) prevent the degradation of the extracellular matrix (ECM) and collagen to ensure proper wound healing.\n In chronic wounds, there is excessive levels of inflammatory cytokines and proteases, leading to excessive degradation of the ECM and collagen. This disrupts tissue repair and impedes recovery, keeping the wound in a non-healing state."
+    }
+   ],
+   "similarity": 0.7447916666666667,
+   "text": "Look for redness, pain, and swelling around the wound [3]. Check if there is cloudy or purulent fluid draining from the wound [3]. Fever may also indicate infection [3]. If the wound is not healing within three months, it may be chronic and infected [5].",
+   "grounded": true,
+   "cited": [
+    3,
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.37,
+   "total_s": 5.1,
+   "timings": {
+    "cache_n": 139,
+    "prompt_n": 740,
+    "prompt_ms": 1117.447,
+    "prompt_per_token_ms": 1.5100635135135134,
+    "prompt_per_second": 662.2238012183129,
+    "predicted_n": 59,
+    "predicted_ms": 3725.086,
+    "predicted_per_token_ms": 64.22562068965517,
+    "predicted_per_second": 15.570110327654183
+   }
+  },
+  {
+   "id": "w1",
+   "cat": "survival",
+   "q": "How much bleach do I add to a gallon of water to make it safe to drink?",
+   "sources": [
+    {
+     "title": "Emergency Disinfection of Drinking Water",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/medical/epa-water-disinfection.pdf#page=1",
+     "kind": "pdf",
+     "text": "\u2212 Locate a clean dropper from your medicine cabinet or emergency supply kit. \n \u2212 Locate a fresh liquid chlorine bleach or liquid chlorine bleach that is stored \n at room temperatures for less than one year. \n \u2212 Use the table on the next page as a guide to decide how much bleach you \n should add to the water, for example, add 8 drops of 6 % bleach or 6 drops \n of 8.25% bleach to each gallon of water. Double the amount of bleach if the \n water is cloudy, colored, or very cold. \n \u2212 Stir and let stand for 30 minutes. The water should have a slight chlorine \n odor. If it doesn\u2019t, repeat the dosage and let stand for another 15 minutes \n before use. \n \u2212 If the chlorine taste is too strong, pour the water from one clean container \n to another and let it stand for a few hours before use. \n EMERGENCY DISINFECTION  \n OF DRINKING WATER"
+    },
+    {
+     "title": "Emergency Disinfection of Drinking Water",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/medical/epa-water-disinfection.pdf#page=2",
+     "kind": "pdf",
+     "text": "water stand for at least 30 minutes before use. \n \uf0b7 Water disinfection tablets. You can disinfect \n water with tablets that contain chlorine, iodine, \n chlorine dioxide, or other disinfecting agents. \n These tablets are available online or at \n pharmacies and sporting goods stores. Follow the \n instructions on the product label as each product \n may have a different strength. \n  \n MORE INFORMATION \n World Health Organization (WHO), 2015. Technical \n Briefing on Boil Water. \n Safe Drinking Water Hotline 1-800-426-4791 \n water.epa.gov/drink/hotline \n Volume of \n Water \n Amount of 6% \n Bleach to Add\u2020  \n Amount of 8.25% \n Bleach to Add\u2020  \n 1 quart/liter 2 drops 2 drops \n 1 gallon 8 drops 6 drops \n 2 gallons \n 16 drops  \n (1/4 tsp) \n 12 drops  \n (1/8 tsp) \n 4 gallons 1/3 tsp 1/4 tsp \n 8 gallons 2/3 tsp 1/2 tsp"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 101,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=101",
+     "kind": "pdf",
+     "text": "too much potassium permanganate to drink safely. Either\n add more water to dilute the mixture or save it for use as\n an antiseptic solution. If the water becomes a full red, like\n the color of cranberry juice, the solution may be used as an\n antifungal solution.\n \u2022 Boil your drinking water. This is the safest method of\n purifying your drinking water. By achieving a rolling boil,\n you can ensure that you are destroying all living\n waterborne pathogens.\n 6-32. By drinking nonpotable water you may contract diseases or\n swallow organisms that can harm you and may easily lead to\n potentially fatal waterborne illnesses.\n 6-33. Two of the most prevalent pathogens found in most water\n sources throughout the world are\u2014\n \u2022 Giardia, which causes Giardiasis (beaver fever). It is\n characterized by an explosive, watery diarrhea\n accompanied by severe cramps lasting 7 to 14 days.\n \u2022 Cryptosporidium, which causes Cryptosporidiosis. It is\n much like Giardiasis, only more severe and prolonged, and"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 101,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=101",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 6-14\n equivalent is usually 2 percent strength, so 10 drops will\n be needed. Let stand for 30 minutes. If the water is cold\n and clear, wait 60 minutes. If it\u2019s very cold or cloudy, add 4\n drops and wait 60 minutes.\n \u2022 Place 2 drops of chlorine bleach (5.25 percent sodium\n hypochlorite) in a canteen of water. Let stand 30 minutes.\n If the water is cold or cloudy, wait 60 minutes. Remember\n that not all bleach is the same around the world; check the\n available level of sodium hypochlorite.\n \u2022 Use potassium permanganate, commonly marketed as\n Condy\u2019s Crystals, for a number of applications, including\n emergency disinfection of water. The crystals are of a\n nonuniform size, so you must judge the actual dosage by\n the color of the water after adding the crystals. Add three\n small crystals to 1 liter (1 quart) of water. If the water\n turns a bright pink after waiting 30 minutes, the water is\n considered purified. If the water turns a dark pink, there is"
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 21,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=21",
+     "kind": "pdf",
+     "text": "\u2022 Delayed capillary refill in fingernail beds. \n \u2022 Trench line down center of tongue. \n \u2022 Thirst. Last on the list because you are already 2 percent dehydrated by the time \n you crave fluids. \n You replace the water as you lose it. Trying to make up a deficit is difficult in a survival \n situation, and thirst is not a sign of how much water you need. \n Most people cannot comfortably drink more than 1 liter of water at a time. So, even when \n not thirsty, drink small amounts of water at regular intervals each hour to prevent \n dehydration. \n If you are under physical and mental stress or subject to severe conditions, increase your \n water intake. Drink enough liquids to maintain a urine output of at least 0.5 liter every 24 \n hours. \n In any situation where food intake is low, drink 6 to 8 liters of water per day. In an \n extreme climate, especially an arid one, the average person can lose 2.5 to 3.5 liters of \n water per hour."
+    }
+   ],
+   "similarity": 0.7838541666666666,
+   "text": "Add 8 drops of 6% bleach to each gallon of water [1]. Double the amount of bleach if the water is cloudy, colored, or very cold [1]. Stir and let the water stand for 30 minutes before use [1]. If it doesn\u2019t have a slight chlorine odor, repeat the dosage and let stand for another 15 minutes [1].",
+   "grounded": true,
+   "cited": [
+    1
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.64,
+   "total_s": 7.97,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1286,
+    "prompt_ms": 2373.178,
+    "prompt_per_token_ms": 1.8453950233281493,
+    "prompt_per_second": 541.8893989409981,
+    "predicted_n": 78,
+    "predicted_ms": 5328.656,
+    "predicted_per_token_ms": 69.20332467532468,
+    "predicted_per_second": 14.450172801546957
+   }
+  },
+  {
+   "id": "w2",
+   "cat": "survival",
+   "q": "How long should I boil water to make it safe?",
+   "sources": [
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 378,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=378",
+     "kind": "pdf",
+     "text": "packages of processed food are safe. To ensure safety,\n decontaminate all food containers by washing with soap and\n water or by boiling the container in water for 10 minutes."
+    },
+    {
+     "title": "Emergency Disinfection of Drinking Water",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/medical/epa-water-disinfection.pdf#page=1",
+     "kind": "pdf",
+     "text": "and protozoa (WHO, 2015). \n \u2212 If water is cloudy, let it settle and filter it through a clean cloth, paper towel, \n or coffee filter. \n \u2212 Bring water to a rolling boil for at least one minute. At altitudes above 5,000 \n feet (1,000 meters), boil water for three minutes. \n \u2212 Let water cool naturally and store it in clean containers with covers. \n \u2212 To improve the flat taste of boiled water, add one pinch of salt to each \n quart or liter of water, or pour the water from one clean container to \n another several times. \n \uf071 Disinfect water using household bleach, if you can\u2019t boil water. Only use \n regular, unscented chlorine bleach products that are suitable for disinfection \n and sanitization as indicated on the label. The label may say that the active \n ingredient contains 6 or 8.25% of sodium hypochlorite. Do not use scented, \n color safe, or bleaches with added cleaners. \n \u2212 If water is cloudy, let it settle and filter it through a clean cloth, paper towel, \n or coffee filter."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 304,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=304",
+     "kind": "pdf",
+     "text": "If water in sealed containers is not available, your next choice, only under emergency \n conditions, is water from springs. Again, boil the water for at least 10 minutes before \n drinking. Keep the water covered while boiling to prevent contamination by airborne \n pathogens. Your last choice, only in an extreme emergency, is to use standing water. \n Vectors and germs can survive easily in stagnant water. Boil this water as long as \n practical to kill all organisms. Filter this water through a cloth to remove the dead \n vectors. Use water purification tablets in all cases. \n Food Procurement  \n Food procurement, like water procurement, is not impossible, but you must take special \n precautions. Your combat rations are sealed, and you can assume they are not \n contaminated. You can also assume that sealed containers or packages of processed food \n are safe. To ensure safety, decontaminate all food containers by washing with soap and"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 378,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=378",
+     "kind": "pdf",
+     "text": "the sealed container is not contaminated. Wash the water\n container thoroughly with soap and water or boil it for at least 10\n minutes before breaking the seal.\n 23-79. If water in sealed containers is not available, your next\n choice, only under emergency conditions, is water from\n springs. Again, boil the water for at least 10 minutes before\n drinking. Keep the water covered while boiling to prevent\n contamination by airborne pathogens. Your last choice, only in\n an extreme emergency, is to use standing water. Vectors and\n germs can survive easily in stagnant water. Boil this water as\n long as practicable to kill all organisms. Filter this water through\n a cloth to remove the dead vectors. Use water purification tablets\n in all cases.\n  FOOD PROCUREMENT\n 23-80. Food procurement, like water procurement, is not\n impossible, but you must take special precautions. Your combat\n rations are sealed, and you can assume they are not\n contaminated. You can also assume that sealed containers or"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 8,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=8",
+     "kind": "pdf",
+     "text": "destroy bacteria in low-acid canned food ranges from 20 to 100 minutes. The exact time depends \n on the kind of food being canned, the way it is packed into jars, and the size of jars. The time \n needed to safely process low-acid foods in a boiling-water canner ranges from 7 to 11 hours; the \n time needed to process acid foods in boiling water varies from 5 to 85 minutes."
+    }
+   ],
+   "similarity": 0.7578125,
+   "text": "Boil water for at least one minute at sea level. At altitudes above 5,000 feet (1,000 meters), boil water for three minutes [2].",
+   "grounded": true,
+   "cited": [
+    2
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.69,
+   "total_s": 3.99,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 906,
+    "prompt_ms": 1401.084,
+    "prompt_per_token_ms": 1.546450331125828,
+    "prompt_per_second": 646.6421713473283,
+    "predicted_n": 40,
+    "predicted_ms": 2299.515,
+    "predicted_per_token_ms": 58.96192307692307,
+    "predicted_per_second": 16.96009810764444
+   }
+  },
+  {
+   "id": "s1",
+   "cat": "survival",
+   "q": "How do I find north without a compass using a stick and the sun?",
+   "sources": [
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 308,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=308",
+     "kind": "pdf",
+     "text": "The earth\u2019s relationship to the sun can help you to\n determine direction on earth. The sun always rises in the east\n and sets in the west, but not exactly due east or due west. There\n is also some seasonal variation. Shadows will move in the\n opposite direction of the sun. In the Northern Hemisphere, they\n will move from west to east, and will point north at noon. In the\n Southern Hemisphere, shadows will indicate south at noon. With\n practice, you can use shadows to determine both direction and\n time of day. The shadow methods used for direction finding are\n the shadow-tip and watch methods."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 252,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=252",
+     "kind": "pdf",
+     "text": "The earth's relationship to the sun can help you to determine direction on earth. The sun \n always rises in the east and sets in the west, but not exactly due east or due west. There is \n also some seasonal variation. In the northern hemisphere, the sun will be due south when \n at its highest point in the sky, or when an object casts no appreciable shadow. In the \n southern hemisphere, this same noonday sun will mark due north. In the northern \n hemisphere, shadows will move clockwise. Shadows will move counterclockwise in the \n southern hemisphere. With practice, you can use shadows to determine both direction and \n time of day. The shadow methods used for direction finding are the shadow-tip and watch \n methods. \n Shadow-Tip Methods"
+    },
+    {
+     "title": "TC 3-25.26 Map Reading and Land Navigation (2013)",
+     "section": "",
+     "page": 97,
+     "link": "/library/pdf/survival/tc-3-25-26-land-nav.pdf#page=97",
+     "kind": "pdf",
+     "text": "Navigation Equipment and Methods  \n 15 November 2013 TC 3-25.26 8-7 \n  \n Figure 8-6. Deliberate offset to the objective \n FIELD-EXPEDIENT METHODS \n 8-16. When a compass is not available, different techniques may be used to determine the four cardinal \n directions. The shadow-tip, watch, and star methods are outlined below. \n SHADOW-TIP METHOD \n 8-17. The shadow-tip method (see Figure 8-7) is a simple and accurate technique to find direction by the sun. It \n consists of four basic steps: \n z Step 1. Place a stick or branch into the ground at a level spot where a distinctive shadow is cast. \n Mark the shadow tip with a stone, twig, or other means. This first shadow mark is always the  \n west direction. \n z Step 2. Wait 10 to 15 minutes until the shadow tip moves a few inches. Mark the new position of the \n shadow tip in the same way as the first. \n z Step 3. Draw a straight line through the two marks to obtain an approximate east-west line. \n z Step 4."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 308,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=308",
+     "kind": "pdf",
+     "text": "18-1\n Chapter 18\n Field-Expedient Direction Finding\n In a survival situation, you will be extremely\n fortunate if you happen to have a map and\n compass. If you do have these two pieces of\n equipment, you will most likely be able to move\n toward help. If you are not proficient in using a\n map and compass, you must take the steps to gain\n this skill. \n There are several methods by which you can\n determine direction by using the sun and the\n stars. These methods, however, will give you only\n a general direction. You can come up with a more\n nearly true direction if you know the terrain of the\n territory or country.\n You must learn all you can about the terrain of\n the country or territory to which you or your unit\n may be sent, especially any prominent features or\n landmarks. This knowledge of the terrain\n together with using the methods explained below\n will let you come up with fairly true directions to\n help you navigate.\n USING THE SUN AND SHADOWS\n 18-1."
+    },
+    {
+     "title": "TC 3-25.26 Map Reading and Land Navigation (2013)",
+     "section": "",
+     "page": 94,
+     "link": "/library/pdf/survival/tc-3-25-26-land-nav.pdf#page=94",
+     "kind": "pdf",
+     "text": "Chapter 8  \n 8-4 TC 3-25.26 15 November 2013 \n  \n Figure 8-3. Compass-to-cheek technique \n PRESETTING A COMPASS AND FOLLOWING AN AZIMUTH \n 8-11. Although different models of the lensatic compass vary somewhat in the details of their use, the \n principles are the same. During daylight hours or with a light source\u2014 \n z Hold the compass level in the palm of the hand. \n z Rotate it until the desired azimuth falls under the fixed black index line (for example, 320 degrees), \n maintaining the azimuth as prescribed. (See Figure 8-4.) \n z Turn the bezel ring until the luminous line is aligned with the north-seeking arrow. Once the \n alignment is obtained, the compass is preset. \n z To follow an azimuth, assume the centerhold technique, and turn your body until the north-seeking \n arrow is aligned with the luminous line. Proceed forward in the direction of the front cover\u2019s sighting \n wire, which is aligned with the fixed black index line that contains the desired azimuth."
+    }
+   ],
+   "similarity": 0.71875,
+   "text": "1. Place a stick or branch into the ground at a level spot where a distinctive shadow is cast. Mark the shadow tip with a stone, twig, or other means. This first shadow mark is always the west direction [3].  \n2. Wait 10 to 15 minutes until the shadow tip moves a few inches. Mark the new position of the shadow tip in the same way as the first [3].  \n3. Draw a straight line through the two marks to obtain an approximate east-west line [3].  \n4. The direction perpendicular to this line, towards which the shadow moves, is approximately north [3].",
+   "grounded": true,
+   "cited": [
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.09,
+   "total_s": 10.49,
+   "timings": {
+    "cache_n": 153,
+    "prompt_n": 1115,
+    "prompt_ms": 1778.551,
+    "prompt_per_token_ms": 1.595113004484305,
+    "prompt_per_second": 626.9148312305917,
+    "predicted_n": 130,
+    "predicted_ms": 8394.459,
+    "predicted_per_token_ms": 65.07332558139535,
+    "predicted_per_second": 15.367279773479147
+   }
+  },
+  {
+   "id": "s2",
+   "cat": "survival",
+   "q": "How do I build a debris hut shelter?",
+   "sources": [
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 82,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=82",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 5-16\n  NATURAL SHELTERS\n 5-39. Do not overlook natural formations that provide shelter.\n Examples are caves, rocky crevices, clumps of bushes, small\n depressions, large rocks on leeward sides of hills, large trees with\n low-hanging limbs, and fallen trees with thick branches.\n However, when selecting a natural formation\u2014\n \u2022 Stay away from low ground such as ravines, narrow\n valleys, or creek beds. Low areas collect the heavy cold air\n at night and are therefore colder than the surrounding\n high ground. Thick, brushy, low ground also harbors more\n insects.\n \u2022 Check for poisonous snakes, ticks, mites, scorpions, and\n stinging ants.\n \u2022 Look for loose rocks, dead limbs, coconuts, or other natural\n growth than could fall on your shelter.\n  DEBRIS HUT\n 5-40. For warmth and ease of construction, the debris hut (Figure\n 5-11, page 5-17) is one of the best. When shelter is essential to\n survival, build this shelter.\n 5-41. To make a debris hut, you should\u2014"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 83,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=83",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 5-17\n Figure 5-11. Debris Hut\n \u2022 Place a 30-centimeter (1-foot) layer of insulating material\n inside the shelter.\n \u2022 At the entrance, pile insulating material that you can drag\n to you once inside the shelter to close the entrance or build\n a door.\n \u2022 As a final step in constructing this shelter, add shingling\n material or branches on top of the debris layer to prevent\n the insulating material from blowing away in a storm.\n  TREE-PIT SNOW SHELTER\n 5-42. If you are in a cold, snow-covered area where evergreen\n trees grow and you have a digging tool, you can make a tree-pit\n shelter (Figure 5-12, page 5-18).\n 5-43. To make this shelter, you should\u2014\n \u2022 Find a tree with bushy branches that provides overhead\n cover."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 61,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=61",
+     "kind": "pdf",
+     "text": "Natural Shelters  \n Do not overlook natural formations that provide shelter. Examples are caves, rocky \n crevices, clumps of bushes, small depressions, large rocks on leeward sides of hills, large \n trees with low-hanging limbs, and fallen trees with thick branches. However, when \n selecting a natural formation-- \n \u2022 Stay away from low ground such as ravines, narrow valleys, or creek beds. Low \n areas collect the heavy cold air at night and are therefore colder than the \n surrounding high ground. Thick, brushy, low ground also harbors more insects. \n \u2022 Check for poisonous snakes, ticks, mites, scorpions, and stinging ants. \n \u2022 Look for loose rocks, dead limbs, coconuts, or other natural growth than could fall \n on your shelter. \n Debris Hut  \n For warmth and ease of construction, this shelter is one of the best. When shelter is \n essential to survival, build this shelter. \n To make a debris hut (Figure 5-11)--"
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 61,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=61",
+     "kind": "pdf",
+     "text": "\u2022 At the entrance, pile insulating material that you can drag to you once inside the \n shelter to close the entrance or build a door. \n \u2022 As a final step in constructing this shelter, add shingling material or branches on \n top of the debris layer to prevent the insulating material from blowing away in a \n storm."
+    },
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 13,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=13",
+     "kind": "pdf",
+     "text": "rumbling sounds. \n \u2022 Evacuate an area immediately after \n authorities tell you to. Signs of a landslide \n may not be visible, but the danger still \n exists. \n \u2022 Move away from the path of a landslide or \n debris flow. You may not be able to escape \n from the mudslide or debris flow once it \n starts, so stay away from the outer edges. \n \u2022 During landslide conditions, avoid rock \n ledges, bases of steep slopes, ravines, \n drainages, or narrow canyons. \n \u2022 After a landslide, stay away from the \n sliding area because more earth, rock, or \n debris may come loose. \n \u2022 Watch for flooding after a landslide, mud \n flow, or debris flow. Floods sometimes \n follow because they may be started by the \n same event. \n      Nuclear Explosion \n \u2022 Get inside the nearest building to avoid \n radiation. The best locations are \n underground and in the middle of larger \n buildings made of brick or concrete. \n \u2022 Stay away from the outer walls and roof. \n This will help provide protection from the"
+    }
+   ],
+   "similarity": 0.7421875,
+   "text": "1. Place a 30-centimeter (1-foot) layer of insulating material inside the shelter [1].  \n2. At the entrance, pile insulating material that you can drag to you once inside the shelter to close the entrance or build a door [4].  \n3. As a final step in constructing this shelter, add shingling material or branches on top of the debris layer to prevent the insulating material from blowing away in a storm [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.43,
+   "total_s": 8.52,
+   "timings": {
+    "cache_n": 153,
+    "prompt_n": 1083,
+    "prompt_ms": 2166.603,
+    "prompt_per_token_ms": 2.0005567867036014,
+    "prompt_per_second": 499.86084206474374,
+    "predicted_n": 97,
+    "predicted_ms": 6086.351,
+    "predicted_per_token_ms": 63.39948958333333,
+    "predicted_per_second": 15.772997646701613
+   }
+  },
+  {
+   "id": "s3",
+   "cat": "survival",
+   "q": "How do I start a fire without matches?",
+   "sources": [
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 111,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=111",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 7-8\n 7-18. There are several other ways to lay a fire that are quite\n effective. Your situation and the material available in the area\n may make another method more suitable.\n HOW TO LIGHT A FIRE\n 7-19. Always light your fire from the upwind side. Make sure you\n lay the tinder, kindling, and fuel so that your fire will burn as\n long as you need it. Igniters provide the initial heat required to\n start the tinder burning. They fall into two categories: modern\n methods and primitive methods.\n  MODERN METHODS\n 7-20. Modern igniters use modern devices. These are items that\n we normally think of to start a fire.\n  Matches\n 7-21. Make sure these matches are waterproof. Also, store them\n in a waterproof container along with a dependable striker pad.\n  Convex Lens\n 7-22. Use this method (Figure 7-6) only on bright, sunny days.\n The lens can come from binoculars, a camera, telescopic sights, or\n magnifying glasses. Angle the lens to concentrate the sun\u2019s rays\n on the tinder."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 87,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=87",
+     "kind": "pdf",
+     "text": "There are several other ways to lay a fire that are quite effective. Your situation and the \n material available in the area may make another method more suitable. \n HOW TO LIGHT A FIRE \n Always light your fire from the upwind side. Make sure to lay your tinder, kindling, and \n fuel so that your fire will burn as long as you need it. Igniters provide the initial heat \n required to start the tinder burning. They fall into two categories: modern methods and \n primitive methods. \n Modern Methods  \n Modem igniters use modem devices--items we normally think of to start a fire. \n Matches  \n Make sure these matches are waterproof. Also, store them in a waterproof container \n along with a dependable striker pad. \n Convex Lens  \n Use this method (Figure 7-6) only on bright, sunny days. The lens can come from \n binoculars, camera, telescopic sights, or magnifying glasses. Angle the lens to \n concentrate the sun's rays on the tinder. Hold the lens over the same spot until the tinder"
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 201,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=201",
+     "kind": "pdf",
+     "text": "the fuel in the tank for storage, drawing on the supply only as you need it. Oil congeals in \n extremely cold temperatures, therefore, drain it from the vehicle or aircraft while still \n warm if there is no danger of explosion or fire. If you have no container, let the oil drain \n onto the snow or ice. Scoop up the fuel as you need it. \n CAUTION \n Do not expose flesh to petroleum, oil, and lubricants in extremely cold temperatures. The \n liquid state of these products is deceptive in that it can cause frostbite. \n Some plastic products, such as MRE spoons, helmet visors, visor housings, aid foam \n rubber will ignite quickly from a burning match. They will also burn long enough to help \n start a fire. For example, a plastic spoon will burn for about 10 minutes."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 247,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=247",
+     "kind": "pdf",
+     "text": "visor housings, and foam rubber will ignite quickly from a\n burning match. They will also burn long enough to help start a\n fire. For example, a plastic spoon will burn for about 10 minutes. \n 15-64. In cold weather regions, there are some hazards in using\n fires, whether to keep warm or to cook. For example\u2014\n \u2022 Fires have been known to burn underground, resurfacing\n nearby. Therefore, do not build a fire too close to a shelter. \n \u2022 In snow shelters, excessive heat will melt the insulating\n layer of snow that may also be your camouflage. \n \u2022 A fire inside a shelter lacking adequate ventilation can\n result in carbon monoxide poisoning. \n \u2022 A person trying to get warm or to dry clothes may become\n careless and burn or scorch his clothing and equipment. \n CAUTION\n Do not expose flesh to petroleum, oil, and lubricants in\n extremely cold temperatures. The liquid state of these\n products is deceptive in that it can cause frostbite."
+    },
+    {
+     "title": "Thermal burn",
+     "section": "Prevention",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Thermal_burn",
+     "kind": "zim",
+     "text": "It is important to teach children how to avoid fire and scalding. Firefighters and community leaders often lead such programs in schools and clinics.\n Smoke alarms installed in homes can reduce deaths resulting from fire by half. Homeowners should change batteries at least once a year and replace smoke alarms every decade. Before fire occurs, a family should practice evacuating the home, and when fire occurs the family must leave the residence immediately (within two minutes). Sources of flame, like matches, should be kept out of children's reach. Stoves, ovens, space-heaters, and candles must not be left unattended, and flammable objects must be kept at least 30 cm away from open flames. Fire extinguishers should be stored in the kitchen, where most house fires start."
+    }
+   ],
+   "similarity": 0.7578125,
+   "text": "Use a convex lens from binoculars, a camera, telescopic sights, or magnifying glasses. Angle the lens to concentrate the sun\u2019s rays on the tinder [1]. This method works only on bright, sunny days [1]. Ensure the tinder, kindling, and fuel are laid so the fire will burn as long as needed [1]. Light the fire from the upwind side [1]. If no lens is available, use primitive methods like friction [2]. Some plastic items, such as MRE spoons, can ignite quickly from a burning match and burn long enough to help start a fire [3].",
+   "grounded": true,
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.1,
+   "total_s": 10.27,
+   "timings": {
+    "cache_n": 164,
+    "prompt_n": 1118,
+    "prompt_ms": 1868.349,
+    "prompt_per_token_ms": 1.6711529516994632,
+    "prompt_per_second": 598.3892730961935,
+    "predicted_n": 127,
+    "predicted_ms": 8168.895,
+    "predicted_per_token_ms": 64.83250000000001,
+    "predicted_per_second": 15.42436278101261
+   }
+  },
+  {
+   "id": "s4",
+   "cat": "survival",
+   "q": "What should I do if a tornado is coming and I am in a mobile home?",
+   "sources": [
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 15,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=15",
+     "kind": "pdf",
+     "text": "can travel through plumbing and phone \n lines. \n \u2022 During thunderstorms, pay attention to \n alerts from public officials. Watch for fallen \n power lines and trees. \n \u2022 Consider buying surge protectors, \n lightning rods, or a lightning protection \n system to protect your home, appliances, \n and electronic devices. \n     Tornado \n \u2022 In the case of a tornado watch, stay close \n to a safe room, shelter, or sturdy building. \n \u2022 Know the signs of a tornado, including a \n rotating funnel-shaped cloud, an \n approaching cloud of debris, or a loud \n roar\u2014similar to a freight train. \n \u2022 Know where to go in your community \n should a tornado form. Consider building \n or installing your own safe room in your \n home or business. Every safe room that \n complies with FEMA guidelines will have a \n sign showing the entrance location. \n \u2022 The best shelter from a tornado is in a safe \n room built to FEMA P-361 standards, or a \n storm shelter built to ICC 500 standards. If"
+    },
+    {
+     "title": "Tornado Information Sheet",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/survival/ready-tornado.pdf#page=1",
+     "kind": "pdf",
+     "text": "BE PREPARED FOR A \n TORNADO\n FEMA V-1010/March 2018\n Tornadoes can \n destroy buildings, \n flip cars, and create \n deadly flying debris.\n Tornadoes are  \n violently rotating \n columns of air  \n that extend from \n a thunderstorm \n to the ground. Can happen anytime Bring intense winds Can happen anywhere Look like funnels\n IF YOU ARE UNDER A TORNADO WARNING,\n FIND SAFE SHELTER RIGHT AWAY\n Go to a safe room, \n basement, or storm cellar.\n If there is no basement, \n get to a small, interior room \n on the lowest level.\n Stay away from windows, \n doors, and outside walls.\n If you can safely get to a sturdy \n building, do so immediately.\n Do not get under an overpas or \n bridge. You\u2019re safer in a low, flat \n location.\n Watch out for flying debris that \n can cause injury or death.\n Use your arms to protect \n your head and neck.\n 1\n 200+ MPH"
+    },
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 16,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=16",
+     "kind": "pdf",
+     "text": "12    Ready.gov \n more information, please visit FEMA.gov \n for guidance about community and \n residential safe rooms. \n \u2022 During a tornado warning, seek shelter. \n The National Weather Service defines \n \u201cWatch\u201d and \u201cWarning\u201d differently for \n specific hazards, as explained at \n Weather.gov. Generally, a watch means \n conditions are possible, while a warning \n means an event is expected, imminent, or \n already happening. Follow both watches \n and warnings carefully to know the next \n actions to take. \n \u2022 Do not stay inside mobile homes or \n modular structures when tornadoes \n threaten. They are not safe. \n \u2022 Wear thick-soled shoes, long pants, and \n work gloves during cleanup. \n \u2022 After a tornado, take safety measures to \n avoid injury from debris, contaminated \n water, carbon monoxide poisoning, and \n electrocution. \n           Tsunami \n \u2022 If you live near or visit a coastal area, learn \n about the tsunami risk. Some communities \n disproportionately affected by tsunamis"
+    },
+    {
+     "title": "Tornado Information Sheet",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/ready-tornado.pdf#page=2",
+     "kind": "pdf",
+     "text": "Do not enter damaged buildings until \n you are told that they are safe.\n Save your phone calls for \n emergencies. Phone systems are \n often down or busy after a disaster. \n Use text messaging or social media to \n communicate with family and friends. \n Be careful during clean-up. Wear \n thick-soled shoes, long pants, and \n work gloves.\n Take an Active Role \n in Your Safety\n Go to Ready.gov/\n tornadoes. Download \n the FEMA app to get \n more information about \n preparing for a tornado.\n FEMA V-1010"
+    },
+    {
+     "title": "Tornado (West Virginia)",
+     "section": "Tornado (West Virginia)",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Tornado_%28West_Virginia%29",
+     "kind": "zim",
+     "text": "North America > United States > South (United States) > West Virginia > Metro Valley > Tornado (West Virginia)\n Tornado, also called Upper Falls, is a census-designated place (CDP) in Kanawha County, Metro Valley, West Virginia. Its official name has switched between Tornado and Upper Falls several times since its discovery in 1742 and both names are in common use today."
+    }
+   ],
+   "similarity": 0.7317708333333333,
+   "text": "Do not stay inside mobile homes or modular structures when tornadoes threaten. They are not safe [3]. Seek shelter in a safe room built to FEMA P-361 standards, or a storm shelter built to ICC 500 standards [1]. If no safe room is available, go to a small, interior room on the lowest level of a sturdy building [2]. Stay away from windows, doors, and outside walls. Use your arms to protect your head and neck [2].",
+   "grounded": true,
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.72,
+   "total_s": 8.23,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 927,
+    "prompt_ms": 1465.913,
+    "prompt_per_token_ms": 1.58135167206041,
+    "prompt_per_second": 632.3704067021713,
+    "predicted_n": 101,
+    "predicted_ms": 6517.517,
+    "predicted_per_token_ms": 65.17517,
+    "predicted_per_second": 15.343266461752227
+   }
+  },
+  {
+   "id": "s5",
+   "cat": "survival",
+   "q": "How far from the house should a generator run?",
+   "sources": [
+    {
+     "title": "What to Know About Portable Generators",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/cpsc-generators.pdf#page=2",
+     "kind": "pdf",
+     "text": "DO\u2019S\n \u2022 DO check that portable generators have had proper maintenance, and read and follow the labels, \n instructions, and warnings on the generator and in the owner\u2019s manual.\n \u2022 DO operate portable generators outside only, at least 20 feet away from the house, and direct the \n generator\u2019s exhaust away from the home and other buildings. \n \u2022 DO ask retailers for a portable generator with a safety feature to shut off automatically when high CO \n concentrations are present. Some models with CO shut-off also have reduced emissions. \n \u2022 DO install battery-operated CO alarms or CO alarms with battery backup outside sleeping areas, and on \n each floor of your home. Test alarms monthly. \n \u2022 DO know the symptoms of CO poisoning: headache, dizziness, weakness, nausea, vomiting, sleepiness, \n and confusion. If CO poisoning is suspected, get outside immediately, then call 911.\n \u2022 DO be a good neighbor. Check on neighbors during extended power outages.\n DON\u2019TS"
+    },
+    {
+     "title": "What to Know About Portable Generators",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/cpsc-generators.pdf#page=2",
+     "kind": "pdf",
+     "text": "\u2022 DON\u2019T operate a portable generator inside a home, garage, basement, crawlspace, shed or on a porch; \n and never leave a car running in an attached garage.\n \u2022 DON\u2019T use a portable generator near openings to your home including doors, windows or vents.\n \u2022 DON\u2019T ignore a CO alarm when it sounds. Get outside immediately, then call 911.\n CPSC468 0322\n CPSC Recommends Following These  \n Portable Generator and CO Safety Tips:"
+    },
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 15,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=15",
+     "kind": "pdf",
+     "text": "11    Ready.gov \n \u2022 Turn off or disconnect appliances and \n other equipment to protect them from \n quick power surges. Whenever possible, \n use surge protectors. \n \u2022 Avoid carbon monoxide poisoning. \n Generators, camp stoves, or charcoal grills \n should always be used outdoors and at \n least 20 feet away from windows. Never \n use a gas stovetop or oven to heat your \n home. Follow manufacturer instructions. \n \u2022 Check on your neighbors. Older adults and \n young children are especially vulnerable to \n extreme temperatures. \n \u2022 Keep perishable food cold to avoid illness. \n Keep a thermometer in your refrigerator \n and freezer to monitor the temperature. \n When in doubt, throw it out! Throw away \n any food that has been exposed to \n temperatures 40 degrees or higher for two \n hours or more, or that has an unusual \n odor, color, or texture. \n \u2022 If the power is out for more than a day, \n discard any medication that should be \n refrigerated, unless the drug\u2019s label says \n otherwise."
+    },
+    {
+     "title": "Keep Your Generator Outside (carbon monoxide)",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/medical/cdc-generator-co.pdf#page=1",
+     "kind": "pdf",
+     "text": "WHEN THE POWER GOES OUT,  \n KEEP YOUR GENERATOR OUTSIDE\n Portable back-up generators produce the poison gas  \n carbon monoxide (CO). CO is an odorless, colorless gas \n that kills without warning. It claims the lives of hundreds \n of people every year and makes thousands more ill. \n Follow these steps to keep your family safe.\n PORTABLE GENERATORS\n \u2714  Never use a generator inside your home or garage, \n even if doors and windows are open.\n \u2714  Only use generators outside, more than 20 feet away \n from your home, doors, and windows.\n CO DETECTORS\n \u2714  Install battery-operated or battery back-up CO \n detectors near every sleeping area in your home.\n \u2714  Check CO detectors regularly to be sure they are  \n functioning properly."
+    },
+    {
+     "title": "Power Outage Information Sheet",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/ready-power-outage.pdf#page=2",
+     "kind": "pdf",
+     "text": "other battery-powered lights. Don\u2019t use \n gas stoves or candles to heat your home. \n Always use fireplaces, portable heaters \n and wood-burning stoves safely.\n Don\u2019t leave a vehicle running inside a \n garage, even if the garage door is left \n open. If you use your vehicle as a source \n of power or warmth, make sure to run it in \n a well-ventilated place outside.\n Keep freezers and refrigerators closed. A \n refrigerator will keep food cold for about \n 4 hours. A full freezer will stay a safe \n temperature for about 48 hours. Do not \n store food in the outside or in the snow \n during cold weather.\n Unplug appliances, equipment and \n electronics to avoid damage from \n electrical surges. Use surge protection \n devices. \n Pay attention to water advisories. Boil \n water or use bottled water from your \n emergency supply kit, if needed. \n Be Safe \n AFTER\n When in doubt, throw it out! Throw \n away any refrigerated food that has been \n exposed to temperatures 40 degrees"
+    }
+   ],
+   "similarity": 0.7578125,
+   "text": "At least 20 feet away from the house [1].",
+   "grounded": true,
+   "cited": [
+    1
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.87,
+   "total_s": 2.76,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 988,
+    "prompt_ms": 1593.774,
+    "prompt_per_token_ms": 1.6131315789473684,
+    "prompt_per_second": 619.9122334785234,
+    "predicted_n": 14,
+    "predicted_ms": 891.89,
+    "predicted_per_token_ms": 68.60692307692308,
+    "predicted_per_second": 14.575788494096805
+   }
+  },
+  {
+   "id": "s6",
+   "cat": "survival",
+   "q": "How long does food stay safe in the fridge when the power is out?",
+   "sources": [
+    {
+     "title": "Power Outage Information Sheet",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/ready-power-outage.pdf#page=2",
+     "kind": "pdf",
+     "text": "other battery-powered lights. Don\u2019t use \n gas stoves or candles to heat your home. \n Always use fireplaces, portable heaters \n and wood-burning stoves safely.\n Don\u2019t leave a vehicle running inside a \n garage, even if the garage door is left \n open. If you use your vehicle as a source \n of power or warmth, make sure to run it in \n a well-ventilated place outside.\n Keep freezers and refrigerators closed. A \n refrigerator will keep food cold for about \n 4 hours. A full freezer will stay a safe \n temperature for about 48 hours. Do not \n store food in the outside or in the snow \n during cold weather.\n Unplug appliances, equipment and \n electronics to avoid damage from \n electrical surges. Use surge protection \n devices. \n Pay attention to water advisories. Boil \n water or use bottled water from your \n emergency supply kit, if needed. \n Be Safe \n AFTER\n When in doubt, throw it out! Throw \n away any refrigerated food that has been \n exposed to temperatures 40 degrees"
+    },
+    {
+     "title": "Power Outage Information Sheet",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/survival/ready-power-outage.pdf#page=2",
+     "kind": "pdf",
+     "text": "battery backup (if applicable) will last. \n Remember that landline phones will not \n work if the lines are damaged.\n Make sure your vehicle\u2019s gas tank has plenty \n of fuel before predicted extreme weather \n events in case there\u2019s a power outage. \n Install and use your generator safely. Store \n fuel safely. Plan to prioritize the things you \n will need to plug in. You may not be able to \n power all appliances at one time.\n Prepare to keep the refrigerator and \n freezer cold with ice. Keep a thermometer \n in the refrigerator and freezer so that \n you can make sure food stays at a safe \n temperature. Be prepared to throw away \n food that\u2019s no longer at a safe temperature.\n Survive \n DURING\n Avoid carbon monoxide poisoning. Use \n generators, camp stoves or charcoal grills \n outdoors, at least 20 feet away from any \n building openings like windows, doors or \n garages. Never use a gas stovetop, oven, \n grill or dryer to heat your home.\n Stay fire safe. Use flashlights, lanterns and"
+    },
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 31,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=31",
+     "kind": "pdf",
+     "text": "before using them again. Have the electrical \n system checked by an electrician before \n turning the power back on. \n Water and Sewage Systems \n Check with your local water authority that \n your water is safe to drink. You may have a \n Boil Water Notice in affect for your area. \n Food and Other Supplies \n Food in the refrigerator should be safe during \n a power outage if the power is out for no \n more than four hours, and if you kept the \n door closed. Throw away any perishable food \n (such as meat, poultry, fish, eggs, and \n leftovers) that have been above 40 degrees \n Fahrenheit for over two hours. Throw away \n all food and other supplies that may have \n been contaminated or have come into contact \n with floodwater or fire. \n Basements \n If your basement has flooded, pump it out \n slowly (about one third of the water per day) \n to avoid damage. The walls may collapse, and \n the floor may buckle, if you pump out the \n basement while the surrounding ground is \n still saturated."
+    },
+    {
+     "title": "Are You Ready? Guide to Citizen Preparedness",
+     "section": "",
+     "page": 15,
+     "link": "/library/pdf/survival/fema-are-you-ready.pdf#page=15",
+     "kind": "pdf",
+     "text": "11    Ready.gov \n \u2022 Turn off or disconnect appliances and \n other equipment to protect them from \n quick power surges. Whenever possible, \n use surge protectors. \n \u2022 Avoid carbon monoxide poisoning. \n Generators, camp stoves, or charcoal grills \n should always be used outdoors and at \n least 20 feet away from windows. Never \n use a gas stovetop or oven to heat your \n home. Follow manufacturer instructions. \n \u2022 Check on your neighbors. Older adults and \n young children are especially vulnerable to \n extreme temperatures. \n \u2022 Keep perishable food cold to avoid illness. \n Keep a thermometer in your refrigerator \n and freezer to monitor the temperature. \n When in doubt, throw it out! Throw away \n any food that has been exposed to \n temperatures 40 degrees or higher for two \n hours or more, or that has an unusual \n odor, color, or texture. \n \u2022 If the power is out for more than a day, \n discard any medication that should be \n refrigerated, unless the drug\u2019s label says \n otherwise."
+    },
+    {
+     "title": "Food spoilage",
+     "section": "Prevention",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Food_spoilage",
+     "kind": "zim",
+     "text": "A number of methods can be used either to delay and in some cases even totally prevent spoilage, or reduce food waste by minimizing the amount of food that is not consumed before it begins to spoil.\n Dehydration, curing, canning, fermentation, refrigeration, pressurizing, and preservatives are some common methods to extend the shelf life of food and beverages, though for most items, not indefinitely.\n Canned food has a particularly long shelf life as canning vacuum sealsed the food keeping out oxygen, which is needed by aerobic bacteria that spoil food. However, anaerobic bacteria like C. botulinum, which causes Botulism can still grow.\n A food rotation system uses the first in first out method (FIFO), which ensures that the first item purchased is the first item consumed. Another way to keep food from spoiling is by following a four step system: Clean, Separate, Cook, Chill."
+    }
+   ],
+   "similarity": 0.8203125,
+   "text": "Food in the refrigerator should be safe during a power outage if the power is out for no more than four hours, and if you kept the door closed [3]. A full freezer will stay a safe temperature for about 48 hours [1]. When in doubt, throw it out! Throw away any refrigerated food that has been exposed to temperatures 40 degrees or higher for two hours or more [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.15,
+   "total_s": 7.56,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1150,
+    "prompt_ms": 1851.778,
+    "prompt_per_token_ms": 1.610241739130435,
+    "prompt_per_second": 621.0247664676867,
+    "predicted_n": 85,
+    "predicted_ms": 5418.594,
+    "predicted_per_token_ms": 64.50707142857144,
+    "predicted_per_second": 15.502176394836003
+   }
+  },
+  {
+   "id": "s7",
+   "cat": "survival",
+   "q": "What are the steps of the universal edibility test?",
+   "sources": [
+    {
+     "title": "Tecumseh step test",
+     "section": "Tecumseh step test",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Tecumseh_step_test",
+     "kind": "zim",
+     "text": "Tecumseh step test\n Purpose test cardiovascular fitness\n The Tecumseh step test is an exercise test that researchers use to determine a person's cardiovascular fitness level.\n The Tecumseh step test is a modified version of the Harvard Step Test, and was developed by Professor Henry J. Montoye at the Department of Epidemiology, School of Public Health, University of Michigan. The main differences from the original Harvard protocol were the lower step height (8 inches instead of 20 inches), the more moderate stepping rate (24 steps/minute instead of 30 steps/minute) and the shorter duration (3 minutes instead of 5 minutes). These alterations made this test easier to perform in people across a wide range of ages and physical capacities, and therefore was more suitable for epidemiological studies. The rate of energy expenditure during the test corresponds to approximately five time the basal metabolic rate."
+    },
+    {
+     "title": "Universal neonatal hearing screening",
+     "section": "Universal neonatal hearing screening",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Universal_neonatal_hearing_screening",
+     "kind": "zim",
+     "text": "Universal neonatal hearing screening\n A newborn infant undergoes a hearing screening.\n Purpose early intervention/identification of deaf or hard-of-hearing infants\n Universal neonatal hearing screening (UNHS), which is part of early hearing detection and intervention (EHDI) programmes, refer to those services aimed at screening hearing of all newborns, regardless of the presence of a risk factor for hearing loss. UNHS is the first step in the EHDI program which indicates whether a newborn requires further audiological assessment to determine the presence or absence of permanent hearing loss. Newborn hearing screening uses objective testing methods (usually otoacoustic emission (OAE) testing or automated auditory brainstem response (ABR) testing) to screen the hearing of all newborns in a particular target region, regardless of the presence or absence of risk factors."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 162,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=162",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 9-6\n Figure 9-4. Root Structures\n 9-11. Learn as much as possible about the unique characteristics\n of plants you intend to use for food. Some plants have both edible\n and poisonous parts. Many are edible only at certain times of the\n year. Others may have poisonous relatives that look very similar\n to the varieties you can eat or use for medicine.\n  UNIVERSAL EDIBILITY TEST\n 9-12. There are many plants throughout the world. Tasting or\n swallowing even a small portion of some can cause severe\n discomfort, extreme internal disorders, and even death.\n Therefore, if you have the slightest doubt about a plant\u2019s edibility,\n apply the Universal Edibility Test (Figure 9-5, page 9-7) before\n eating any portion of it."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 164,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=164",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n 9-8\n 9-13. Before testing a plant for edibility, make sure there are\n enough plants to make the testing worth your time and effort.\n Each part of a plant (roots, leaves, flowers, and so on) requires\n more than 24 hours to test. Do not waste time testing a plant that\n is not relatively abundant in the area.\n 9-14. Remember, eating large portions of plant food on an empty\n stomach may cause diarrhea, nausea, or cramps. Two good\n examples of this are such familiar foods as green apples and wild\n onions. Even after testing plant food and finding it safe, eat it in\n moderation.\n 9-15. You can see from the steps and time involved in testing for\n edibility just how important it is to be able to identify edible\n plants.\n 9-16. To avoid potentially poisonous plants, stay away from any\n wild or unknown plants that have\u2014\n \u2022 Milky or discolored sap.\n \u2022 Beans, bulbs, or seeds inside pods.\n \u2022 A bitter or soapy taste.\n \u2022 Spines, fine hairs, or thorns."
+    },
+    {
+     "title": "Harvard step test",
+     "section": "Procedure",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Harvard_step_test",
+     "kind": "zim",
+     "text": "The test subject repeatedly steps onto and off of a platform every two seconds. The height of the platform is 20 inches or 51 centimetres for men and 16 inches or 41 centimetres for women. The rate of 30 steps per minute must be sustained for five minutes or until exhaustion. To ensure the right speed, a metronome is used. Exhaustion is the point at which the subject cannot maintain the stepping rate for 15 seconds. The subject immediately sits down on completion of the test, and the heartbeats are counted for 1 to 1.5, 2 to 2.5, and 3 to 3.5 minutes.\n The results are written down as time until exhaustion in seconds (\n t\n e\n {\\displaystyle t_{e}}\n ) and total heartbeats counted (\n h\n b\n {\\displaystyle h_{b}}\n ). It is plotted into a simple fitness index equation:\n t\n e\n \u2217\n 100\n h\n b\n \u2217\n 2\n {\\displaystyle {\\frac {t_{e}*100}{h_{b}*2}}}\n The outcome of the equation is rated as follows:\n Rating Fitness index\n Excellent > 96\n Good 83\u201396\n Average 68\u201382\n Low average 54\u201367\n Poor < 54"
+    }
+   ],
+   "similarity": 0.6848958333333333,
+   "text": "1. Touch the plant part with your fingers to see if it is harmful. If it is, do not eat it [3].  \n2. Chew a small portion of the plant and hold it in your mouth for 15 minutes. If it tastes bitter, soapy, or has a strange taste, do not eat it [3].  \n3. Swallow the small portion and wait 15 minutes. If you feel any burning, tingling, or other discomfort, do not eat it [3].  \n4. Wait 8 hours and check for any changes in your body, such as nausea, vomiting, or stomach cramps. If there are no changes, the plant may be edible [3].  \n5. Eat a small amount of the plant and wait 8 hours. If there are no adverse effects, it is likely safe to eat [3].",
+   "grounded": true,
+   "cited": [
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.14,
+   "total_s": 13.83,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1171,
+    "prompt_ms": 1870.693,
+    "prompt_per_token_ms": 1.5975175064047822,
+    "prompt_per_second": 625.9712309823151,
+    "predicted_n": 179,
+    "predicted_ms": 11684.555,
+    "predicted_per_token_ms": 65.64356741573035,
+    "predicted_per_second": 15.233785112056044
+   }
+  },
+  {
+   "id": "p1",
+   "cat": "plant",
+   "q": "Which parts of a cattail can I eat and how do I prepare them?",
+   "sources": [
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 339,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=339",
+     "kind": "pdf",
+     "text": "Cattail  \n Typha latifolia  \n  \n Description: Cattails are grasslike plants with strap-shaped leaves 1 to 5 centimeters \n wide and growing up to 1.8 meters tall. The male flowers are borne in a dense mass \n above the female flowers. These last only a short time, leaving the female flowers that \n develop into the brown cattail. Pollen from the male flowers is often abundant and bright \n yellow. \n Habitat and Distribution: Cattails are found throughout most of the world. Look for \n them in full sun areas at the margins of lakes, streams, canals, rivers, and brackish water. \n Edible Parts: The young tender shoots are edible raw or cooked. The rhizome is often \n very tough but is a rich source of starch. Pound the rhizome to remove the starch and use \n as a flour. The pollen is also an exceptional source of starch. When the cattail is immature \n and still green, you can boil the female portion and eat it like corn on the cob."
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 416,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=416",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n B-26\n Cattail\n Typha latifolia \n Description: Cattails are grasslike plants with strap-shaped leaves\n 1 to 5 centimeters (1/4 to 2 inches) wide and growing up to 1.8 meters\n (6 feet) tall. The male flowers are borne in a dense mass above the female\n flowers. The male flowers last only a short time, leaving the female flowers,\n which develop into the brown cattail. Pollen from the male flowers is often\n abundant and bright yellow. \n Habitat and Distribution: Cattails are found throughout most of the world. Look\n for them in full sun areas at the margins of lakes, streams, canals, rivers, and\n brackish water. \n Edible Parts: The young tender shoots are edible raw or cooked. The rhizome is\n often very tough but is a rich source of starch. Pound the rhizome to remove the\n starch and use as a flour. The pollen is also an exceptional source of starch.\n When the cattail is immature and still green, you can boil the female portion and\n eat it like corn on the cob."
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Cattail",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-cs-tyla.pdf#page=1",
+     "kind": "pdf",
+     "text": "Newly emerging shoots of cattails are edible, with \n delicate flavor and crispy asparagus like texture \n (Glenn Keator, Linda Yamane, Ann Lewis 1995). \n The end of a new stem of cattail is popular for eating \n with Washoes (Murphy 1959). When mixed with \n tallow, the brown fuzz can be chewed like gum. \n  \n The Klamath and Modocs of northern California and \n southern Oregon make flexible baskets of twined tule \n or cattail. Cattails or tules were also twined to form \n mats of varying sizes for sleeping, sitting, working, \n entertaining, covering doorways, for shade, and a \n myriad of other uses. \n  \n The Cahuilla Indians used the stalks for matting, \n bedding material, and ceremonial bundles (Barrows \n 1967). Some tribes used the leaves and sheath bases \n as caulking materials. Apaches used the pollen in \n female puberty ceremonies. After dipping the spike \n in coal oil, the stalk makes a fine torch. The fluff can \n also be used as tinder, insulation, or for lining baby \n cradleboards."
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Cattail",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-cs-tyla.pdf#page=1",
+     "kind": "pdf",
+     "text": "can be boiled or roasted like potatoes. The young \n flower stalks can be taken out of their sheaths and \n can be boiled or steamed just like corn (Roos-Collins \n 1990; Clarke 1977). \n  \n Cattail pollen is a fine substitute for flours. It is a \n bright yellow or green color, and turns pancakes, \n cookies or biscuits a pretty yellow color (which \n children love). The rhizomes (underground stems) \n and lower stems have a sweet flavor and can be eaten \n raw, baked, roasted, or broiled. Cattail rhizomes are \n fairly high in starch content; this is usually listed at \n about 30% to 46%. The core can be ground into \n flour. One acre of cattails would yield about 6,475 \n pounds of flour (Harrington 1972). This flour would \n probably contain about 80 % carbohydrates and \n around 6% to 8% protein. Since cattail occurs \n around the world, it is a potential source of food for \n the worlds' population. \n Alfred Brousseau \n \u00a9 Brother Eric Vogel, St. Mary\u2019s \n College \n @ CalPhotos"
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Cattail",
+     "section": "",
+     "page": 4,
+     "link": "/library/pdf/plants/usda-pg-tyla.pdf#page=4",
+     "kind": "pdf",
+     "text": "Hickman, J.C. (ed.) 1993. The Jepson manual.\n Higher plants of California. University of California\n Press. 1399 pp.\n Hotchkiss, N. & H.L. Dozier 19??. Taxonomy and\n distribution of North American cattails. Am. Midl.\n Nat. 41: 237-253.\n Keator, G., L. Yamane, & A. Lewis 1995. In full\n view. Three ways of seeing California plants.\n Heyday Books, Berkeley, California.\n Murphy, E.V.A. 1959. Indian uses of native plants.\n University of California Press.\n Roos-Collins, M. 1990. The flavors of home. A guide\n to wild edible plants of the San Francisco Bay area.\n Heyday Books, Berkeley, California. 224 pp.\n Shay, J.M. & C.T. Shay 1986. Prairie marshes in\n western Canada, with specific reference to the\n ecology of five emergent macrophytes. Can. J. Bot.\n 64: 443-454.\n Prepared By\n Michelle Stevens\n Formerly USDA, NRCS, National Plant Data Center\n Chris Hoag\n Interagency Riparian/Wetlands Project\n USDA, NRCS, Plant Materials Center, Aberdeen,\n Idaho\n Email: choag@id.nrcs.usda.gov"
+    }
+   ],
+   "similarity": 0.7552083333333334,
+   "text": "1. The young tender shoots are edible raw or cooked [1].  \n2. The rhizome can be pounded to remove starch and used as flour [1].  \n3. The pollen is an exceptional source of starch and can be used as a flour substitute [1].  \n4. When immature and still green, the female portion can be boiled and eaten like corn on the cob [1].  \n5. The young flower stalks can be boiled or steamed like corn [4].  \n6. The lower stems have a sweet flavor and can be eaten raw, baked, roasted, or broiled [4].  \n7. The core of the rhizome can be ground into flour [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.58,
+   "total_s": 12.15,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1414,
+    "prompt_ms": 2270.231,
+    "prompt_per_token_ms": 1.6055381895332392,
+    "prompt_per_second": 622.8441070534232,
+    "predicted_n": 145,
+    "predicted_ms": 9562.975,
+    "predicted_per_token_ms": 66.40954861111112,
+    "predicted_per_second": 15.058075546574157
+   }
+  },
+  {
+   "id": "p2",
+   "cat": "plant",
+   "q": "How do I tell poison ivy from other plants?",
+   "sources": [
+    {
+     "title": "Urushiol-induced contact dermatitis",
+     "section": "Signs and symptoms",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Urushiol-induced_contact_dermatitis",
+     "kind": "zim",
+     "text": "Poison ivy rash after 2 days\n Poison ivy rash with swelling about 3 days after direct contact"
+    },
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 514,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=514",
+     "kind": "pdf",
+     "text": "FM 3-05.70\n C-12\n Poison ivy and poison oak\n Toxicodendron radicans and Toxicodendron diversibba\n Cashew (Anacardiacese) Family\n Description: These two plants are quite similar in appearance and will often\n crossbreed to make a hybrid. Both have alternate, compound leaves with three\n leaflets. The leaves of poison ivy are smooth or serrated. Poison oak\u2019s leaves are\n lobed and resemble oak leaves. Poison ivy grows as a vine along the ground or\n climbs by red feeder roots. Poison oak grows like a bush. The greenish-white\n flowers are small and inconspicuous and are followed by waxy green berries that\n turn waxy white or yellow, then gray. \n Habitat and Distribution: Poison ivy and oak can be found in almost any habitat\n in North America. \n CAUTION\n All parts, at all times of the year, can cause serious contact\n dermatitis."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 433,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=433",
+     "kind": "pdf",
+     "text": "Poison ivy and poison oak  \n Toxicodendron radicans and Toxicodendron diversibba  \n Cashew (Anacardiacese) Family \n   \n  \n Description: These two plants are quite similar in appearance and will often crossbreed \n to make a hybrid. Both have alternate, compound leaves with three leaflets. The leaves of \n poison ivy are smooth or serrated. Poison oak's leaves are lobed and resemble oak leaves. \n Poison ivy grows as a vine along the ground or climbs by red feeder roots. Poison oak \n grows like a bush. The greenish-white flowers are small and inconspicuous and are \n followed by waxy green berries that turn waxy white or yellow, then gray. \n CAUTION \n All parts, at all times of the year, can cause serious contact dermatitis. \n Habitat and Distribution: Poison ivy and oak can be found in almost any habitat in \n North America."
+    },
+    {
+     "title": "NIOSH Fast Facts: Poisonous Plants",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/medical/cdc-poisonous-plants.pdf#page=1",
+     "kind": "pdf",
+     "text": "Any person working outdoors is at risk of exposure to \n poisonous plants, such as poison ivy, poison oak, and poison \n sumac. When in contact with skin, the sap oil (urushiol) of \n these plants can cause an allergic reaction. Burning these \n poisonous plants produces smoke that, when inhaled, can \n cause lung irritation.\n Workers may become exposed through:\n  \u25a0 Direct contact with the plant\n  \u25a0 Indirect contact (touching tools, animals, or clothing \n with urushiol on them)\n  \u25a0 Inhalation of particles containing urushiol from burning \n plants\n Symptoms of Skin Contact\n  \u25a0 Red rash within a few days of contact\n  \u25a0 Swelling\n  \u25a0 Itching\n  \u25a0 Possible bumps, patches, streaking or weeping blisters  \n NOTE: Blister fluids are not contagious\n First Aid\n If you are exposed to a poisonous plant:\n  \u25a0 Immediately rinse skin with rubbing alcohol, poison \n plant wash, or degreasing soap (such as dishwashing \n soap) or detergent, and lots of water."
+    },
+    {
+     "title": "FM 21-76 / MCRP 3-02F Survival (1992)",
+     "section": "",
+     "page": 140,
+     "link": "/library/pdf/survival/fm-21-76-survival.pdf#page=140",
+     "kind": "pdf",
+     "text": "Do not use dirt if blisters have developed. The dirt may \n break open the blisters and leave the body open to infection. After you have removed the \n oil, dry the area. You can wash with a tannic acid solution and crush and rub jewelweed \n on the affected area to treat plant-caused rashes. You can make tannic acid from oak \n bark. \n Poisonous plants that cause contact dermatitis are-- \n \u2022 Cowhage. \n \u2022 Poison ivy. \n \u2022 Poison oak. \n \u2022 Poison sumac. \n \u2022 Rengas tree. \n \u2022 Trumpet vine. \n INGESTION POISONING  \n Ingestion poisoning can be very serious and could lead to death very quickly. Do not eat \n any plant unless you have positively identified it first. Keep a log of all plants eaten. \n Signs and symptoms of ingestion poisoning can include nausea, vomiting, diarrhea, \n abdominal cramps, depressed heartbeat and respiration, headaches, hallucinations, dry \n mouth, unconsciousness, coma, and death. \n If you suspect plant poisoning, try to remove the poisonous material from the victim's"
+    }
+   ],
+   "similarity": 0.7447916666666667,
+   "text": "Poison ivy has alternate, compound leaves with three leaflets [2]. The leaves of poison ivy are smooth or serrated, while poison oak's leaves are lobed and resemble oak leaves [2]. Poison ivy grows as a vine along the ground or climbs by red feeder roots, whereas poison oak grows like a bush [2]. Poison ivy and poison oak can often crossbreed to make a hybrid [2].",
+   "grounded": true,
+   "cited": [
+    2
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.94,
+   "total_s": 7.62,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1002,
+    "prompt_ms": 1571.113,
+    "prompt_per_token_ms": 1.5679770459081837,
+    "prompt_per_second": 637.7644383312976,
+    "predicted_n": 89,
+    "predicted_ms": 5679.128,
+    "predicted_per_token_ms": 64.53554545454546,
+    "predicted_per_second": 15.49533660801447
+   }
+  },
+  {
+   "id": "p3",
+   "cat": "plant",
+   "q": "Can I eat elderberries raw?",
+   "sources": [
+    {
+     "title": "USDA PLANTS Plant Guide: Elderberry",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-cs-sanic4.pdf#page=1",
+     "kind": "pdf",
+     "text": "Ethnobotanic: Only the blue or purple berries of \n elderberry are edible. Edible berries and flower are \n used for medicine, dyes for basketry, arrow shafts, \n flute, whistles, clapper sticks, and folk medicine. \n The active alkaloids in elderberry plants are \n hydrocyanic acid and sambucine. Both alkaloids will \n cause nausea so care should be observed with this \n plant. Elderberries are high in Vitamin C. The red \n berries of other species are toxic and should not be \n gathered. \n  \n The wood is hard and has been used for combs, \n spindles, and pegs, and the hollow stems have been \n fashioned into flutes and blowguns. \n  \n Elderberries are quite edible. The blue or purple \n berries are gathered and made into elderberry wine, \n jam, syrup, and pies. The entire flower cluster can be \n dipped in batter and fried while petals can be eaten \n raw or made into a fragrant and tasty tea. The flowers \n add an aromatic flavor and lightness to pancakes or \n fritters."
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Elderberry",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-pg-sanic4.pdf#page=1",
+     "kind": "pdf",
+     "text": "cause nausea so care should be observed with this\n plant. Elderberries are high in Vitamin C. The red\n berries of other species are toxic and should not be\n gathered.\n Elderberries are quite edible. The blue or purple\n berries are gathered and made into elderberry wine,\n jam, syrup, and pies. The entire flower cluster can be\n dipped in batter and fried while petals can be eaten\n raw or made into a fragrant and tasty tea. The flowers\n add an aromatic flavor and lightness to pancakes or\n fritters.\n The elderberry is of well-known value to the Indians\n of North America and the many   purposes it serves\n (Barrow 1967). Elderberry is highly prized by both\n Spaniards and Cahuillas. Throughout the months of\n July and August the small clusters of berries are\n gathered in large quantities. These clusters are dried\n carefully on the drying floor and preserved in\n considerable amounts. When wanted, they are\n cooked into a rich sauce that needs no sweetening. A"
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Elderberry",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/plants/usda-pg-sanic4.pdf#page=2",
+     "kind": "pdf",
+     "text": "Game birds, squirrels and other rodents, and several\n kinds of browsers also feed on the fruit or foliage of\n elderberry. Bears love to eat the elderberry fruits\n while deer, elk, and moose browse on the stems and\n foliage. The elderberries are important sources of\n summer food for many kinds of songbirds. For\n example, the western bluebird, indigo bunting,\n common house finch, red-shafted flicker, ashthroated flycatcher, black-headed grosbeak, scrub\n jay, Stellar jay, ruby-crowned kinglet, mockingbird,\n red-breasted nuthatch, Bullock\u0092s oriole, hooded\n oriole, song sparrow, white-crowned sparrow,\n western tanager, California thrasher, russet-backed\n thrush, brown towhee, Audubon warbler, cedar\n waxwing, Lewis and Nuttall\u2019s woodpecker, wren-tit,\n grouse, pheasant, and pigeons all eat elderberries\n (Martin et al. 1951).\n The valley elderberry longhorn beetle (VELB)\n (Desmocerus californicus dimorphus) was listed as\n threatened under The Endangered Species Act on\n August 8, 1980."
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Elderberry",
+     "section": "",
+     "page": 2,
+     "link": "/library/pdf/plants/usda-cs-sanic4.pdf#page=2",
+     "kind": "pdf",
+     "text": "devoured after the first heavy frost in the fall. \n Because many branches are beyond the reach of the \n animals, utilization is less destructive. Browse \n rating: Good for goats; good to fair for sheep; good to \n poor for deer; fair for cattle; and fair to poor for \n horses (Sampson and Jesperson 1981). \n  \n Wildlife: Structurally complex riparian vegetation \n communities provide many different habitats and \n support a diverse array of animal species. Different \n groups of animals occupy or use the different layers \n of vegetation, and this multi-story arrangement is \n often present nowhere else in the arid landscapes. \n Canopies of plants growing on stream banks provide \n shade, cooling stream water, while roots stabilize and \n create overhanging banks, providing habitat for fish \n and other aquatic organisms. \n  \n Game birds, squirrels and other rodents, and several \n kinds of browsers also feed on the fruit or foliage of \n elderberry. Bears love to eat the elderberry fruits"
+    },
+    {
+     "title": "Raw foodism",
+     "section": "Raw foodism",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Raw_foodism",
+     "kind": "zim",
+     "text": "Raw foodism, also known as rawism or a raw food diet, is the dietary practice of eating only or mostly food that is uncooked and unprocessed. Depending on the philosophy, lifestyle, and results desired, raw food diets may include a selection of fruits, vegetables, nuts, seeds, eggs, fish, meat, and dairy products. The diet may also include simply processed foods, such as various types of sprouted seeds, cheese, and fermented foods such as yogurts, kefir, kombucha, or sauerkraut, but generally not foods that have been pasteurized, homogenized, or produced with the use of synthetic pesticides, fertilizers, solvents, and food additives.\n The British Dietetic Association has described raw foodism as a fad diet. Raw food diets, specifically raw veganism, may diminish intake of essential minerals and nutrients, such as vitamin B12. Claims made by raw food proponents are pseudoscientific."
+    }
+   ],
+   "similarity": 0.7604166666666666,
+   "text": "Yes, the petals can be eaten raw or made into a fragrant and tasty tea [1]. The blue or purple berries are edible and can be eaten raw [1]. However, the red berries of other species are toxic and should not be gathered [1]. The entire flower cluster can be dipped in batter and fried [1]. The flowers add an aromatic flavor and lightness to pancakes or fritters [1].",
+   "grounded": true,
+   "cited": [
+    1
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.12,
+   "total_s": 7.61,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1198,
+    "prompt_ms": 1880.137,
+    "prompt_per_token_ms": 1.569396494156928,
+    "prompt_per_second": 637.1876092008189,
+    "predicted_n": 86,
+    "predicted_ms": 5490.28,
+    "predicted_per_token_ms": 64.5915294117647,
+    "predicted_per_second": 15.481906205148007
+   }
+  },
+  {
+   "id": "p4",
+   "cat": "plant",
+   "q": "What can I use mesquite pods for?",
+   "sources": [
+    {
+     "title": "Mesquite",
+     "section": "Mesquite",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Mesquite",
+     "kind": "zim",
+     "text": "There is more than one place called Mesquite:"
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Honey mesquite",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-pg-prgl2.pdf#page=1",
+     "kind": "pdf",
+     "text": "HONEY MESQUITE\n Prosopis glandulosa Torr.\n plant symbol = PRGL2\n Contributed by: USDA, NRCS, National Plant Data\n Center\n Alternate Names\n mesquite, glandular mesquite, algaroba\n Uses\n Ethnobotanic: The Apache and Isleta applied the juice\n from the leaves of honey mesquite to eyelids as a\n treatment for irritation. The Comanche chewed the\n leaves and swallowed the juice for an antacid. The\n Acoma ground the beans into flour and prepared the\n flour as a mush. They would also cook and eat the\n beans whole. The Navajo used the wood from honey\n mesquite to construct bows.\n Status\n Please consult the PLANTS Web site and your State\n Department of Natural Resources for this plant\u2019s\n current status (e.g. threatened or endangered species,\n state noxious status, and wetland indicator values).\n Weediness\n This plant may become weedy or invasive in some\n regions or habitats and may displace desirable\n vegetation if not properly managed. Please consult with"
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Honey mesquite",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-cs-prgl2.pdf#page=1",
+     "kind": "pdf",
+     "text": "Plant Guide  \n  \n Plant Materials <http://plant-materials.nrcs.usda.gov/> \n Plant Fact Sheet/Guide Coordination Page <http://plant-materials.nrcs.usda.gov/intranet/pfs.html> \n National Plant Data Center <http://npdc.usda.gov> \n  \n HONEY MESQUITE \n Prosopis glandulosa Torr. \n Plant Symbol = PRGL2 \n  \n Contributed by: USDA NRCS National Plant Data \n Center \n  \n Alternate Names \n mesquite, glandular mesquite, algaroba \n  \n Uses \n Ethnobotanic: The Apache and Isleta applied the \n juice from the leaves of honey mesquite to eyelids as \n a treatment for irritation. The Comanche chewed the \n leaves and swallowed the juice for an antacid. The \n Acoma ground the beans into flour and prepared the \n flour as a mush. They would also cook and eat the \n beans whole. The Navajo used the wood from honey \n mesquite to construct bows. \n  \n Status \n Please consult the PLANTS Web site and your State \n Department of Natural Resources for this plant\u2019s \n current status (e.g."
+    },
+    {
+     "title": "USDA PLANTS Plant Guide: Honey mesquite",
+     "section": "",
+     "page": 1,
+     "link": "/library/pdf/plants/usda-pg-prgl2.pdf#page=1",
+     "kind": "pdf",
+     "text": "However, generally when grown in\n its native habitat and using local seed stock, honey\n mesquite should not be prone to debilitating pests.\n Cultivars, Improved, and Selected Materials (and\n area of origin)\n These materials are readily available from commercial\n plant sources.\n from Native Trees of Texas"
+    },
+    {
+     "title": "Mesquite (Nevada)",
+     "section": "Mesquite (Nevada)",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Mesquite_%28Nevada%29",
+     "kind": "zim",
+     "text": "North America > United States > Southwest (United States) > Nevada > Southern Nevada > Rural Southern Nevada > Mesquite (Nevada)\n Mesquite is a city in Clark County, in Southern Nevada, about 80 mi (130 km) northeast of Las Vegas. It is immediately on the Nevada-Arizona border, near Utah. The town is on the north bank of the Virgin River, with the smaller settlement of Bunkerville on the south side of the river. Mesquite is a boomtown, attracting tourists and permanent residents. The town's population is about 19,000 (2018). Its biggest industry is tourism."
+    }
+   ],
+   "similarity": 0.7161458333333333,
+   "text": "Mesquite pods can be used for various purposes. The beans can be ground into flour and prepared as a mush, or cooked and eaten whole [2]. The juice from the leaves can be applied to eyelids for irritation or chewed and swallowed for an antacid [2]. The wood from honey mesquite is used to construct bows by the Navajo [2]. Additionally, mesquite pods are a source of food and can be used in cooking [4].",
+   "grounded": true,
+   "cited": [
+    2,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.38,
+   "total_s": 7.3,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 748,
+    "prompt_ms": 1146.864,
+    "prompt_per_token_ms": 1.53324064171123,
+    "prompt_per_second": 652.2133400298553,
+    "predicted_n": 94,
+    "predicted_ms": 5919.144,
+    "predicted_per_token_ms": 63.64670967741936,
+    "predicted_per_second": 15.711731290875843
+   }
+  },
+  {
+   "id": "p5",
+   "cat": "plant",
+   "q": "How long do I process pint jars of green beans in a pressure canner?",
+   "sources": [
+    {
+     "title": "USDA Complete Guide to Home Canning 6: Fermented Foods and Pickles",
+     "section": "",
+     "page": 14,
+     "link": "/library/pdf/plants/usda-canning-6.pdf#page=14",
+     "kind": "pdf",
+     "text": "6-14  \n PICKLED DILLED BEANS\n 4 lbs fresh tender green or yellow beans (5 to 6 inches long)\n 8 to 16 heads fresh dill\n 8 cloves garlic (optional)\n 1/2 cup canning or pickling salt\n 4 cups white vinegar (5%)\n 4 cups water\n 1 tsp hot red pepper flakes (optional)\n Yield:  About 8 pints\n Procedure:  Wash and trim ends from beans and cut to 4-inch lengths. In each hot sterile pint jar \n (see page 1-14),place 1 to 2 dill heads and, if desired, 1 clove of garlic. Place whole beans upright \n in jars, leaving 1/2-inch headspace. Trim beans to ensure proper fit, if necessary. Combine salt, \n vinegar, water, and pepper flakes (if desired). Bring to a boil. Add hot solution to beans, leaving \n 1/2-inch headspace. Remove air bubbles and adjust headspace if needed. Wipe rims of jars with a \n dampened clean paper towel. Adjust lids and process.\n PICKLED THREE-BEAN SALAD\n 1-1/2 cups cut and blanched green or yellow beans (prepared as below)\n 1-1/2 cups canned, drained, red kidney beans"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 17,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=17",
+     "kind": "pdf",
+     "text": "Principles of Home Canning\n 1\n  1-17\n Recommended canners\n Equipment for heat-processing home-canned food is of two main types\u2014boiling water canners \n and pressure canners. Most are designed to hold seven quart jars or eight to nine pints. Small \n pressure canners hold four-quart jars; some large pressure canners hold 18 pint jars in two layers, \n but hold only seven quart jars. Pressure saucepans with smaller volume capacities are not recommended for use in canning. Small capacity pressure canners are treated in a similar manner as \n standard larger canners, and should be vented using the typical venting procedures.\n Low-acid foods must be processed in a pressure canner to be free of botulism risks. Although \n pressure canners may also be used for processing acid foods, boiling water canners are recommended for this purpose because they are faster. A pressure canner would require from 55 to  \n 100 minutes to process a load of jars;"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 24,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=24",
+     "kind": "pdf",
+     "text": "Hot Pints 20\ufffdmin 25\ufffdmin 30\ufffdmin 35\ufffdmin\n Quarts 25 30 35 40\n Raw Pints 25 30 35 40\n Quarts 30 35 40 45\n Table\ufffdfor\ufffdExample\ufffdB\n Recommended\ufffdprocess\ufffdtime\ufffdfor\ufffdPeaches\ufffdin\ufffda\ufffddial-gauge\ufffdpressure\ufffdcanner\n Canner\ufffdPressure\ufffd(PSI)\ufffdat\ufffdAltitudes\ufffdof\n Style\n of\ufffdPack\n Jar\n Size\n Process\n Time\n 0\u2013\n 2,000\ufffdft\n 2,001\u2013\n 4,000\ufffdft\n 4,001\u2013\n 6,000\ufffdft\n 6,001\u2013\n 8,000\ufffdft\n Hot\n and\n Raw\n Pints\n or\n Quarts\n 10\ufffdmin 6\ufffdlb 7\ufffdlb 8\ufffdlb 9\ufffdlb\n Table\ufffdfor\ufffdExample\ufffdC\n Recommended\ufffdprocess\ufffdtime\ufffdfor\ufffdPeaches\ufffdin\ufffda\ufffdweighted-gauge\ufffdpressure\ufffdcanner\n Canner\ufffdPressure\ufffd(PSI)\ufffdat\ufffdAltitudes\ufffdof\n Style\n of\ufffdPack\n Jar\n Size\n Process\n Time\n 0\u2013\n 1,000\ufffdft\n Above\n 1,000\ufffdft\n Hot\n and\n Raw\n Pints\n or\n Quarts\n 10\ufffdmin 5\ufffdlb 10\ufffdlb\n Recommended\ufffdprocess\ufffdtime\ufffdfor\ufffdfruit-based\ufffdbaby\ufffdfoods\ufffdin\ufffda\ufffdboiling-water\ufffdcanner\n Process\ufffdTime\ufffdat\ufffdAltitudes\ufffdof\n Style\n of\ufffdPack\n Jar\n Size\n 0\u2013\n 1,000\ufffdft\n 1,001\u2013\n 6,000\ufffdft\n Above\n 6,000\ufffdft\n Hot Pints 20\ufffdmin 25\ufffdmin 30\ufffdmin"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 4: Vegetables",
+     "section": "",
+     "page": 20,
+     "link": "/library/pdf/plants/usda-canning-4.pdf#page=20",
+     "kind": "pdf",
+     "text": "paper towel. Adjust lids and process.\n Spinach and Other Greens\n Recommended\ufffdprocess\ufffdtime\ufffdfor\ufffdSpinach\ufffdand\ufffdOther\ufffdGreens\ufffdin\ufffda\n dial-gauge\ufffdpressure\ufffdcanner\n Canner\ufffdPressure\ufffd(PSI)\ufffdat\ufffdAltitudes\ufffdof\n Style\n of\ufffdPack\n Jar\n Size\n Process\n Time\n 0\u2013\n 2,000\ufffdft\n 2,001\u2013\n 4,000\ufffdft\n 4,001\u2013\n 6,000\ufffdft\n 6,001\u2013\n 8,000\ufffdft\n Pints 70\ufffdmin 11\ufffdlb 12\ufffdlb 13\ufffdlb 14\ufffdlbHot\n Quarts 90 11 12 13 14\n Recommended\ufffdprocess\ufffdtime\ufffdfor\ufffdSpinach\ufffdand\ufffdOther\ufffdGreens\ufffdin\ufffda\n weighted-gauge\ufffdpressure\ufffdcanner\n Canner\ufffdPressure\ufffd(PSI)\ufffdat\ufffdAltitudes\ufffdof\n Style\n of\ufffdPack\n Jar\n Size\n Process\n Time\n 0\u2013\n 1,000\ufffdft\n Above\n 1,000\ufffdft\n Pints 70\ufffdmin 10\ufffdlb 15\ufffdlbHot\n Quarts 90 10 15"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 2: Fruit",
+     "section": "",
+     "page": 29,
+     "link": "/library/pdf/plants/usda-canning-2.pdf#page=29",
+     "kind": "pdf",
+     "text": "3,000 ft\n 3,001\u2013\n 6,000 ft\n Above\n 6,000 ft\n Hot Pints\n or\ufffdQuarts\n 30\ufffdmin 35 40 45\n Festive Mincemeat Pie Filling\n Recommended process time for Festive Mincemeat Pie Filling in a\n dial-gauge pressure canner\n Canner Pressure (PSI) at Altitudes of\n Style\n of Pack\n Jar\n Size\n Process\n Time\n 0\u2013\n 2,000 ft\n 2,001\u2013\n 4,000 ft\n 4,001\u2013\n 6,000 ft\n 6,001\u2013\n 8,000 ft\n Hot Quarts 90\ufffdmin 11\ufffdlb 12\ufffdlb 13\ufffdlb 14\ufffdlb\n Recommended process time for Festive Mincemeat Pie Filling in a\n weighted-gauge pressure canner\n Canner Pressure (PSI) at Altitudes of\n Style\n of Pack\n Jar\n Size\n Process\n Time\n 0\u2013\n 1,000 ft\n Above\n 1,000 ft\n Hot Quarts 90\ufffdmin 10\ufffdlb 15\ufffdlb\n Green Tomato Pie Filling\n Recommended process time for Green Tomato Pie Filling in a boiling-water canner\n Process Time at Altitudes of\n Style\n of Pack\n Jar\n Size\n 0\u2013\n 1,000 ft\n 1,001\u2013\n 6,000 ft\n Above\n 6,000 ft\n Hot Quarts 15\ufffdmin 20 25"
+    }
+   ],
+   "similarity": 0.7630208333333334,
+   "text": "Process pint jars of green beans in a pressure canner for 70 minutes at 10 psi if at 0\u20132,000 ft, 11 psi if at 2,001\u20134,000 ft, 12 psi if at 4,001\u20136,000 ft, and 13 psi if at 6,001\u20138,000 ft [4].",
+   "grounded": true,
+   "cited": [
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 3.0,
+   "total_s": 9.36,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1759,
+    "prompt_ms": 2767.155,
+    "prompt_per_token_ms": 1.5731409891984083,
+    "prompt_per_second": 635.6709327811416,
+    "predicted_n": 97,
+    "predicted_ms": 6353.757,
+    "predicted_per_token_ms": 66.18496875,
+    "predicted_per_second": 15.109170841755516
+   }
+  },
+  {
+   "id": "p6",
+   "cat": "plant",
+   "q": "Why can't I can vegetables in a boiling water bath?",
+   "sources": [
+    {
+     "title": "USDA Complete Guide to Home Canning 4: Vegetables",
+     "section": "",
+     "page": 7,
+     "link": "/library/pdf/plants/usda-canning-4.pdf#page=7",
+     "kind": "pdf",
+     "text": "Vegetables and Vegetable Products\n 4\n   4-7\n Molasses Sauce\u2014Mix 4 cups water or cooking liquid from beans, 3 tablespoons dark molasses,  \n 1 tablespoon vinegar, 2 teaspoons salt, and 3/4 teaspoon powered dry mustard. Heat to boiling.\n Fill hot jars three-fourths full with hot beans. Add a 3/4-inch cube of pork, ham, or bacon to each \n jar, if desired. Fill jars with heated sauce, leaving 1-inch headspace. Remove air bubbles and adjust \n headspace if needed. Wipe rims of jars with a dampened clean paper towel. Adjust lids and process.\n BEANS, FRESH LIMA\u2014SHELLED\n Quantity:  An average of 28 pounds is needed per canner load of 7 quarts; an average of  \n 18 pounds is needed per canner load of 9 pints. A bushel weighs 32 pounds and yields 6 to  \n 10 quarts\u2014an average of 4 pounds per quart.\n Quality:  Select well-filled pods with green seeds. Discard insect-damaged and diseased seeds.\n Procedure:  Shell beans and wash thoroughly.\n Hot pack\u2014Cover beans with boiling water and heat to boil."
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 4: Vegetables",
+     "section": "",
+     "page": 6,
+     "link": "/library/pdf/plants/usda-canning-4.pdf#page=6",
+     "kind": "pdf",
+     "text": "4-6  \n with boiling water in a saucepan. Boil 2 minutes, remove from heat, soak 1 hour and drain. Cover \n beans soaked by either method with fresh water and boil 30 minutes. Add 1/2 teaspoon of salt \n per pint or 1 teaspoon per quart to the jar, if desired. Fill hot jars with beans or peas and cooking \n water, leaving 1-inch headspace. Remove air bubbles and adjust headspace if needed. Wipe rims \n of jars with a dampened clean paper towel. Adjust lids and process.\n BEANS, BAKED\n Procedure: Soak and boil beans and prepare molasses sauce according to directions for beans with \n sauce on page 4-6. Place seven 3/4-inch pieces of pork, ham, or bacon in an earthenware crock, a \n large casserole, or a pan. Add beans and enough molasses sauce to cover beans. Cover and bake 4 \n to 5 hours at 350\u00b0F Add water as needed-about every hour. Fill hot jars, leaving 1-inch headspace. \n Remove air bubbles and adjust headspace if needed. Wipe rims of jars with a dampened clean \n paper towel."
+    },
+    {
+     "title": "Boil-water advisory",
+     "section": "Boil-water advisory",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Boil-water_advisory",
+     "kind": "zim",
+     "text": "Another reason for a BWA is a failure of distribution system integrity evidenced by a loss of system pressure. While loss of pressure does not necessarily mean the water has been contaminated, it does mean that pathogens may be able to enter the piped-water system and thus be carried to consumers. In the United States, this has been defined as a drop below 20 pounds per square inch (140 kPa)."
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 6: Fermented Foods and Pickles",
+     "section": "",
+     "page": 6,
+     "link": "/library/pdf/plants/usda-canning-6.pdf#page=6",
+     "kind": "pdf",
+     "text": "enough to cover most of the shredded cabbage or cucumbers. To keep the plate under the brine, \n weight it down with 2 to 3 sealed quart jars filled with water. Covering the container opening  \n with a clean, heavy bath towel helps to prevent contamination from insects and molds while the \n vegetables are fermenting. Fine quality fermented vegetables are also obtained when the plate  \n is weighted down with a very large clean, plastic bag filled with 3 quarts of water containing"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 35,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=35",
+     "kind": "pdf",
+     "text": "be safely heat processed in boiling water.\n Pressure Canner  A specifically designed metal kettle with a lockable lid used for heat   \n  processing low-acid food. These canners have jar racks, one or more \n  safety devices, systems for exhausting air, and a way to measure or \n  control pressure. Canners with 16- to 23- quart capacity are \n  common. The minimum volume of canner that can be used is one \n  that will hold 4 quart jars sitting upright on the rack. Use of pressure \n  saucepans with smaller capacities is not recommended.\n Raw pack  The practice of filling jars with raw, unheated food. Acceptable for \n  canning low-acid foods, but allows more rapid quality losses in acid   \n  foods heat processed in boiling water.\n Spice bag  A closeable fabric bag used to extract spice flavors in pickling solution.\n Style of pack  Form of canned food, such as whole, sliced, piece, juice, or sauce. The   \n  term may also be used to reveal whether food is filled raw or hot into   \n  jars."
+    }
+   ],
+   "similarity": 0.7135416666666667,
+   "text": "Vegetables cannot be safely canned in a boiling water bath because they are low-acid foods, and boiling water does not reach the high temperatures needed to destroy harmful bacteria like Clostridium botulinum [5]. A boiling water bath only reaches 212\u00b0F (100\u00b0C), which is insufficient to safely process low-acid foods [5]. You must use a pressure canner instead, which can reach the necessary temperatures (typically 240\u00b0F to 250\u00b0F or 115\u00b0C to 121\u00b0C) to ensure safety [5].",
+   "grounded": true,
+   "cited": [
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.1,
+   "total_s": 10.15,
+   "timings": {
+    "cache_n": 145,
+    "prompt_n": 1034,
+    "prompt_ms": 1694.007,
+    "prompt_per_token_ms": 1.6383046421663443,
+    "prompt_per_second": 610.3870881289157,
+    "predicted_n": 123,
+    "predicted_ms": 8057.92,
+    "predicted_per_token_ms": 66.04852459016394,
+    "predicted_per_second": 15.140383622572575
+   }
+  },
+  {
+   "id": "p7",
+   "cat": "plant",
+   "q": "How do I add acid when canning tomatoes?",
+   "sources": [
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 8,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=8",
+     "kind": "pdf",
+     "text": "They include fruits, pickles,  \n sauerkraut, jams, jellies, marmalades, and fruit butters.\n Although tomatoes usually are considered an acid food, some are now known to have pH values \n slightly above 4.6. Figs also have pH values slightly above 4.6. Therefore, if they are to be canned \n as acid foods, these products must be acidified to a pH of 4.6 or lower with lemon juice or citric \n acid. Properly acidified tomatoes and figs are acid foods and can be safely processed in a  \n boiling-water canner.\n Botulinum spores are very hard to destroy at boiling-water temperatures; the higher the canner \n temperature, the more easily they are destroyed. Therefore, all low-acid foods should be sterilized \n at temperatures of 240\u00b0 to 250\u00b0F, attainable with pressure canners operated at 10 to 15 PSIG. PSIG \n means pounds per square inch of pressure as measured by gauge. The more familiar \u201cPSI\u201d designation is used hereafter in this publication. At temperatures of 240\u00b0 to 250\u00b0F, the time needed to"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 3: Tomatoes",
+     "section": "",
+     "page": 8,
+     "link": "/library/pdf/plants/usda-canning-3.pdf#page=8",
+     "kind": "pdf",
+     "text": "Remove air bubbles and adjust headspace if needed. Wipe \n rims of jars with a dampened clean paper towel. Adjust lids and process. (Acidification is still  \n required for the pressure canning options; follow all steps in the Procedures above for any of the  \n processing options.)\n Crushed\ufffdtomatoes\n Recommended process time for Crushed Tomatoes in a boiling-water canner\n Process Time at Altitudes of\n Style\n of Pack\n Jar\n Size\n 0\u2013\n 1,000 ft\n 1,001\u2013\n 3,000 ft\n 3,001\u2013\n 6,000 ft\n Above\n 6,000 ft\n Hot Pints 35 min 40 45 50\n Quarts 45 50 55 60\n Recommended process time for Crushed Tomatoes in a\n dial-gauge pressure canner\n Canner Pressure (PSI) at Altitudes of\n Style\n of Pack\n Jar\n Size\n Process\n Time\n 0\u2013\n 2,000 ft\n 2,001\u2013\n 4,000 ft\n 4,001\u2013\n 6,000 ft\n 6,001\u2013\n 8,000 ft\n 20 min 6 lb 7 lb 8 lb 9 lbHot\n 15 11 12 13 14\n Pints\n or\n Quarts\n Recommended process time for Crushed Tomatoes in a\n weighted-gauge pressure canner\n Canner Pressure (PSI) at Altitudes of\n Style\n of Pack\n Jar\n Size\n Process"
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 3: Tomatoes",
+     "section": "",
+     "page": 19,
+     "link": "/library/pdf/plants/usda-canning-3.pdf#page=19",
+     "kind": "pdf",
+     "text": "The salsas in this Guide, as well as most salsas, are mixtures of low-acid foods, such as onions and \n peppers, with acid foods, such as tomatoes. It is important that ingredients be carefully measured \n and that the salsas be made as described to be processed safely in a boiling water canner. \n SELECTION AND PREPARATION OF INGREDIENTS\n ACIDS\n The acid ingredients help preserve canned salsas. You must add the acid to these salsas processed \n in a boiling water canner because the natural acidity of the mixture without it may not be high \n enough. The acids are usually commercially bottled lemon juice or vinegar so the acidity level will \n be standardized. Use only vinegar that is at least 5% acidity; do not use homemade vinegar or \n fresh squeezed lemon juice because the acidity can vary and will be unknown.\n The amounts of vinegar or lemon juice in these recipes cannot be reduced for safe boiling water \n canning. Sugar can be used to offset the tartness of the acid."
+    },
+    {
+     "title": "USDA Complete Guide to Home Canning 1: Principles of Home Canning",
+     "section": "",
+     "page": 8,
+     "link": "/library/pdf/plants/usda-canning-1.pdf#page=8",
+     "kind": "pdf",
+     "text": "1-8\n Food acidity and processing methods\n Whether food should be processed in a pressure canner or boiling-water canner to control  \n botulinum bacteria depends on the acidity of the food. Acidity may be natural, as in most fruits,  \n or added, as in pickled food. Low-acid canned foods are not acidic enough to prevent the growth \n of these bacteria. Acid foods contain enough acid to block their growth, or destroy them more \n rapidly when heated. The term \u201cpH\u201d is a measure of acidity; the lower its value, the more acid the \n food. The acidity level in foods can be increased by adding lemon juice, citric acid, or vinegar. \n Low-acid foods have pH values higher than 4.6. They include red meats, seafood, poultry, milk, \n and all fresh vegetables except for most tomatoes. Most mixtures of low-acid and acid foods also \n have pH values above 4.6 unless their recipes include enough lemon juice, citric acid, or vinegar  \n to make them acid foods. Acid foods have a pH of 4.6 or lower."
+    },
+    {
+     "title": "Tomato effect",
+     "section": "Examples",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Tomato_effect",
+     "kind": "zim",
+     "text": "Tomatoes were becoming a staple food in Europe by the 1560s; they were shunned in North America since they were considered poisonous until the 1820s. Similarly, willow tree bark extract was ignored to provide relief of pain and fever, and it was not until the late 1800s with the commercial production of salicylate (also known as aspirin) that this treatment was prescribed to patients.\n In 1753, it was established that scurvy can be treated with lemon juice. Despite this knowledge, it was considered an imbalance of the humors until the mid 1800s."
+    }
+   ],
+   "similarity": 0.796875,
+   "text": "To add acid when canning tomatoes, use lemon juice or citric acid to achieve a pH of 4.6 or lower [1]. For crushed tomatoes, ensure the acidification steps are followed as outlined in the procedures for pressure canning options [2]. Use commercially bottled lemon juice or vinegar with at least 5% acidity; avoid homemade vinegar or fresh lemon juice due to variable acidity [3]. The amounts of vinegar or lemon juice in recipes cannot be reduced for safe boiling water canning [3].",
+   "grounded": true,
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.58,
+   "total_s": 9.31,
+   "timings": {
+    "cache_n": 145,
+    "prompt_n": 1296,
+    "prompt_ms": 2220.991,
+    "prompt_per_token_ms": 1.7137276234567902,
+    "prompt_per_second": 583.5233010849661,
+    "predicted_n": 104,
+    "predicted_ms": 6734.507,
+    "predicted_per_token_ms": 65.38356310679612,
+    "predicted_per_second": 15.294363789361272
+   }
+  },
+  {
+   "id": "r1",
+   "cat": "map",
+   "q": "What highways lead out of Houston?",
+   "sources": [
+    {
+     "title": "Brenham",
+     "section": "By car",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Brenham",
+     "kind": "zim",
+     "text": "U.S. Highway 290 runs through Brenham, linking it with Austin and Houston."
+    },
+    {
+     "title": "Refugio",
+     "section": "By car",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Refugio",
+     "kind": "zim",
+     "text": "There are four highways that go in and out of the small town.\n US Highway 77\n US Highway 77A/183\n Texas Highway 202\n Farm Road 774"
+    },
+    {
+     "title": "Corsicana",
+     "section": "Get in",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Corsicana",
+     "kind": "zim",
+     "text": "Highway 31 from Waco or Tyler\n I-45 from Dallas or Houston."
+    },
+    {
+     "title": "Athens (Texas)",
+     "section": "By car",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Athens_%28Texas%29",
+     "kind": "zim",
+     "text": "To get here from Dallas, take US 175 South. From Houston, take I-45 North to Corsicana, then Texas State Highway 31 East. From Austin, take I-35 North to Waco, then Texas State Highway 31 East. From Tyler take US 31 West."
+    },
+    {
+     "title": "Houston/West Houston",
+     "section": "Understand",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/West_Houston",
+     "kind": "zim",
+     "text": "Highway 59 (Southwest Freeway) to the south and the Westpark Tollway to the north has a large concentration of Indian and Pakistani shops and restaurants. The area is known for its many import shops and bargain emporiums.\n Westchase is home to gleaming office towers housing tech companies and oil service firms. Located around Westheimer and the Sam Houston (Beltway 8), it's a busy area with shopping, restaurants, and garden apartment complexes.\n City Center is a mixed use concept development at I-10 and the Sam Houston (exit Town and Country or Memorial). Shops, restaurants, hotels, and apartments fill this busy corner of town."
+    }
+   ],
+   "similarity": 0.7265625,
+   "text": "Highways that lead out of Houston include Highway 59 (Southwest Freeway) to the south and the Westpark Tollway to the north [5]. Additionally, I-10 and the Sam Houston (Beltway 8) are key routes leading out of Houston, with City Center located at I-10 and the Sam Houston [5].",
+   "grounded": true,
+   "cited": [
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 0.96,
+   "total_s": 5.62,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 354,
+    "prompt_ms": 674.752,
+    "prompt_per_token_ms": 1.9060790960451977,
+    "prompt_per_second": 524.6372000379399,
+    "predicted_n": 75,
+    "predicted_ms": 4658.942,
+    "predicted_per_token_ms": 62.95867567567568,
+    "predicted_per_second": 15.883434479330285
+   }
+  },
+  {
+   "id": "r2",
+   "cat": "map",
+   "q": "What is there to know about getting around Big Bend National Park?",
+   "sources": [
+    {
+     "title": "Big Bend National Park",
+     "section": "Big Bend National Park",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Big_Bend_National_Park",
+     "kind": "zim",
+     "text": "North America > United States > Texas > Big Bend Country > Trans-Pecos > Big Bend National Park\n Big Bend National Park is vast and rugged area, and one of the least visited national parks in the continental U.S. With three distinct ecosystems, endless views, and powerful landscapes, Big Bend may leave you feeling like you've stumbled onto a well-kept secret."
+    },
+    {
+     "title": "Lajitas",
+     "section": "Get in",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Lajitas",
+     "kind": "zim",
+     "text": "Lajitas is situated on FM 170 between the Big Bend National Park and Big Bend Ranch State Park, along the Rio Grande River."
+    },
+    {
+     "title": "Big Bend National Park",
+     "section": "Understand",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Big_Bend_National_Park",
+     "kind": "zim",
+     "text": "Big Bend National Park is named for the huge left-turn the Rio Grande makes as the river snakes its way through the Texas desert \u2014 creating a natural boundary with Mexico and giving the state its distinctive bottom shape. Covering 801,163 acres (324,219 hectares, a bit smaller than Long Island) but with only 300-350,000 visitors a year, Big Bend is one of the largest national parks in the lower 48 states yet one of the least visited. Most of the park is backcountry \u2014 the brunt of activity is clustered around the few developed areas. Even during the busiest times, hitting a desert trail or backroad is all that's needed to find solitude; the rest of the year is so uncrowded, you'll feel like you have the park to yourself."
+    },
+    {
+     "title": "Guadalupe Mountains National Park",
+     "section": "Guadalupe Mountains National Park",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Guadalupe_Mountains_National_Park",
+     "kind": "zim",
+     "text": "North America > United States > Texas > Big Bend Country > Trans-Pecos > Guadalupe Mountains National Park\n Guadalupe Mountains National Park, is a national park, in the Big Bend region of the state of Texas. It contains Texas' highest mountains and rugged canyon country."
+    },
+    {
+     "title": "Study Butte-Terlingua",
+     "section": "Do",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Study_Butte-Terlingua",
+     "kind": "zim",
+     "text": "Big Bend Expeditions, 6000 North County Rd, toll-free: +1-888-408-2945. 9AM-5PM. Touring Big Bend National Park and the surrounding areas in 4X4 SUV's. Also, offer hiking tours within the National Park and on a private ranch."
+    }
+   ],
+   "similarity": 0.7760416666666666,
+   "text": "To get around Big Bend National Park, consider the following:  \n1. The park is vast and mostly backcountry, so vehicles are essential for exploring [3].  \n2. Lajitas, located on FM 170 between the park and Big Bend Ranch State Park, serves as a gateway and is accessible by road [2].  \n3. For guided tours, Big Bend Expeditions offers 4X4 SUV tours and hiking tours within the park and on a private ranch [5].  \n4. Most activity is clustered around developed areas, so planning routes around these zones can help manage travel [3].  \n5. The park's remote nature means that navigation skills and vehicle capability are important for backcountry travel [3].",
+   "grounded": true,
+   "cited": [
+    2,
+    3,
+    5
+   ],
+   "bad_citation": false,
+   "ttft_s": 1.0,
+   "total_s": 10.59,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 500,
+    "prompt_ms": 800.237,
+    "prompt_per_token_ms": 1.600474,
+    "prompt_per_second": 624.8148985862938,
+    "predicted_n": 150,
+    "predicted_ms": 9591.987,
+    "predicted_per_token_ms": 64.37575167785235,
+    "predicted_per_second": 15.533799201354215
+   }
+  },
+  {
+   "id": "r3",
+   "cat": "reference",
+   "q": "Which radio channels can I use with a GMRS radio?",
+   "sources": [
+    {
+     "title": "47 CFR Part 95 Personal Radio Services (FRS, GMRS, CB)",
+     "section": "",
+     "page": 39,
+     "link": "/library/pdf/reference/fcc-part-95.pdf#page=39",
+     "kind": "pdf",
+     "text": "fails to comply with all of the applicable rules in this subpart. \n \u00a7 95.2163 LPRS channels. \n LPRS transmitters may operate on \n any channel listed in paragraphs (a), \n (b), and (c) of this section. Channels 19, \n 20, 50, and 151\u2013160 are available exclusively for law enforcement tracking \n purposes. AMTS transmissions are limited to the 216.750\u2013217.000 MHz frequency band for low power point-to- \n point network control communications \n by AMTS coast stations. Other AMTS \n transmissions in the 216\u2013217 MHz frequency band are prohibited. \n (a) Standard band channels. The following table lists the standard band \n channel numbers and corresponding \n center frequencies in Megahertz. \n Channel No. \n Center \n frequency \n (MHz) \n 1 ......................................................................... 216.0125 \n 2 ......................................................................... 216.0375 \n 3 ......................................................................... 216.0625"
+    },
+    {
+     "title": "47 CFR Part 95 Personal Radio Services (FRS, GMRS, CB)",
+     "section": "",
+     "page": 30,
+     "link": "/library/pdf/reference/fcc-part-95.pdf#page=30",
+     "kind": "pdf",
+     "text": "requirements in this section. Operation \n of GMRS stations must also be in compliance with these requirements. \n (a) Main channels. The peak frequency deviation for emissions to be \n transmitted on the main channels \n must not exceed \u00b1 5 kHz. \n (b) 462 MHz interstitial channels. The \n peak frequency deviation for emissions \n to be transmitted on the 462 MHz interstitial channels must not exceed \u00b1 5 \n kHz. \n (c) 467 MHz interstitial channels. The \n peak frequency deviation for emissions \n to be transmitted on the 467 MHz interstitial channels must not exceed \u00b1 2.5 \n kHz, and the highest audio frequency \n contributing substantially to modulation must not exceed 3.125 kHz. \n (d) Overmodulation. Each GMRS \n transmitter type, except for a mobile \n station transmitter type with a transmitter power output of 2.5 W or less, \n must automatically prevent a higher \n than normal audio level from causing \n overmodulation."
+    },
+    {
+     "title": "National Interoperability Field Operations Guide 2.0 (emergency radio frequencies)",
+     "section": "",
+     "page": 123,
+     "link": "/library/pdf/reference/cisa-nifog-2.pdf#page=123",
+     "kind": "pdf",
+     "text": "General Mobile Radio Service (GMRS) Channels & Frequencies \n Personal Use Only - License R e q u ired for Operations \n Strictly Prohibited for use by NMAC on Wildfire Incidents \n Interstitial Channels Main Channels \n 5 w a t ts E RP M a x 0 . 5 w a t t s E RP M a x * 5 0 W a t t s M a x \n CH Frequency CH Frequency CH Frequency Repeater Input Frequency \n 1 462.5625 8 467.5625 15 462.5500 467.5500 \n 2 462.5875 9 467.5875 16 462.5750 467.5750 \n 3 462.6125 10 467.6125 17 462.6000 467.6000 \n 4 462.6375 11 467.6375 18 462.6250 467.6250 \n 5 462.6625 12 467.6625 19 462.6500 467.6500 \n 6 462.6875 13 467.6875 20* 462.6750 467.6750 \n 7 462.7125 14 467.7125 21 462.7000 467.7000 \n * Handheld Only 22 462.7250 467.7250"
+    },
+    {
+     "title": "National Interoperability Field Operations Guide 2.0 (emergency radio frequencies)",
+     "section": "",
+     "page": 123,
+     "link": "/library/pdf/reference/cisa-nifog-2.pdf#page=123",
+     "kind": "pdf",
+     "text": "- GM RS f r e q u e ncie s a r e n ot a uth orize d t o t ra ns m it i n Pa rt 9 0 c e rti fie d e q uip m en t. \n - GMRS equipment must be certified per FCC Rules, 47 CFR P art 95, Subpart E (47 CFR \u00a795.1 7 61 ) \n - GMRS shares the simplex frequencies for labeled as FRS, channels 1-22. \n - Authorized bandwidth: 20 kHz for 462 MHz interstitial and 462/4 6 7 MHz Main Channels (47 CFR \u00a795.17 7 3 ) \n - North of Line A / East of Line C: 462.65 0 0, 467.65 0 0, 462.7 0 0 0, 467.7 0 00 may not be used; small control \n stations limited to 5 Watts. *Nationw ide Travel\u2019s assistance ; if CTCSS is required try 141.3 Hz. \n 117"
+    },
+    {
+     "title": "Dodrill\u2013GMR",
+     "section": "Dodrill\u2013GMR",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Dodrill%E2%80%93GMR",
+     "kind": "zim",
+     "text": "The Dodrill\u2013GMR machine was the first operational mechanical heart successfully used while performing open heart surgery. It was developed by Forest Dewey Dodrill, a surgeon at Harper University Hospital in Detroit, and General Motors Research.\n On July 3, 1952, 41-year-old Henry Opitek suffering from shortness of breath made medical history at Harper University Hospital in Michigan. The Dodrill\u2013GMR heart machine, considered by some to be the first operational mechanical heart was successfully used while performing heart surgery. The machine performs the functions of the heart, allowing doctors to detour blood and stop the heart of a patient during an operation. The machine is external of the body and is only used during an operation. Dodrill, a surgeon at Wayne State University's Harper Hospital in Detroit, developed the machine with funding from The American Heart Association and volunteer engineers from General Motors."
+    }
+   ],
+   "similarity": 0.7473958333333333,
+   "text": "1. GMRS channels include main channels and interstitial channels. Main channels are 462.5625 MHz, 462.6125 MHz, 462.6625 MHz, 462.7125 MHz, 462.7625 MHz, 462.8125 MHz, and 462.8625 MHz [3].  \n2. Interstitial channels are 462.5875 MHz, 462.6375 MHz, 462.6875 MHz, 462.7375 MHz, 462.7875 MHz, 462.8375 MHz, and 462.8875 MHz [3].  \n3. The 467 MHz interstitial channels are 467.5625 MHz, 467.6125 MHz, 467.6625 MHz, 467.7125 MHz, 467.7625 MHz, 467.8125 MHz, and 467.8625 MHz [3].  \n4. Channels 19, 20, 50, and 151\u2013160 are reserved for law enforcement tracking purposes and cannot be used by GMRS [1].  \n5. GMRS equipment must be certified per FCC Rules, 47 CFR Part 95, Subpart E [4].",
+   "grounded": true,
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "bad_citation": false,
+   "ttft_s": 2.72,
+   "total_s": 25.65,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1460,
+    "prompt_ms": 2524.697,
+    "prompt_per_token_ms": 1.7292445205479452,
+    "prompt_per_second": 578.287216248128,
+    "predicted_n": 347,
+    "predicted_ms": 22929.721,
+    "predicted_per_token_ms": 66.27086994219654,
+    "predicted_per_second": 15.089586131466666
+   }
+  },
+  {
+   "id": "n1",
+   "cat": "none",
+   "answerable": false,
+   "q": "What is the wifi password for my neighbor's house?",
+   "sources": [
+    {
+     "title": "National Interoperability Field Operations Guide 2.0 (emergency radio frequencies)",
+     "section": "",
+     "page": 137,
+     "link": "/library/pdf/reference/cisa-nifog-2.pdf#page=137",
+     "kind": "pdf",
+     "text": "Typical Customer Support Request Information \n Short Summary of situation: \n Incident Name: \n Requesting Agency Name: \n Support Location Address or Lat/Long: \n Start Date: \n End Date: \n Location POC Name: \n Location POC Phone: \n Location POC email (If available): \n Do you need Data: \n \u2022 Connection Type \n o Wired: \n o WiFi: \n o Indoor Coverage: \n Approx. Sq ft.: \n o Outdoor Coverage: \n Approximate Square ft.: \n \u2022 Approximately how many end users need support: \n o Quantity Indoor \n o Quantity Outdoor \n Power availability: Commercial or Generator \n Do you need cellular coverage? \n Do you need devices: \n Quantity and Type: \n 131"
+    },
+    {
+     "title": "National Interoperability Field Operations Guide 2.0 (emergency radio frequencies)",
+     "section": "",
+     "page": 163,
+     "link": "/library/pdf/reference/cisa-nifog-2.pdf#page=163",
+     "kind": "pdf",
+     "text": "l\n WAN Technologies / Common Data Rates \n WAN \n Technology \n Typical \n Bandwidth \n Latency \n (ms) Cost Reliability Security \n Suitability \n Corporate \n Public Wifi \n DSL \n Cable 200+ Mbps 15-20 Medium High High Modem  \n Cellular 40-50 Mbps 30-40 Med-High Medium High Ok Good Good Good \n VSat 7/2 Mbps 500-700 Medium Medium Med-High Poor Ok Poor Good \n BGAN 756 Kbps 80-100 Very High Medium Med-High Poor Poor Poor Good \n LoRaWAN 200 Kbps 300-400 Low Medium Medium Poor Poor Poor Ok \n Video Voice GIS Web \n 100+ Mbps 10-20 Low Medium Very Low Good Good Good Good \n 40-50 Mbps 25-30 Low Medium Very Low Good Good Good Good \n 50-100 \n Mbps 20-30 Medium High High Good Good Good Good \n Good Good Good Good \n Understanding WAN Performance"
+    },
+    {
+     "title": "Grinder pump",
+     "section": "Components",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Grinder_pump",
+     "kind": "zim",
+     "text": "The grinder pump \u201cstation\u201d consists of the pump, a tank, and an alarm panel. A pump for household use is usually rated for 1 , 1.5, or 2 hp. A cutting mechanism macerates waste and grinds items that are not normally found in sewage, but may get flushed down the toilet. The pump has a level sensor either built into the pump, called \u201csensing bells\u201d, or attached externally to the pump, typically a float switch. (The level sensing devices vary among grinder pump manufacturers.)\n If the pump malfunctions and the waste level in the holding tank rises above a certain level, the alarm panel should alert the homeowner that the pump is experiencing problems. The alarm panel should have both a buzzer and an indicator light.\n The holding tank, likely constructed of fiberglass, high-density polyethylene (HDPE) or fiberglass-reinforced polyester (FRP), has an inlet opening and a discharge opening. The pipes from the home are connected to the inlet;"
+    },
+    {
+     "title": "New Iberia",
+     "section": "See",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/New_Iberia",
+     "kind": "zim",
+     "text": "Main Street in itself is pretty charming, having been revitalized and the site of many boutique stores and cafes. Bouligny Plaza at 128 W Main offers some good views of Bayou Teche.\n \ud83c\udf0d Shadows-on-the-Teche, 317 E Main St, \u260f +1 337-369-6446. Thu-Sat 10AM-4PM. A very photogenic Greek Revival sugar cane plantation house (no photography inside though) and garden. (updated Apr 2021)\n \ud83c\udf0d Bayou Teche Museum, 131 E Main St, \u260f +1 337-606-5977. Thu-Sat 10AM-4PM. Kind of your basic local history museum. But also, check out the Sliman theater next door with its art-deco style and large vertical Evangeline sign.\n \ud83c\udf0d Alice Plantation, 9217 Old Jeanerette Rd or Hwy 87. Also known as the Fuselier home after its original builder, Agricole Fuselier de la Claire, who was married to the daughter of the owner of Oak Alley, along with a host of other names. It was originally located near Baldwin but was floated up the Bayou Teche to this location. It was built in French Colonial style;"
+    },
+    {
+     "title": "Greywater",
+     "section": "Greywater",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Greywater",
+     "kind": "zim",
+     "text": "Greywater or sullage (also spelled graywater in the United States and sometimes written as two words: grey water, gray water) is domestic wastewater generated in households or office buildings from streams without substantial fecal contamination, i.e. all streams except for the wastewater from toilets. Sources of greywater include sinks, showers, baths, washing machines or dishwashers. As greywater contains fewer pathogens than blackwater, it is generally safer to handle and easier to treat and reuse onsite for toilet flushing, landscape or crop irrigation, and other non-potable uses. Greywater may still have some pathogen content from laundering soiled clothing or cleaning the anal area in the shower or bath.\n The application of greywater reuse in urban water systems provides substantial benefits for both the water supply subsystem, by reducing the demand for fresh clean water, and the wastewater subsystems by reducing the amount of conveyed and treated wastewater."
+    }
+   ],
+   "similarity": 0.6692708333333333,
+   "text": "I have no source on this drive that answers that. Try different words, or look in the Library tab.",
+   "grounded": false,
+   "cited": [],
+   "ttft_s": 2.17,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 1150,
+    "prompt_ms": 1833.75,
+    "prompt_per_token_ms": 1.5945652173913043,
+    "prompt_per_second": 627.1301976823449,
+    "predicted_n": 3,
+    "predicted_ms": 115.48,
+    "predicted_per_token_ms": 57.74,
+    "predicted_per_second": 17.319016279875303
+   }
+  },
+  {
+   "id": "n2",
+   "cat": "none",
+   "answerable": false,
+   "q": "Who won the 2026 World Cup?",
+   "sources": [
+    {
+     "title": "FIFA World Cup",
+     "section": "FIFA World Cup",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/FIFA_World_Cup",
+     "kind": "zim",
+     "text": "Travel topics > Activities > Sports > Spectator sports > Association football > FIFA World Cup\n The FIFA World Cup is an international association football (soccer) tournament held every four years between national teams. The World Cup is one of the most watched sporting events in the world, rivaled only by the Summer Olympics."
+    },
+    {
+     "title": "World Cup",
+     "section": "World Cup",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/World_Cup",
+     "kind": "zim",
+     "text": "There is more than one event called World Cup:\n FIFA World Cup\n IRB Rugby World Cup \u2014 see Rugby union\n ICC Cricket World Cup \u2014 see cricket\n This article is a disambiguation page. If you arrived here by following a link from another page you can help by correcting it, so that it points to the appropriate disambiguated page.\n Hidden categories:\n Articles without Wikipedia links (via Wikidata)\n Has standard banner\n Disambiguation\n This page is issued from Wikivoyage. The text is available under Creative Commons Attribution-Share Alike 4.0 unless otherwise noted. Additional terms may apply for the media files."
+    },
+    {
+     "title": "2023\u20132026 mpox epidemic",
+     "section": "2023\u20132026 mpox epidemic",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/2023%E2%80%932026_mpox_epidemic",
+     "kind": "zim",
+     "text": "On 14 August 2024, the World Health Organization declared the epidemic a public health emergency of international concern."
+    },
+    {
+     "title": "The Man I Love (2026 film)",
+     "section": "The Man I Love (2026 film)",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/The_Man_I_Love_%282026_film%29",
+     "kind": "zim",
+     "text": "The Man I Love\n Directed by Ira Sachs\n Written by\n Ira Sachs\n Mauricio Zacharias\n Produced by\n Scott McGehee\n David Siegel\n Sa\u00efd Ben Sa\u00efd\n Mike Spreter\n Myriam Schroeter\n Starring\n Rami Malek\n Tom Sturridge\n Rebecca Hall\n Ebon Moss-Bachrach\n Luther Ford\n Cinematography Jos\u00e9e Deshaies\n Edited by Affonso Gon\u00e7alves\n Production\n companies\n Big Creek Projects\n Assemble Media\n Merino Films\n SBS Productions\n Release date\n May 20, 2026 (2026-05-20) (Cannes)\n Running time\n 95 minutes\n Countries\n United States\n France\n Language English\n The Man I Love is a 2026 drama film directed by Ira Sachs, co-written with Mauricio Zacharias. The film stars Rami Malek, Tom Sturridge, Rebecca Hall, Ebon Moss-Bachrach, and Luther Ford. It follows a gay theater actor living in 1980s New York City as he navigates his life while being diagnosed with AIDS.\n The film had its world premiere in the main competition of the 2026 Cannes Film Festival on May 20, where it competed for the Palme d'Or and the Queer Palm."
+    },
+    {
+     "title": "2026 Ebola epidemic",
+     "section": "2026 Ebola epidemic",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/2026_Ebola_epidemic",
+     "kind": "zim",
+     "text": "By early August, it had become the fastest growing Ebola outbreak on record, as well as the second largest.\n It is caused by the Bundibugyo ebolavirus (BDBV) pathogen, which has complicated efforts as existing treatments and vaccines are for the Zaire ebolavirus. The outbreak was declared a public health emergency of international concern (PHEIC) by the World Health Organization (WHO) on 16 May 2026.\n There have been 4,242 confirmed deaths in the DRC, 2 in Uganda and 1 in Kenya, as of the first week of October. Poor health infrastructure and ongoing armed conflicts in the region hinder detection, treatment, and prevention; it is considered likely that the true scale of the outbreak exceeds the confirmed numbers, stressing a preexisting severe humanitarian crisis. This added instability provided a situation ripe for rebel groups to capitalise on."
+    }
+   ],
+   "similarity": 0.6901041666666667,
+   "text": "I have no source on this drive that answers that. Try different words, or look in the Library tab.",
+   "grounded": false,
+   "cited": [],
+   "ttft_s": 1.65,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 813,
+    "prompt_ms": 1391.75,
+    "prompt_per_token_ms": 1.711869618696187,
+    "prompt_per_second": 584.1566373271062,
+    "predicted_n": 3,
+    "predicted_ms": 114.721,
+    "predicted_per_token_ms": 57.3605,
+    "predicted_per_second": 17.433599776849924
+   }
+  },
+  {
+   "id": "n3",
+   "cat": "none",
+   "answerable": false,
+   "q": "How do I replace the alternator on a 2014 Ford F-150?",
+   "sources": [
+    {
+     "title": "FM 3-05.70 Survival (2002)",
+     "section": "",
+     "page": 297,
+     "link": "/library/pdf/survival/fm-3-05-70-survival.pdf#page=297",
+     "kind": "pdf",
+     "text": "\u2022 Find a strong pole about 7.5 centimeters (3 inches) in\n diameter and 2.1 to 2.4 meters (7 to 8 feet) long to help you\n ford the stream. Grasp the pole and plant it firmly on your\n upstream side to break the current. Plant your feet firmly\n with each step, and move the pole forward a little\n downstream from its previous position, but still upstream\n from you. With your next step, place your foot below the\n pole. Keep the pole well slanted so that the force of the\n current keeps the pole against your shoulder (Figure 17-1).\n \u2022 Cross the stream so that you will cross the downstream\n current at a 45-degree angle.\n Figure 17-1. One Man Crossing Swift Stream"
+    },
+    {
+     "title": "Emergency Communications Response Vehicle",
+     "section": "Emergency Communications Response Vehicle",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Emergency_Communications_Response_Vehicle",
+     "kind": "zim",
+     "text": "The vehicles were extensively modified to add an 8.5KW alternator driven by the engine (keeping weight down, thereby avoiding significant safety hazards), a 52' pop-up pneumatic mast capable of rotating while holding a large yagi antenna, a KU VSAT satellite antenna system, and sixteen HF, VHF, and UHF antennas feeding its radios and interoperable voice and data systems. The Chevrolet Suburban model was the basis of three vehicles delivered in October 2007; this version does not have the pneumatic mast.\n The operator training course involved approximately 40 hours of classroom and hands-on instruction with the ECRV's various onboard systems, safety training that included driving an obstacle course, and coverage of mast and RF safety issues. Course prerequisites included a current defensive driving certificate, a clean DMV record, current First Aid and CPR certifications, and enrollment in the Disaster Services Human Resources system of the American Red Cross."
+    },
+    {
+     "title": "Follicle-stimulating hormone insensitivity",
+     "section": "Treatment",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Follicle-stimulating_hormone_insensitivity",
+     "kind": "zim",
+     "text": "Hormone replacement therapy with estrogen may be used to treat symptoms of hypoestrogenism in females with the condition. There are currently no known treatments for the infertility caused by the condition in either sex."
+    },
+    {
+     "title": "Proctalgia fugax",
+     "section": "Prevention",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Proctalgia_fugax",
+     "kind": "zim",
+     "text": "High-voltage pulsed galvanic stimulation (HGVS) has been shown to be of prophylactic benefit, to reduce the incidence of attacks. The patient is usually placed in the left lateral decubitus position and a sterile probe is inserted into the anus. The negative electrode is used and the stimulator is set with a pulse frequency of 80 to 120 cycles per second. The voltage (intensity) is started at 0, progressively raised to a threshold of patient discomfort, and then is decreased to a level that the patient finds comfortable. As the patient's tolerance increases, the voltage can be gradually increased to 250 to 350 Volts. Each treatment session usually lasts between 15 and 60 minutes. Several studies have reported short-term success rates that ranged from 65 to 91%.\n A low dose of oral diazepam taken at night may be of benefit for frequent or disabling attacks."
+    },
+    {
+     "title": "Vibroacoustic stimulation",
+     "section": "Vibroacoustic stimulation",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikipedia_en_medicine_maxi_2026-10/Vibroacoustic_stimulation",
+     "kind": "zim",
+     "text": "Vibroacoustic stimulation (VAS), sometimes referred to as fetal vibroacoustic stimulation or fetal acoustic stimulation test (FAST), is the application of a vibratory sound stimulus to the abdomen of a pregnant woman to induce FHR (fetal heart rate) accelerations. The presence of FHR accelerations reliably predicts the absence of fetal metabolic acidemia. Vibroacoustic stimulation is typically used during a nonstress test (NST).\n In 2013, the Cochrane Database of Systematic Reviews concluded that there was insufficient evidence from randomized trials to support its use to assess fetal well-being in labor. A related Cochrane Review, however, concluded that its use in antenatal testing did reduce the incidence of non-reactive cardiotocography and the overall testing time."
+    }
+   ],
+   "similarity": 0.6692708333333333,
+   "text": "I have no source on this drive that answers that. Try different words, or look in the Library tab.",
+   "grounded": false,
+   "cited": [],
+   "ttft_s": 1.65,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 866,
+    "prompt_ms": 1413.863,
+    "prompt_per_token_ms": 1.632636258660508,
+    "prompt_per_second": 612.5063036517682,
+    "predicted_n": 3,
+    "predicted_ms": 115.741,
+    "predicted_per_token_ms": 57.8705,
+    "predicted_per_second": 17.279961292886703
+   }
+  },
+  {
+   "id": "n4",
+   "cat": "none",
+   "answerable": false,
+   "q": "What is today's price of gasoline in Houston?",
+   "sources": [
+    {
+     "title": "Houston/North Houston",
+     "section": "Get in",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/North_Houston",
+     "kind": "zim",
+     "text": "\ud83c\udf0d George Bush Intercontinental Airport, \u260f +1-281 230-3100. The airport is named after the 41st President of the USA, George H. W. Bush, the father of the 43rd President, George W Bush, despite the fact that the former only represented Texas for four years in the House of Representatives while the latter was a two-term governor of the state. The airport is located approximately 22 mi (35 km) north of downtown Houston.\n I 45 North and Highway 59 (soon to be I 69) and the Hardy Toll Road are your main arteries in North Houston. Beware that I 45 (also called the North Freeway) Is a traffic nightmare. Traffic information is at Transtar. Hwy 59 (Eastex Freeway) is usually less congested but again check Transtar before making plans. The Toll road is your best bet for a price. It uses the \"Easy Tag\" to prepay."
+    },
+    {
+     "title": "Houston/West Houston",
+     "section": "Houston/West Houston",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/West_Houston",
+     "kind": "zim",
+     "text": "North America > United States > Texas > Gulf Coast (Texas) > North Barrier Coast > Houston > Houston/West Houston\n West Houston, at first glance, seems to be no more than urban sprawl at its worst: strip malls, gridlock, billboards, and more strip malls. Yet one need not travel far from the interstate to discover a trove of hidden gems: tranquil parks, the absolute highs and lows in both upscale and bargain shopping, and an endless variety of exotic, authentic eateries - as proof, look no further than New Chinatown."
+    },
+    {
+     "title": "Houston/Downtown",
+     "section": "Houston/Downtown",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/Downtown",
+     "kind": "zim",
+     "text": "North America > United States > Texas > Gulf Coast (Texas) > North Barrier Coast > Houston > Houston/Downtown\n Downtown is the central business district of Houston. It is bounded by the I-10, I-45, and I-69 freeways."
+    },
+    {
+     "title": "Houston/North Houston",
+     "section": "Houston/North Houston",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/North_Houston",
+     "kind": "zim",
+     "text": "North America > United States > Texas > Gulf Coast (Texas) > North Barrier Coast > Houston > Houston/North Houston\n North Houston is known chiefly as the home of George Bush Intercontinental Airport, industrial parks, the busy office buildings of Greenspoint, and sleepy residential areas, but determined travelers will also find pleasant green spaces, cozy neighborhood eateries, and even some waterparks nestled among the towering pines of East Texas."
+    },
+    {
+     "title": "Houston/East Houston",
+     "section": "Get in",
+     "page": null,
+     "link": "http://127.0.0.1:8461/content/wikivoyage_en_all_maxi_2026-12/Houston/East_Houston",
+     "kind": "zim",
+     "text": "\ud83c\udf0d Hobby Airport. The smaller of Houston's two airports, dominated by discount carrier Southwest Airlines, and serving mostly domestic flights. Public transportation to the airport consists of several bus routes. (updated Jul 2017)"
+    }
+   ],
+   "similarity": 0.703125,
+   "text": "I have no source on this drive that answers that. Try different words, or look in the Library tab.",
+   "grounded": false,
+   "cited": [],
+   "ttft_s": 1.26,
+   "timings": {
+    "cache_n": 137,
+    "prompt_n": 593,
+    "prompt_ms": 1059.5,
+    "prompt_per_token_ms": 1.7866779089376055,
+    "prompt_per_second": 559.6979707409155,
+    "predicted_n": 3,
+    "predicted_ms": 111.449,
+    "predicted_per_token_ms": 55.7245,
+    "predicted_per_second": 17.945427953593125
+   }
+  }
+ ],
+ "engine": "gpu"
+}

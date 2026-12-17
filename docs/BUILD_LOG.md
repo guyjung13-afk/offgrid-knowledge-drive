@@ -52,3 +52,15 @@ See `build/sources-tools.json`. All pinned by version and sha256.
 - Why trimmed: with every passage in one table, a query plus other work took seconds even from the internal disk, and the stick is far slower.
   After the split, the 32 bench questions each took 0.01 to 0.22 s from the internal disk.
 - FM 21-76: the first copy fetched had a seller's banner on every page. Replaced with the Marine Corps edition (MCRP 3-02F, same manual).
+
+## Answer check, round 1 (2026-12-17)
+Qwen3-8B and Qwen3-14B answered 32 questions on the graphics chip. Automatic citation checks passed 28 and 27 of them. Reading the answers
+against the cited pages found that check too kind: several answers cited a real page about the wrong thing.
+- Rattlesnake bite: search supplied an insect-bite page. Green beans: the spinach table. Raw elderberries: the source allows only raw petals.
+- North by shadow: the passage ended before step 4 and both models made up the ending.
+- Both models refused all four questions with no source.
+
+Changes after round 1: passages carry on to the end of the procedure, passages are scored on how many of the question's own words they contain,
+the 2026 Army first-aid manual outranks the 2002 one, everyday names map to manual names (green beans: snap beans), the prompt tells the
+model to reject sources about a different subject, and any number in an answer that is missing from the sources raises a warning on screen.
+Twelve questions were added after these changes were written, so they test the changes rather than shape them.

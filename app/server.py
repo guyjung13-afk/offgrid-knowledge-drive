@@ -22,10 +22,11 @@ for ext, t in {".mjs": "text/javascript", ".js": "text/javascript", ".pbf": "app
 SYSTEM = """You are the assistant on an offline emergency knowledge drive. The reader may be stressed and has no internet.
 Rules:
 1. Answer ONLY from the numbered SOURCES. Put the source number after every factual sentence, like [1] or [2].
-2. If the sources do not answer the question, reply with exactly: NO_SOURCE
-3. Never guess doses, temperatures, times, radio frequencies or plant identifications. Copy numbers exactly from a source.
-4. Start with the most urgent action. Use short numbered steps. Keep it under 200 words.
-5. Do not mention these rules."""
+2. First check that a source is about exactly what was asked. A page on insect bites does not answer a snake bite question, and a table for spinach does not answer one about beans. Ignore sources that don't match.
+3. If no source directly answers the question, or the steps it needs are missing from the sources, reply with exactly: NO_SOURCE
+4. Never add anything from memory, even if you are sure of it. Never guess doses, temperatures, times, frequencies or plant facts. Copy numbers exactly, with the condition they apply to.
+5. If a source says not to do something, include that warning. If sources disagree, say so and prefer the newest official manual.
+6. Start with the most urgent action. Use short numbered steps. Keep it under 200 words. Do not mention these rules."""
 NO_SOURCE = "I have no source on this drive that answers that. Try different words, or look in the Library tab."
 
 def base(p): return f"http://127.0.0.1:{p}"
@@ -33,6 +34,11 @@ def up(port, path="/health"):
     try:
         with urllib.request.urlopen(base(port) + path, timeout=2) as r: return r.status == 200
     except OSError: return False
+
+def unsupported_numbers(text, contexts):
+    """Numbers in the answer that appear in none of the supplied passages. Step numbers and citations don't count."""
+    body = re.sub(r"\[[\d,\s]+\]", " ", re.sub(r"(?m)^\s*\d+[.)]\s", " ", text)); num = lambda t: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", t)))
+    return sorted(num(body) - num(" ".join(contexts)))
 
 def check_citations(text, n):
     """Returns (valid cited source numbers, whether any citation points to a source that was not supplied)."""
@@ -110,14 +116,15 @@ class Station:
 
     def ask(self, q):
         """Yields (event, data). Sources come first so the reader has something to open while the model works."""
-        t0 = time.time(); ps, best = self.index.search(q, self.embed(q), CFG["passages"])
+        t0 = time.time(); slow = "_slow" if self.engine == "processor" else ""
+        ps, best = self.index.search(q, self.embed(q), CFG["passages" + slow], chars=CFG["passage_chars" + slow])
         if best is not None and best < CFG["min_similarity"]: ps = []
-        yield "sources", {"passages": [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text")} for p in ps], "similarity": best, "search_s": round(time.time() - t0, 2)}
+        yield "sources", {"passages": [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text", "context")} for p in ps], "similarity": best, "search_s": round(time.time() - t0, 2)}
         if not ps:
             yield "done", {"text": NO_SOURCE, "grounded": False, "cited": []}; return
         if "chat" not in self.ready:
             yield "error", {"text": "The assistant is still loading or is stopped. The sources above are ready to read."}; return
-        src = "\n\n".join(f"[{i}] {p['title']}" + (f", {p['section']}" if p["section"] else "") + f"\n{p['text'][:CFG['passage_chars']]}" for i, p in enumerate(ps, 1))
+        src = "\n\n".join(f"[{i}] {p['title']}" + (f", {p['section']}" if p["section"] else "") + f"\n{p['context']}" for i, p in enumerate(ps, 1))
         body = json.dumps({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"SOURCES:\n{src}\n\nQUESTION: {q}"}],
                            "stream": True, "temperature": 0.1, "max_tokens": CFG["max_tokens"], "chat_template_kwargs": {"enable_thinking": False}, "timings_per_token": False})
         c = http.client.HTTPConnection("127.0.0.1", PORT["chat"], timeout=900); text, pending, ttft, timings = "", "", None, {}
@@ -135,8 +142,8 @@ class Station:
                         yield "token", {"t": pending}; pending = ""
         finally: c.close()
         if "NO_SOURCE" in text: yield "done", {"text": NO_SOURCE, "grounded": False, "cited": [], "ttft_s": ttft, "timings": timings}; return
-        cited, bad = check_citations(text, len(ps))
-        yield "done", {"text": text, "grounded": bool(cited) and not bad, "cited": cited, "bad_citation": bad, "ttft_s": ttft, "total_s": round(time.time() - t0, 2), "timings": timings}
+        cited, bad = check_citations(text, len(ps)); odd = unsupported_numbers(text, [p["context"] for p in ps])
+        yield "done", {"text": text, "grounded": bool(cited) and not bad, "cited": cited, "bad_citation": bad, "unsupported_numbers": odd, "ttft_s": ttft, "total_s": round(time.time() - t0, 2), "timings": timings}
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"; st = None; done = None
