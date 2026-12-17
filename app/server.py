@@ -43,18 +43,25 @@ class Station:
     def __init__(self):
         TMP.mkdir(exist_ok=True)
         self.job, self.kids, self.t0 = Job(), {}, time.time()
-        self.ready, self.stopping = {}, False
+        self.ready, self.stopping, self.engine = {}, False, None
         self.index = Index(ROOT / "index", base(PORT["kiwix"]))
 
-    def llama(self, name, model, *extra):
+    def llama(self, name, model, *extra, gpu=False):
         exe = ROOT / "bin/llama/llama-server.exe"
+        env = dict(os.environ, GGML_BACKEND_PATH=str(exe.parent / "vulkan/ggml-vulkan.dll")) if gpu else {k: v for k, v in os.environ.items() if k != "GGML_BACKEND_PATH"}
         self.kids[name] = self.job.spawn([exe, "-m", ROOT / model, "--host", "127.0.0.1", "--port", PORT[name], "--offline",
-                                          "--no-webui", *extra], TMP / f"{name}.log", cwd=exe.parent)
+                                          "--no-webui", *extra], TMP / f"{name}.log", cwd=exe.parent, env=env)
 
-    def start_chat(self):
-        self.ready.pop("chat", None)
-        self.llama("chat", CFG["chat_model"], "-c", CFG["context"], "-t", CFG["threads"], "-np", 1, "--reasoning-budget", 0)
-        self.watch("chat")
+    def start_chat(self, gpu=None):
+        """Use the graphics chip if the config allows it. If that engine ever exits by itself, restart on the processor."""
+        gpu = CFG.get("use_graphics_chip", False) and (ROOT / "bin/llama/vulkan/ggml-vulkan.dll").exists() if gpu is None else gpu
+        self.ready.pop("chat", None); self.engine = "graphics chip" if gpu else "processor"
+        self.llama("chat", CFG["chat_model"], "-c", CFG["context"], "-t", CFG["threads"], "-np", 1, "--reasoning-budget", 0, *(["-ngl", 99] if gpu else []), gpu=gpu)
+        self.watch("chat"); kid = self.kids["chat"]
+        def guard():
+            kid.wait()
+            if gpu and not self.stopping and self.kids.get("chat") is kid: self.start_chat(gpu=False)
+        threading.Thread(target=guard, daemon=True).start()
 
     def stop_chat(self):
         p = self.kids.pop("chat", None); self.ready.pop("chat", None)
@@ -89,9 +96,9 @@ class Station:
         except OSError as e: self.ready["chat_error"] = str(e)
 
     def status(self):
-        st = {n: ("ready" if n in self.ready else "loading" if p.poll() is None else "failed") for n, p in self.kids.items()}
+        st = {n: ("ready" if n in self.ready else "loading" if p.poll() is None else "failed") for n, p in list(self.kids.items())}
         for n in ("chat", "embed", "kiwix"): st.setdefault(n, "failed" if f"{n}_error" in self.ready else "stopped")
-        return {"app": MARK, "services": st, "seconds": self.ready, "uptime": round(time.time() - self.t0, 1), "kiwix": base(PORT["kiwix"])}
+        return {"app": MARK, "services": st, "engine": self.engine, "seconds": self.ready, "uptime": round(time.time() - self.t0, 1), "kiwix": base(PORT["kiwix"])}
 
     def embed(self, q):
         if "embed" not in self.ready: return None
@@ -214,8 +221,8 @@ def main(browser=True):
     srv = Server(("127.0.0.1", PORT["ui"]), Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
     (TMP / "state.json").write_text(json.dumps({"pid": os.getpid()})); Handler.st.start()
     if browser: webbrowser.open(base(PORT["ui"]))
-    Handler.done.wait(); srv.shutdown()
-    for p in Handler.st.kids.values(): p.kill()
+    Handler.done.wait(); Handler.st.stopping = True; srv.shutdown()
+    for p in list(Handler.st.kids.values()): p.kill()
     for p in Handler.st.kids.values(): p.wait(10)
     (TMP / "state.json").unlink(missing_ok=True); return 0
 

@@ -19,10 +19,10 @@ class Job:
         if not k.SetInformationJobObject(self.h, 9, ctypes.byref(x), ctypes.sizeof(x)):
             raise ctypes.WinError(ctypes.get_last_error())
 
-    def spawn(self, args, log, cwd=None):
+    def spawn(self, args, log, cwd=None, env=None):
         f = open(log, "wb")
         p = subprocess.Popen([str(a) for a in args], stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             cwd=cwd, creationflags=0x08000000)  # no console window
+                             cwd=cwd, env=env, creationflags=0x08000000)  # no console window
         f.close()
         if not self.k.AssignProcessToJobObject(self.h, int(p._handle)):
             p.kill(); raise ctypes.WinError(ctypes.get_last_error())

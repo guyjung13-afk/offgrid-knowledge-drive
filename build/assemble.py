@@ -28,7 +28,7 @@ def build(model):
     with zipfile.ZipFile(tz("ollama-engine")) as z:
         for n in z.namelist():
             rel = n.removeprefix("lib/ollama/")
-            if n.startswith("lib/ollama/") and rel and "/" not in rel and "quantize" not in rel:
+            if n.startswith("lib/ollama/") and rel and not rel.endswith("/") and ("/" not in rel or rel.startswith("vulkan/")) and "quantize" not in rel:
                 p = DIST / "bin/llama" / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(z.read(n))
     with zipfile.ZipFile(tz("kiwix-tools")) as z:
         for n in z.namelist():
