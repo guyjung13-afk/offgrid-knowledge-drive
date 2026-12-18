@@ -37,6 +37,7 @@ ANSWER = """Step 2. Answer the question using only card{s} {cards}.
 - Stay close to the card's own wording, and keep the card's own name for the plant, animal, food or injury.
 - Copy numbers exactly, with the condition they apply to (size, altitude, strength, age).
 - Include the card's warnings about what not to do.
+- If cards disagree on first aid, follow the newest manual (ATP 4-02.11, 2026) and leave out the older advice.
 - Leave out history, statistics and anything that doesn't answer the question. Never write the word "card".
 If the cards turn out not to answer it, reply with exactly: NO_SOURCE"""
 NO_SOURCE = "I have no source on this drive that answers that. Try different words, or look in the Library tab."
@@ -112,13 +113,20 @@ class Station:
                 except OSError: pass
                 if not self.stopping: self.start_chat()
                 self.chat_waiting = False
+                t = time.time()
+                while not self.stopping and "chat" not in self.ready and time.time() - t < 600: time.sleep(1)
+                gpu = self.engine == "graphics chip"
+                if not self.stopping and (ROOT / CFG.get("rerank_model", "-")).exists():
+                    self.llama("rerank", CFG["rerank_model"], "--reranking", "-c", 8192, "-ub", 8192, "-b", 8192, "-np", 1, "-t", 2, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("rerank")
+                if not self.stopping and (ROOT / CFG.get("voice_model", "-")).exists():
+                    self.llama("voice", CFG["voice_model"], "--mmproj", ROOT / CFG["voice_mmproj"], "-c", 4096, "-np", 1, "-t", 4, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("voice")
             threading.Thread(target=chat_later, daemon=True).start()
         except OSError as e: self.ready["chat_error"] = str(e)
 
     def status(self):
         st = {n: ("ready" if n in self.ready else "loading" if p.poll() is None else "failed") for n, p in list(self.kids.items())}
         if getattr(self, "chat_waiting", False): st["chat"] = "loading"
-        for n in ("chat", "embed", "kiwix"): st.setdefault(n, "failed" if f"{n}_error" in self.ready else "stopped")
+        for n in ("chat", "embed", "kiwix", "rerank", "voice"): st.setdefault(n, "failed" if f"{n}_error" in self.ready else "stopped")
         return {"app": MARK, "services": st, "engine": self.engine, "seconds": self.ready, "uptime": round(time.time() - self.t0, 1), "kiwix": base(PORT["kiwix"])}
 
     def embed(self, q):
@@ -128,6 +136,26 @@ class Station:
         try:
             with urllib.request.urlopen(r, timeout=20) as f: return json.load(f)["data"][0]["embedding"]
         except (OSError, KeyError): return None
+
+    def rerank(self, q, passages):
+        """Scores each passage against the question with the reranker model. Returns None if it isn't running."""
+        if "rerank" not in self.ready or not passages: return None
+        body = json.dumps({"query": q, "documents": [f"{p['title']} — {p['section']}\n{p['text'][:1200]}" for p in passages], "top_n": len(passages)}).encode()
+        r = urllib.request.Request(base(PORT["rerank"]) + "/v1/rerank", body, {"Content-Type": "application/json", "Authorization": "Bearer " + KEY})
+        try:
+            with urllib.request.urlopen(r, timeout=60) as f: return {x["index"]: x["relevance_score"] for x in json.load(f)["results"]}
+        except (OSError, KeyError, ValueError): return None
+
+    def transcribe(self, wav_b64):
+        """Speech to text with the voice model. Returns text, or None if voice isn't running."""
+        if "voice" not in self.ready: return None
+        # Qwen3-ASR is a speech recognizer, not a chat model: given audio alone it writes down the words and never answers them.
+        body = json.dumps({"messages": [{"role": "user", "content": [{"type": "input_audio", "input_audio": {"data": wav_b64, "format": "wav"}}]}], "temperature": 0, "max_tokens": 200}).encode()
+        r = urllib.request.Request(base(PORT["voice"]) + "/v1/chat/completions", body, {"Content-Type": "application/json", "Authorization": "Bearer " + KEY})
+        try:
+            with urllib.request.urlopen(r, timeout=120) as f: text = json.load(f)["choices"][0]["message"]["content"]
+            return re.sub(r"^\s*(language \w+)?\s*(<asr_text>)?", "", text).strip()
+        except (OSError, KeyError, ValueError): return None
 
     def chat(self, messages, max_tokens, stream=False):
         """Yields (text piece, timings). The server keeps the shared start of the conversation, so step 2 doesn't re-read the cards."""
@@ -144,7 +172,7 @@ class Station:
     def ask(self, q):
         """Yields (event, data): the sources found, then the answer as it is written, then the checked answer."""
         t0 = time.time(); slow = "_slow" if self.engine == "processor" else ""
-        ps, best = self.index.search(q, self.embed(q), CFG["passages" + slow], chars=CFG["passage_chars" + slow])
+        ps, best = self.index.search(q, self.embed(q), CFG["passages" + slow], chars=CFG["passage_chars" + slow], rerank=lambda cands: self.rerank(q, cands))
         yield "sources", {"passages": [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text", "context")} for p in ps], "similarity": best, "search_s": round(time.time() - t0, 2)}
         none = {"text": NO_SOURCE, "grounded": False, "cited": [], "lines": [], "removed": 0}
         if not ps: yield "done", none; return
@@ -216,8 +244,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self.local(): return self.send(403, {"error": "local only"})
-        try: n = min(int(self.headers.get("Content-Length") or 0), 20000); body = json.loads(self.rfile.read(n) or b"{}")
+        try: n = min(int(self.headers.get("Content-Length") or 0), 8_000_000 if self.path == "/api/transcribe" else 20000); body = json.loads(self.rfile.read(n) or b"{}")
         except ValueError: return self.send(400, {"error": "bad request"})
+        if self.path == "/api/transcribe":
+            return self.send(200, {"text": self.st.transcribe(str(body.get("wav", "")))})
         if self.path == "/api/feedback":   # kept on the drive, so the search rules can be improved from real use
             rec = {k: str(body.get(k, ""))[:2000] for k in ("q", "answer", "verdict", "note")} | {"cited": body.get("cited", [])[:6], "sources": [str(x)[:200] for x in body.get("sources", [])[:6]], "time": time.strftime("%Y-%m-%d %H:%M")}
             try:

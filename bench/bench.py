@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; os.environ["OFFGRID_ROOT"] = str(ROOT / "dist")
 sys.path.insert(0, str(ROOT / "app"))
 import server as S
-OUT = ROOT / "bench/results"; OUT.mkdir(exist_ok=True)
+OUT = ROOT / "private/bench-results"; OUT.mkdir(parents=True, exist_ok=True)  # answers can quote personal-use packs, so full results stay out of the repo
 
 class Mem(ctypes.Structure):
     _fields_ = [("cb", w.DWORD), ("faults", w.DWORD)] + [(n, ctypes.c_size_t) for n in ("peak_ws", "ws", "a", "b", "c", "d", "pagefile", "peak_pagefile")]

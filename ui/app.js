@@ -34,7 +34,7 @@ async function cards() {
 
 async function poll() {
   try {
-    state = await (await fetch('/api/status')).json(); const s = state.services; $('#status').dataset.state = s.chat;
+    state = await (await fetch('/api/status')).json(); const s = state.services; $('#status').dataset.state = s.chat; $('#mic').hidden = s.voice !== 'ready';
     $('#status').textContent = s.chat === 'ready' ? 'Assistant ready' : s.chat === 'loading' ? 'Assistant is loading. Library and maps work now.' : 'Assistant is off. Library and maps still work.';
   } catch { $('#status').dataset.state = 'off'; $('#status').textContent = 'Stopped. Double-click START on the drive to open it again.'; }
   setTimeout(poll, state.services?.chat === 'ready' ? 10000 : 2000);
@@ -96,6 +96,40 @@ async function ask(q) {
 }
 $('#askform').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) ask(q); };
 $('#q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!$('#go').disabled) $('#askform').requestSubmit(); } };
+// Speak a question: record from the microphone on this laptop, turn it into 16 kHz WAV here, and send it only to the drive's own voice model.
+let rec = null;
+async function startRec() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1), chunks = [];
+  node.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(node); node.connect(ctx.destination);
+  rec = { stream, ctx, node, chunks, rate: ctx.sampleRate, t: Date.now() };
+}
+function wav(chunks, rate) {
+  const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0)); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  const step = rate / 16000, n = Math.floor(all.length / step), buf = new DataView(new ArrayBuffer(44 + n * 2));
+  const str = (i, t) => [...t].forEach((ch, k) => buf.setUint8(i + k, ch.charCodeAt(0)));
+  str(0, 'RIFF'); buf.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); buf.setUint32(16, 16, true); buf.setUint16(20, 1, true); buf.setUint16(22, 1, true);
+  buf.setUint32(24, 16000, true); buf.setUint32(28, 32000, true); buf.setUint16(32, 2, true); buf.setUint16(34, 16, true); str(36, 'data'); buf.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) buf.setInt16(44 + i * 2, Math.max(-1, Math.min(1, all[Math.floor(i * step)])) * 0x7fff, true);
+  let bin = ''; const bytes = new Uint8Array(buf.buffer); for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin);
+}
+$('#mic').onclick = async () => {
+  const mic = $('#mic'), note = $('#micnote'); note.hidden = false;
+  if (!rec) {
+    try { await startRec(); mic.textContent = 'Stop'; mic.setAttribute('aria-pressed', 'true'); note.textContent = 'Listening… press Stop when you are done.'; }
+    catch { note.textContent = 'The microphone is not available. Check that the browser may use it, or type your question.'; }
+    return;
+  }
+  const { stream, ctx, node, chunks, rate } = rec; rec = null; node.disconnect(); stream.getTracks().forEach(t => t.stop()); ctx.close();
+  mic.textContent = 'Speak'; mic.setAttribute('aria-pressed', 'false'); mic.disabled = true; note.textContent = 'Writing down what you said…';
+  try {
+    const r = await (await fetch('/api/transcribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wav: wav(chunks, rate) }) })).json();
+    if (r.text) { $('#q').value = r.text; note.textContent = 'Check the words, then press Ask.'; $('#q').focus(); } else note.textContent = 'Could not make that out. Try again, or type your question.';
+  } catch { note.textContent = 'Could not make that out. Try again, or type your question.'; }
+  mic.disabled = false;
+};
+
 $('#examples').append(...['How do I treat a burn?', 'How do I make water safe to drink?', 'Which parts of a cattail can I eat?', 'How long do I process canned green beans?'].map(t => el('button', { type: 'button', textContent: t, onclick: () => { if ($('#go').disabled) return; $('#q').value = t; ask(t); } })));
 
 $('#libform').onsubmit = async e => {

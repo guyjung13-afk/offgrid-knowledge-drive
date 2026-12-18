@@ -18,6 +18,9 @@ EXPAND = [
 ]
 # Newer first-aid doctrine replaces older advice on the same subject.
 WEIGHT = {"pdf/medical/atp-4-02-11": 1.2, "pdf/medical/fm-4-25-11": 0.85}
+# Guy's ruling 2026-12-18: on first aid, the 2026 Army manual wins over the 1992 and 2002 ones (they still say ice on burns).
+OLD_FIRST_AID = ("pdf/medical/fm-4-25-11", "pdf/survival/fm-21-76", "pdf/survival/fm-3-05-70")
+FIRST_AID = re.compile(r"burn|bleed|hemorr|wound|shock|fractur|splint|bite|sting|cpr|resusc|breath|airway|chok|hypotherm|heat|frost|first aid|injur|poison|casualt", re.I)
 DIMS = 384
 VB = DIMS // 8
 
@@ -104,7 +107,7 @@ class Index:
             i = r[0]; taken.add(i); text += "\n" + n["text"]
         return text[:max(chars, len(p["text"]))]
 
-    def search(self, q, vec=None, final=5, per_doc=2, chars=0):
+    def search(self, q, vec=None, final=5, per_doc=2, chars=0, rerank=None):
         """Fused search. Returns (passages, best_similarity). With chars, each passage also gets "context": itself plus what follows."""
         dense = self.dense(vec) if vec else []
         best = dense[0][1] if dense else None
@@ -112,9 +115,14 @@ class Index:
         rows = self.rows(sorted(fused, key=fused.get, reverse=True)[:80])
         for i, p in rows.items():
             w = next((v for k, v in WEIGHT.items() if p["path"].startswith(k)), 1.0)
+            if p["path"].startswith(OLD_FIRST_AID) and FIRST_AID.search(p["section"] + " " + p["text"][:300]): w *= 0.8
             p["score"] = round(fused[i] * w * (0.5 + coverage(q, f"{p['title']} {p['section']} {p['text']}")), 5)
+        order = sorted(rows.values(), key=lambda p: -p["score"])
+        if rerank:   # a reranker model reads the top 24 against the question; ties keep the fused order
+            top = order[:24]; got = rerank(top)
+            if got: order = [top[i] for i in sorted(range(len(top)), key=lambda i: -got.get(i, -99))] + order[24:]
         out, count, taken = [], {}, set()
-        for p in sorted(rows.values(), key=lambda p: -p["score"]):
+        for p in order:
             if p["id"] in taken or count.get(p["doc"], 0) >= per_doc: continue
             count[p["doc"]] = count.get(p["doc"], 0) + 1
             if chars: p["context"] = self.extend(p, int(chars * 1.6) if len(out) < 2 else chars, taken)  # long procedures need more room in the top two

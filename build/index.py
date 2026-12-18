@@ -56,9 +56,11 @@ def chunks(text, size=CHUNK):
     if cur.strip(): out.append(cur.strip())
     return [c for c in out if len(c) > 40]
 
-_zim = None
+_zim = None; _kind = ""; _prefixes = ()
 def zim_init(path):
-    global _zim
+    global _zim, _kind, _prefixes
+    _kind = "se" if "stackexchange" in path else ""
+    _prefixes = next((tuple(z["index"].get("paths", ())) for z in zim_sources() if Path(z["dest"]).name == Path(path).name and "index" in z), ())
     from libzim.reader import Archive
     _zim = Archive(Path(path))
 def zim_block(rng):
@@ -69,6 +71,8 @@ def zim_block(rng):
             if e.is_redirect: continue
             it = e.get_item()
             if not it.mimetype.startswith("text/html"): continue
+            if _kind == "se" and not e.path.startswith("questions/"): continue
+            if _prefixes and not e.path.startswith(_prefixes): continue
             secs = [(s, c) for s, t in Page.sections(bytes(it.content).decode("utf-8", "replace")) for c in chunks(t)]
             if sum(len(c) for _, c in secs) > 200: out.append((e.path, e.title, [(s, c, None) for s, c in secs]))
         except Exception as ex:
@@ -80,6 +84,11 @@ def pdf_doc(m):
     from pdf_sections import units
     f = STAGING / m["dest"]; skip = re.compile(r"^(references|index|glossary|prepared by|species coordinator|contributed by|table of contents|contents|bibliography)\b", re.I)
     return m, len(PdfReader(f).pages), [u for u in units(f) if not skip.match(u[0]) and u[1].count(". . .") + u[1].count(".....") < 4]
+
+def zim_sources():
+    """Public packs, plus the personal-use packs listed in private/ (kept out of the repo)."""
+    out = json.loads((ROOT / "build/sources-zim.json").read_text(encoding="utf-8")); priv = ROOT / "private/sources-private.json"
+    return out + (json.loads(priv.read_text(encoding="utf-8")) if priv.exists() else [])
 
 def add(db, source, path, title, kind, cat, cs):
     """Store one document. Manuals get ids from MANUAL_ID up, so they can be replaced without touching the rest."""
@@ -98,11 +107,25 @@ def build_manuals():
             n = add(db, "manuals", m["dest"].removeprefix("library/"), m["title"], "pdf", m["category"], cs)
             shelf.append(dict(title=m["title"], publisher=m["publisher"], category=m["category"], link="/" + m["dest"], pages=pages))
             if n < pages: print(f"LOW TEXT {m['id']}: {pages} pages, {n} chunks", flush=True)
-    for z in json.loads((ROOT / "build/sources-zim.json").read_text(encoding="utf-8")):
+    for z in zim_sources():
         k = db.execute("SELECT count(*) FROM docs WHERE category=?", (z["id"],)).fetchone()[0]
         if k: shelf.append(dict(title=z["title"], publisher=z["publisher"], category="encyclopedia", zim=Path(z["dest"]).stem, articles=k))
     db.commit(); print("manual chunks", db.execute("SELECT count(*) FROM chunks WHERE id>=?", (MANUAL_ID,)).fetchone()[0]); db.close()
     (OUT / "shelf.json").write_text(json.dumps(shelf), encoding="utf-8")
+
+def build_more():
+    """Extract only the packs that full.sqlite doesn't have yet, then redo the manuals."""
+    db = sqlite3.connect(FULL); have = {r[0] for r in db.execute("SELECT DISTINCT category FROM docs")}
+    for z in zim_sources():
+        f = STAGING / z["dest"]
+        if z["id"] in have or z["license"].startswith("UNVERIFIED") or not f.exists(): continue
+        from libzim.reader import Archive
+        total = Archive(f).entry_count; nd = nc = 0; t = time.time()
+        with mp.Pool(6, zim_init, (str(f),)) as pool:
+            for docs in pool.imap(zim_block, [(i, min(i + 300, total)) for i in range(0, total, 300)]):
+                for path, title, cs in docs: nc += add(db, f.stem, path, title, "zim", z["id"], cs); nd += 1
+        db.commit(); print(z["id"], nd, "articles", nc, "chunks", round(time.time() - t), "s", flush=True)
+    db.close(); build_manuals()
 
 def build_text():
     OUT.mkdir(parents=True, exist_ok=True); FULL.unlink(missing_ok=True); db = sqlite3.connect(FULL)
@@ -110,7 +133,7 @@ def build_text():
       CREATE TABLE docs(id INTEGER PRIMARY KEY, source TEXT, path TEXT, title TEXT, kind TEXT, category TEXT);
       CREATE TABLE chunks(id INTEGER PRIMARY KEY, doc INT, ord INT, page INT);
       CREATE TABLE txt(id INTEGER PRIMARY KEY, section TEXT, body TEXT);""")
-    for z in json.loads((ROOT / "build/sources-zim.json").read_text(encoding="utf-8")):
+    for z in zim_sources():
         f = STAGING / z["dest"]
         if z["license"].startswith("UNVERIFIED") or not f.exists(): print("not indexed:", z["id"]); continue
         from libzim.reader import Archive
@@ -126,6 +149,11 @@ REGION = re.compile(r"> (Texas|Oklahoma|New Mexico|Arkansas|Louisiana|Chihuahua|
 
 def pick(cat, rows):
     """rows: [(id, ord, section, body)]. Returns (ids to keep, ids to embed). Full articles stay readable and searchable in kiwix."""
+    if cat.startswith("se-"):          # question, then the top of the answers
+        return [r[0] for r in rows if r[1] < 4], [r[0] for r in rows if r[1] < 2]
+    rule = next((z["index"] for z in zim_sources() if z["id"] == cat and "index" in z), None)
+    if rule:                           # packs that say in their source entry how much of each page to keep and embed
+        return [r[0] for r in rows if r[1] < rule["keep"]], [r[0] for r in rows if r[1] < rule["embed"]]
     if cat not in ("wikimed", "wikivoyage"): return [r[0] for r in rows], [r[0] for r in rows]
     if cat == "wikivoyage":
         near = bool(REGION.search(rows[0][3][:300])); return [r[0] for r in rows if near or r[1] < 2], [r[0] for r in rows if r[1] < (3 if near else 1)]
@@ -154,12 +182,17 @@ def build_select():
                 db.execute(f"INSERT INTO {'fts_man' if r[8] == 'pdf' else 'fts_enc'}(rowid,title,section,body) VALUES(?,?,?,?)", (r[0], r[7], r[2], r[3]))
     for t in ("fts_man", "fts_enc"): db.execute(f"INSERT INTO {t}({t}) VALUES('optimize')")
     db.commit(); db.execute("VACUUM"); db.close()
-    if (OUT / "vector_ids.bin").exists():  # encyclopedia vectors stay valid; only the manuals are embedded again
-        ids = array.array("I", (OUT / "vector_ids.bin").read_bytes()); raw = (OUT / "vectors.bin").read_bytes(); n_zim = sum(i < MANUAL_ID for i in ids)
-        want = [r[0] for r in sqlite3.connect(DB).execute("SELECT id FROM chunks WHERE vec=1 AND id<? ORDER BY id", (MANUAL_ID,))]
-        if list(ids[:n_zim]) == want: (OUT / "vectors.bin").write_bytes(raw[:n_zim * VB]); print("reusing", n_zim, "encyclopedia vectors")
-        else: (OUT / "vectors.bin").unlink()
+    # Keep every vector whose passage is unchanged (encyclopedia and pack ids are stable); only new or changed passages get embedded.
+    want = [r[0] for r in sqlite3.connect(DB).execute("SELECT id FROM chunks WHERE vec=1 AND id<? ORDER BY id", (MANUAL_ID,))]
+    old = {}
+    if (OUT / "vector_ids.bin").exists():
+        ids = array.array("I", (OUT / "vector_ids.bin").read_bytes()); raw = (OUT / "vectors.bin").read_bytes()
+        old = {i: raw[k * VB:(k + 1) * VB] for k, i in enumerate(ids) if i < MANUAL_ID and (k + 1) * VB <= len(raw)}
         (OUT / "vector_ids.bin").unlink()
+    keep = [i for i in want if i in old]
+    (OUT / "vectors.bin").write_bytes(b"".join(old[i] for i in keep))
+    rest = [r[0] for r in sqlite3.connect(DB).execute("SELECT id FROM chunks WHERE vec=1 ORDER BY id") if r[0] not in old or r[0] >= MANUAL_ID]
+    (OUT / "vector_order.bin").write_bytes(array.array("I", keep + rest).tobytes()); print("reusing", len(keep), "vectors")
     print("kept", n, "chunks, to embed", v, "db MB", round(DB.stat().st_size / 1e6), flush=True)
 
 def low_battery(limit=15):
@@ -170,7 +203,8 @@ def low_battery(limit=15):
 
 def build_vectors(port=8473, batch=64, lanes=4):
     """Embed the chunks that build_select marked."""
-    db = sqlite3.connect(DB); ids = [r[0] for r in db.execute("SELECT id FROM chunks WHERE vec=1 ORDER BY id")]
+    db = sqlite3.connect(DB); order = OUT / "vector_order.bin"
+    ids = list(array.array("I", order.read_bytes())) if order.exists() else [r[0] for r in db.execute("SELECT id FROM chunks WHERE vec=1 ORDER BY id")]
     vf, idf = OUT / "vectors.bin", OUT / "vector_ids.bin"; done = vf.stat().st_size // VB if vf.exists() else 0
     with open(vf, "ab") as h: h.truncate(done * VB)
     exe = STAGING / "tools/ollama-0.40.23/lib/ollama/llama-server.exe"; env = None
@@ -201,4 +235,4 @@ def build_vectors(port=8473, batch=64, lanes=4):
         idf.write_bytes(array.array("I", ids).tobytes()); print("vectors done", len(ids), round(time.time() - t), "s")
     finally: srv.kill()
 
-if __name__ == "__main__": {"text": build_text, "manuals": build_manuals, "select": build_select, "vectors": build_vectors}[sys.argv[1]]()
+if __name__ == "__main__": {"text": build_text, "manuals": build_manuals, "more": build_more, "select": build_select, "vectors": build_vectors}[sys.argv[1]]()

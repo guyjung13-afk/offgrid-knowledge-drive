@@ -45,14 +45,16 @@ def build(model):
         for m in t.getmembers():
             rel = m.name.split("/", 1)[-1]
             if m.isfile() and rel.startswith(("fonts/", "sprites/v4/")): p = V / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(t.extractfile(m).read())
-    models = [m for m in load("models") if m["id"] == "bge-small" or m["id"] == model or m["id"].startswith(model + "-")]
-    items = [x for x in load("zim") + load("manuals") if not x["license"].startswith("UNVERIFIED")] + models
+    extra = ("bge-small", "bge-reranker", "qwen3-asr-1", "qwen3-asr-2")      # search, reranker and voice ride along with the chat model
+    models = [m for m in load("models") if m["id"] in extra or m["id"] == model or m["id"].startswith(model + "-")]
+    priv = ROOT / "private/sources-private.json"; private = json.loads(priv.read_text(encoding="utf-8")) if priv.exists() else []
+    items = [x for x in load("zim") + private + load("manuals") if not x["license"].startswith("UNVERIFIED")] + models
     for x in items: verify(STAGING / x["dest"], x); link(STAGING / x["dest"], DIST / x["dest"])
     for f in (STAGING / "maps").glob("*.pmtiles"): link(f, DIST / "maps" / f.name)
     for n in ("library.sqlite", "vectors.bin", "vector_ids.bin", "shelf.json", "cards.json"):
         if n.startswith("vector") and "--draft" in sys.argv: continue
         link(STAGING / "index" / n, DIST / "index" / n)
-    cfg = json.loads((ROOT / "app/config.json").read_text()); cfg["chat_model"] = [m["dest"] for m in models if m["id"] != "bge-small"][0]
+    cfg = json.loads((ROOT / "app/config.json").read_text()); cfg["chat_model"] = [m["dest"] for m in models if m["id"] not in extra][0]
     (DIST / "bin/app/config.json").write_text(json.dumps(cfg, indent=1))
     for f in (ROOT / "drive").iterdir(): shutil.copy2(f, DIST / f.name)
     rows = [(x["title"] if "title" in x else x["dest"].split("/")[-1], x["publisher"], x["source"], x["license"], x["size"], x["sha256"], x.get("fetched") or day(STAGING / x["dest"]), x["dest"]) for x in items + [t for t in tools.values() if t["id"] != "go-pmtiles"]]
@@ -60,7 +62,9 @@ def build(model):
     rows += [(x["title"], "OpenStreetMap contributors, Protomaps", x["source"], "ODbL 1.0. Credit: (c) OpenStreetMap contributors", (STAGING / x["dest"]).stat().st_size, sha256(STAGING / x["dest"]), day(STAGING / x["dest"]), x["dest"]) for x in m]
     with open(DIST / "MANIFEST.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f); w.writerow(["name", "publisher", "source_url", "license_terms", "size_bytes", "sha256", "date_fetched", "path_or_package"]); w.writerows(rows)
-    shutil.copy2(DIST / "MANIFEST.csv", ROOT / "MANIFEST.csv")
+    with open(ROOT / "MANIFEST.csv", "w", newline="", encoding="utf-8-sig") as f:   # the repo's copy leaves out the personal-use packs
+        w = csv.writer(f); w.writerow(["name", "publisher", "source_url", "license_terms", "size_bytes", "sha256", "date_fetched", "path_or_package"])
+        w.writerows(r for r in rows if r[7] not in {x["dest"] for x in private})
     total = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file()); print("footprint GB", round(total / 1e9, 2))
     if total > LIMIT: sys.exit("over the 50 GB budget: stop and report")
 

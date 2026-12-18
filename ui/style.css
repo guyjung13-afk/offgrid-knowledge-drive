@@ -85,3 +85,6 @@ aside{width:400px;flex:none;overflow:auto;padding:24px 22px;background:rgba(14,1
 #status[data-state=ready]::before{background:var(--ok);box-shadow:0 0 0 3px rgba(143,207,159,.18)}
 #status[data-state=loading]::before{background:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
 #status[data-state=off]::before{background:var(--warn)}
+#mic{font:700 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:0 18px;background:var(--panel2);color:var(--gold);border-color:rgba(212,175,55,.55)}
+#mic[aria-pressed=true]{background:#7a1f1f;color:#fff;border-color:#c24b4b}
+#micnote{margin:10px 0 0}

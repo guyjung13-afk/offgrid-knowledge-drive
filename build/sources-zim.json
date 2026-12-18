@@ -34,5 +34,41 @@
   "url": "https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim",
   "size": 644665513,
   "sha256": "0ba9bb358b768b94eb0d7920752fe356bf097de514ee61843f3a4da6cce174f8"
+ },
+ {
+  "id": "se-diy",
+  "category": "library",
+  "title": "Home Improvement Stack Exchange (DIY)",
+  "dest": "library/zim/diy.stackexchange.com_en_all_2026-10.zim",
+  "publisher": "Stack Exchange contributors, packaged by Kiwix",
+  "source": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
+  "license": "CC BY-SA 4.0",
+  "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
+  "size": 2086024326,
+  "sha256": "df795a094698282164ddee422814f88bf84841a2413c89ac23401efd71f22731"
+ },
+ {
+  "id": "se-electronics",
+  "category": "library",
+  "title": "Electrical Engineering Stack Exchange",
+  "dest": "library/zim/electronics.stackexchange.com_en_all_2026-10.zim",
+  "publisher": "Stack Exchange contributors, packaged by Kiwix",
+  "source": "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim",
+  "license": "CC BY-SA 4.0",
+  "url": "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim",
+  "size": 4261397539,
+  "sha256": "b28e58b24ed55c602265729b34b0c6cc4e12228e6fe2f55df5b5e9eae169b266"
+ },
+ {
+  "id": "se-gardening",
+  "category": "library",
+  "title": "Gardening and Landscaping Stack Exchange",
+  "dest": "library/zim/gardening.stackexchange.com_en_all_2026-10.zim",
+  "publisher": "Stack Exchange contributors, packaged by Kiwix",
+  "source": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
+  "license": "CC BY-SA 4.0",
+  "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
+  "size": 933097375,
+  "sha256": "8079b77ba40d830c31cdfa0e3f43a100e9d9488d856b10ffb3aca4e829594e6e"
  }
 ]

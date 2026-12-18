@@ -64,5 +64,38 @@
   "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
   "size": 11520258240,
   "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+ },
+ {
+  "id": "bge-reranker",
+  "category": "model",
+  "dest": "models/bge-reranker-v2-m3-Q8_0.gguf",
+  "publisher": "gpustack",
+  "source": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/3093af03b1a635e67b084b1d8c03c5f5e020fd05/bge-reranker-v2-m3-Q8_0.gguf",
+  "size": 635676416,
+  "sha256": "a43c7c9b11a4c1517e5bf95151960e1621d1b72f7a493364b01e386cf1aaa1d3"
+ },
+ {
+  "id": "qwen3-asr-1",
+  "category": "model",
+  "dest": "models/Qwen3-ASR-1.7B-Q8_0.gguf",
+  "publisher": "ggml-org",
+  "source": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF/resolve/3b2c29585c2180452ccb14d3b6b58127f352400d/Qwen3-ASR-1.7B-Q8_0.gguf",
+  "size": 2165035232,
+  "sha256": "cd5f5ce9d7c9c03ff47d54d7f2726e63a39e61e3001640c5d08b6e4d3aed1e6d"
+ },
+ {
+  "id": "qwen3-asr-2",
+  "category": "model",
+  "dest": "models/mmproj-Qwen3-ASR-1.7B-Q8_0.gguf",
+  "publisher": "ggml-org",
+  "source": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+  "license": "Apache-2.0",
+  "url": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF/resolve/3b2c29585c2180452ccb14d3b6b58127f352400d/mmproj-Qwen3-ASR-1.7B-Q8_0.gguf",
+  "size": 355709376,
+  "sha256": "24eaf9a96fa94fe36ed0c1de68d44cccdb3f2229ee614e5b1b5bab951bc37883"
  }
 ]
