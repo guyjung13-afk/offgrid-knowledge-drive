@@ -64,3 +64,8 @@ Changes after round 1: passages carry on to the end of the procedure, passages a
 the 2026 Army first-aid manual outranks the 2002 one, everyday names map to manual names (green beans: snap beans), the prompt tells the
 model to reject sources about a different subject, and any number in an answer that is missing from the sources raises a warning on screen.
 Twelve questions were added after these changes were written, so they test the changes rather than shape them.
+
+## Acceptance run from the stick (2026-12-18)
+11 of 11 automated checks passed (`bench/results/acceptance-20261218-1154.md`), with internet still connected. Not yet done: a run in airplane mode after a restart, which is the real test of whether Windows lets the unsigned kiwix-serve start offline.
+Fixed along the way: the first run failed test 1 because the model and the library read the stick at the same time (library 91 s). The model now loads after the library is up and the search index has been read once.
+Known content issue: the 1992 and 2002 Army survival manuals say to cool burns "with ice or water". Current first-aid advice is water, not ice. The assistant reports what its source says, so this needs a content decision.
