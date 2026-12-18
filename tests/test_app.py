@@ -39,7 +39,10 @@ class Guards(unittest.TestCase):
     def test_plain_condition_is_not_a_warning(self): self.assertTrue(self.one("Boil water for one minute [1].", "If you don’t have safe bottled water, boil water for one minute. Do not use scented bleach.")["ok"])
     def test_swapped_plant_name_fails(self): self.assertEqual(check("Water hemlock has smooth hollow stems [1].", {1: "Poison hemlock has smooth hollow stems and grows near water."}, "tell water hemlock from wild carrot")[0]["why"], "source is about something else")
     def test_one_bad_sentence_does_not_sink_the_rest(self): self.assertEqual([r["ok"] for r in check("1. Keep the casualty calm [1]. Suck out the venom quickly [1]. Wash the wound with soap [1].", {1: SNAKE})], [True, False, True])
-    def test_number_formats_match(self): self.assertTrue(self.one("Above 5000 feet, boil for 3 minutes [1].")["ok"])
+    def test_added_risky_word_fails(self): self.assertIn("ice", self.one("Cool the casualty's wound with ice [1].", "Cool the wound with cool water. Keep the casualty calm.")["why"])
+    def test_pint_jars_wording_is_fine(self): self.assertTrue(check("Process pint jars of snap beans for 20 minutes [1].", {1: "USDA process times for Snap Beans. Pints: process 20 minutes."}, "How long do I process pint jars of snap beans")[0]["ok"])
+    def test_repeats_are_dropped_quietly(self): r = check("Flowers are edible [1].\nFlowers are edible [2].", {1: "Flowers are edible.", 2: "Flowers are edible."}); self.assertEqual([x.get("repeat", False) for x in r], [False, True])
+    def test_number_formats_match(self): self.assertTrue(self.one("At 5000 feet, boil for 3 minutes [1].")["ok"])
     def test_canning_table_becomes_sentences(self):
         t = "Recommended process time for Snap and Italian Beans in a weighted-gauge pressure canner Canner Pressure (PSI) at Altitudes of Style of Pack Jar Size Process Time 0– 1,000 ft Above 1,000 ft Pints 20 min 10 lb 15 lb Hot Quarts 25 10 15"
         self.assertEqual(canning_tables(t)[0][1].split("\n")[1], "In a weighted-gauge pressure canner: Pints: process 20 minutes, at 10 lb pressure (0–1,000 ft), 15 lb pressure (above 1,000 ft). Quarts: process 25 minutes, at 10 lb pressure (0–1,000 ft), 15 lb pressure (above 1,000 ft).")

@@ -153,7 +153,7 @@ class Station:
         if "NO_SOURCE" in text: yield "done", none | extra; return
         lines = check(text, {i: f"{ps[i - 1]['title']} {ps[i - 1]['section']}\n{ps[i - 1]['context']}" for i in range(1, len(ps) + 1)}, q); kept = [l for l in lines if l["ok"]]
         if not any(l["cites"] for l in kept): yield "done", none | extra | {"lines": lines, "removed": len(lines)}; return
-        yield "done", {"text": "\n".join(l["text"] for l in kept), "grounded": True, "cited": sorted({c for l in kept for c in l["cites"]}), "lines": lines, "removed": len(lines) - len(kept)} | extra
+        yield "done", {"text": "\n".join(l["text"] for l in kept), "grounded": True, "cited": sorted({c for l in kept for c in l["cites"]}), "lines": lines, "removed": sum(not l["ok"] and not l.get("repeat") for l in lines)} | extra
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"; st = None; done = None

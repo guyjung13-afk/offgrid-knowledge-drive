@@ -2,7 +2,7 @@
 import re
 from retrieval import STOP
 WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())} | {"fifteen": "15", "twenty": "20", "thirty": "30", "forty": "40", "sixty": "60", "half": "1/2"}
-FILL = STOP | set("may might also make sure ensure keep get take put using used use any all very until then than more most such other have has had been being both each into onto over under after before while during if when without within between only not no never avoid don t s immediately example e g".split())
+FILL = STOP | set(WORDS) | set("must use uses using used follow follows instead several thoroughly thorough check checks result resulting mixture approximately about around simply just always usually often generally first next last again still even these those there here which while whether either per least most less more much many few lot lots following provides include includes including such example called known person people someone casualty victim patient yourself area part parts thing things way ways step steps follow following provide provided important help needed need well good best may might also make sure ensure keep get take put using used use any all very until then than more most such other have has had been being both each into onto over under after before while during if when without within between only not no never avoid don t s immediately example e g".split())
 NEG = re.compile(r"\b(not|don['’]t|never|avoid|unsafe|cannot|can['’]t|isn['’]t)\b", re.I)          # the line itself is a warning
 ORDER = re.compile(r"(?:^|[.;:!?•\n—-]\s*|\b(?:and|but|should|must|you)\s+)(?:do not|don['’]t|never|avoid|not)\s+(?!have\b|need\b)", re.I)   # the source forbids something
 CITE = re.compile(r"\[([\d,\s]+)\]")
@@ -15,9 +15,9 @@ def numbers(t):
     t = re.sub(r"(?<=\d),(?=\d{3})", "", t.lower()); t = re.sub(r"\b(" + "|".join(WORDS) + r")\b", lambda m: WORDS[m[1]], t)
     t = t.replace("½", " 1/2").replace("¼", " 1/4").replace("¾", " 3/4")
     return {n.rstrip(".").lstrip("0") or "0" for n in re.findall(r"\d+/\d+|\d+(?:\.\d+)?", t)}
-def sentences(t): return [s.strip() for s in re.split(r"(?<=[.!?:;])\s+|\n(?=[•\-–—(]|\d+[.)]|[A-Z])", t) if len(s.strip()) > 3]
+def sentences(t): return [s.strip() for s in re.split(r"(?<=[.!?;])\s+|\n(?=[•\-–—(]|\d+[.)]|[A-Z])", t) if len(s.strip()) > 3]
 
-def best_window(line, passage, span=3):
+def best_window(line, passage, span=4):
     """The few neighbouring sentences of the passage that share most words with the line. Returns (share 0..1, text)."""
     want = stems(line); sents = sentences(passage); best = (0.0, "")
     if not want: return 1.0, ""
@@ -41,9 +41,15 @@ def names(q):
     w = re.findall(r"[a-z]+", q.lower()); return {(stem(a), stem(b)) for a, b in zip(w, w[1:]) if len(a) > 3 and len(b) > 3 and a not in FILL and b not in FILL}
 
 def swapped_name(line, passage, q):
-    """A name from the question that the line uses but the source never does, such as water hemlock for poison hemlock."""
+    """A name from the question that the line uses, where the source talks about the same kind of thing under another name
+    (water hemlock written for poison hemlock). Names whose last word the source never uses, like "pint jars", are left alone."""
     def pairs(t, gap=1): w = [stem(x) for x in re.findall(r"[a-z]+", t.lower())]; return {frozenset(p) for g in range(1, gap + 1) for p in zip(w, w[g:])}
-    return bool(({frozenset(n) for n in names(q)} & pairs(line)) - pairs(passage, 3))  # either order, up to two words apart
+    have = stems(passage)
+    return any(frozenset(n) in pairs(line) and frozenset(n) not in pairs(passage, 3) and n[1] in have for n in names(q))
+
+def new_words(line, passage, q):
+    """Content words in the line that appear nowhere in the source or the question, such as "ice" added to a burn answer."""
+    return stems(line) - stems(passage) - stems(q)
 
 def pieces(text):
     """One claim per piece: split lines after each citation, keeping the list number with the first piece."""
@@ -65,8 +71,14 @@ def check(text, contexts, q="", need=0.55):
             r.update(quote=quote[:400], quote_source=src, match=round(share, 2)); odd = numbers(body) - numbers(joined)
             if odd: r.update(ok=False, why="number not in source: " + ", ".join(sorted(odd)))
             elif share < need: r.update(ok=False, why="source does not say this")
+            elif len(extra := new_words(body, joined, q)) > (1 if len(stems(body)) >= 8 else 0): r.update(ok=False, why="adds words the source doesn't use: " + ", ".join(sorted(extra)))
             elif swapped_name(body, joined, q): r.update(ok=False, why="source is about something else")
             elif contradicts(body, joined): r.update(ok=False, why="source warns against this")
         out.append(r)
+    seen = set()
+    for r in out:                     # the same sentence from two copies of one manual is shown once
+        k = " ".join(sorted(stems(CITE.sub("", r["text"]))))
+        if r["ok"] and not r.get("heading") and k in seen: r.update(ok=False, why="repeat", repeat=True)
+        seen.add(k)
     while out and out[-1].get("heading"): out.pop()
     return out
