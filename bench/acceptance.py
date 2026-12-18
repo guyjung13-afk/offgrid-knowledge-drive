@@ -63,7 +63,7 @@ opened = get(urllib.parse.quote(first["link"].split("#")[0]))[0] if first else N
 result(5, "With the model stopped, search finds and opens the survival manual", st["services"]["chat"] == "stopped" and opened == 200, f"model {st['services']['chat']}, first match {first and first['title']}, opened HTTP {opened}")
 # 6: no admin, nothing installed
 temp = Path(os.environ["TEMP"]) / "offgrid-drive"
-result(6, "No admin rights used, nothing installed", not ctypes.windll.shell32.IsUserAnAdmin(), f"Only writes outside the drive: {sorted(p.name for p in temp.iterdir()) if temp.exists() else []} in {temp}")
+result(6, "No admin rights used, nothing installed", not ctypes.windll.shell32.IsUserAnAdmin(), f"Only writes outside the drive: {sorted(p.name for p in temp.iterdir()) if temp.exists() else []} in %TEMP%\\offgrid-drive")
 # 7: footprint
 used = sum(p.stat().st_size for p in DRIVE.rglob("*") if p.is_file() and "System Volume Information" not in p.parts); free = shutil.disk_usage(DRIVE).free
 result(7, "Footprint at most 50 GB and at least 6 GB free", used <= 50e9 and free >= 6e9, f"{used / 1e9:.2f} GB used by the drive's files, {free / 1e9:.1f} GB free")
