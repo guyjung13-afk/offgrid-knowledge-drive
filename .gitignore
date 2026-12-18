@@ -7,3 +7,5 @@ __pycache__/
 *.log
 /private/
 /bench/results/superseded/
+r*.txt
+*.log
