@@ -19,3 +19,7 @@ a{color:var(--go)}.fine{font-size:14px;color:var(--soft);margin-top:32px}
 #maps{position:relative}#map{position:absolute;inset:0}#jump{position:absolute;z-index:2;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:70%}#maperr{position:absolute;z-index:2;bottom:30px;left:12px;background:var(--warnbg);color:var(--warn);padding:8px 14px;border-radius:6px}
 @media(max-width:760px){#library{flex-direction:column}aside{width:auto;max-height:45%;border-right:0;border-bottom:1px solid var(--line)}}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;color:var(--go)}blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--soft)}
+.top{margin-top:0}#cardlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cardbtn{padding:18px 14px;font-size:18px;font-weight:600;text-align:left;border-width:2px}.cardbtn:hover{border-color:var(--go)}
+.cardtitle{font-size:26px;margin:16px 0 8px}.block{margin:18px 0;font-size:18px}.block li{margin:6px 0 6px 1.2em}.block strong{display:block;margin-top:10px;color:var(--warn)}
+.read{margin:4px 0 10px;font-size:15px;padding:5px 12px}

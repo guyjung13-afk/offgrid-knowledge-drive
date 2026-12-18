@@ -1,12 +1,36 @@
 const $ = s => document.querySelector(s), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 let state = {}, mapStarted = false;
 
+// Read aloud with the laptop's own voices only, so nothing is sent anywhere.
+const voices = () => speechSynthesis.getVoices().filter(v => v.localService && v.lang.startsWith('en'));
+function speak(text, btn) {
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); if (btn) btn.textContent = 'Read aloud'; return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/\[[\d,\s]+\]/g, '').replace(/[•—]/g, ' ')); const v = voices()[0];
+  if (v) u.voice = v; u.rate = 0.95; if (btn) { btn.textContent = 'Stop reading'; u.onend = u.onerror = () => btn.textContent = 'Read aloud'; }
+  speechSynthesis.speak(u);
+}
+const readButton = getText => { const b = el('button', { type: 'button', className: 'read', textContent: 'Read aloud' }); b.onclick = () => speak(getText(), b); return b; };
+
 function show(tab) {
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === tab);
   for (const s of document.querySelectorAll('main>section')) s.hidden = s.id !== tab;
   if (tab === 'maps' && !mapStarted) { mapStarted = true; startMap().catch(e => mapError(e)); }
 }
 for (const b of document.querySelectorAll('nav button')) b.onclick = () => show(b.dataset.tab);
+
+async function cards() {
+  const list = await (await fetch('/api/cards')).json(), box = $('#cardlist'), card = $('#card');
+  const open = c => {
+    box.hidden = true; card.hidden = false; speechSynthesis.cancel();
+    const text = c.blocks.map(b => b.text).join('\n\n');
+    card.replaceChildren(el('button', { type: 'button', textContent: '← All emergencies', onclick: () => { card.hidden = true; box.hidden = false; speechSynthesis.cancel(); } }),
+      el('h2', { className: 'cardtitle', textContent: c.title }), readButton(() => c.title + '. ' + text),
+      ...c.blocks.map(b => el('div', { className: 'block' }, ...b.text.split('\n').map(l => el(/^[•−-]/.test(l) ? 'li' : /^(WARNING|CAUTION|DANGER|Note\.)/.test(l) ? 'strong' : 'p', { textContent: l.replace(/^[•−-]\s*/, '') })),
+        el('p', { className: 'fine' }, 'From ', docLink({ title: b.source, link: b.link, page: b.page })))));
+    window.scrollTo(0, 0);
+  };
+  box.replaceChildren(...list.map(c => el('button', { type: 'button', className: 'cardbtn', textContent: c.title, onclick: () => open(c) })));
+}
 
 async function poll() {
   try {
@@ -48,6 +72,7 @@ async function ask(q) {
       out.replaceChildren(render(d.text, sources)); note.className = d.grounded ? '' : 'warn';
       note.textContent = !d.grounded ? 'No source on this drive answers that. The closest pages found are listed below.' : 'Every line below was matched to the source it cites. Open the source to confirm before you act.' + (d.removed ? ` ${d.removed} line${d.removed > 1 ? 's were' : ' was'} left out because the source didn't back ${d.removed > 1 ? 'them' : 'it'} up, so check the source for the full steps.` : '');
       const quotes = d.lines.filter(l => l.ok && l.quote);
+      if (d.grounded) out.prepend(readButton(() => d.text));
       if (quotes.length) out.append(el('details', {}, el('summary', { textContent: 'Show the source wording' }), ...quotes.map(l => el('blockquote', { textContent: `[${l.quote_source}] ${l.quote}` }))));
       [...$('#sources').children].forEach((li, i) => li.classList.toggle('unused', !d.cited.includes(i + 1)));
     },
@@ -75,7 +100,7 @@ $('#libform').onsubmit = async e => {
   catch { hits.textContent = 'Search failed. Try again.'; }
 };
 async function shelf() {
-  const s = await (await fetch('/api/shelf')).json(), kiwix = `http://127.0.0.1:8461/content/`, names = { encyclopedia: 'Encyclopedias', medical: 'Medical', survival: 'Survival', plants: 'Plants, harvest and canning', reference: 'Radio and reference' };
+  const s = await (await fetch('/api/shelf')).json(), kiwix = (state.kiwix || 'http://127.0.0.1:8461') + '/content/', names = { encyclopedia: 'Encyclopedias', medical: 'Medical', survival: 'Survival', plants: 'Plants, harvest and canning', reference: 'Radio and reference' };
   for (const [c, n] of Object.entries(names)) { const it = s.filter(x => x.category === c); if (it.length) $('#shelf').append(el('h2', { textContent: n }), el('ul', {}, ...it.map(x => el('li', {}, docLink({ title: x.title, link: x.zim ? kiwix + x.zim : x.link }))))); }
 }
 
@@ -100,4 +125,4 @@ async function startMap() {
   $('#jump').append(...[['Houston', -95.37, 29.76, 13], ['Austin', -97.74, 30.27, 13], ['San Antonio', -98.49, 29.42, 13], ['Dallas', -96.8, 32.78, 13], ['El Paso', -106.49, 31.76, 13], ['All Texas', -98.5, 31.2, 5.4]].map(([n, x, y, z]) => el('button', { textContent: n, onclick: () => map.jumpTo({ center: [x, y], zoom: z }) })));
   window.offgridMap = map;
 }
-poll(); shelf().catch(() => {});
+poll(); shelf().catch(() => {}); cards().catch(() => { $('#cardlist').textContent = 'The emergency cards could not load. The Library tab still works.'; });

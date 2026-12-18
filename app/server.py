@@ -15,6 +15,8 @@ from verify import check
 ROOT = Path(os.environ.get("OFFGRID_ROOT") or HERE.parent.parent)
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 PORT = CFG["ports"]
+if os.environ.get("OFFGRID_PORT_SHIFT"):  # for testing next to a running drive
+    PORT = {k: v + int(os.environ["OFFGRID_PORT_SHIFT"]) for k, v in PORT.items()}
 TMP = Path(os.environ.get("TEMP", ".")) / "offgrid-drive"
 MARK = "offgrid-knowledge-drive"
 KEY = secrets.token_urlsafe(24)   # per run: other web pages in the browser can't use the model servers
@@ -189,6 +191,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/status": return self.send(200, self.st.status())
         if path == "/api/search": return self.send(200, [{k: p[k] for k in ("title", "section", "page", "link", "kind", "text")} for p in self.st.index.browse(q)] if q else [])
         if path == "/api/shelf": return self.send(200, (ROOT / "index/shelf.json").read_bytes())
+        if path == "/api/cards": return self.send(200, (ROOT / "index/cards.json").read_bytes())
         if path == "/": path = "/ui/index.html"
         top = path.split("/")[1]
         if top not in ("ui", "library", "maps") and path not in ("/MANIFEST.csv", "/READ_ME_FIRST.txt"): return self.send(404, {"error": "not found"})

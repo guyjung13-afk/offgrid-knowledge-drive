@@ -49,7 +49,7 @@ def build(model):
     items = [x for x in load("zim") + load("manuals") if not x["license"].startswith("UNVERIFIED")] + models
     for x in items: verify(STAGING / x["dest"], x); link(STAGING / x["dest"], DIST / x["dest"])
     for f in (STAGING / "maps").glob("*.pmtiles"): link(f, DIST / "maps" / f.name)
-    for n in ("library.sqlite", "vectors.bin", "vector_ids.bin", "shelf.json"):
+    for n in ("library.sqlite", "vectors.bin", "vector_ids.bin", "shelf.json", "cards.json"):
         if n.startswith("vector") and "--draft" in sys.argv: continue
         link(STAGING / "index" / n, DIST / "index" / n)
     cfg = json.loads((ROOT / "app/config.json").read_text()); cfg["chat_model"] = [m["dest"] for m in models if m["id"] != "bge-small"][0]

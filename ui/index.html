@@ -4,10 +4,11 @@
 <link rel="stylesheet" href="/ui/vendor/maplibre-gl.css"><link rel="stylesheet" href="/ui/style.css"></head>
 <body>
 <header><h1>Off-Grid Knowledge Drive</h1>
- <nav role="tablist"><button role="tab" data-tab="ask" aria-selected="true">Ask</button><button role="tab" data-tab="library" aria-selected="false">Library</button><button role="tab" data-tab="maps" aria-selected="false">Maps</button></nav>
+ <nav role="tablist"><button role="tab" data-tab="quick" aria-selected="true">Emergency</button><button role="tab" data-tab="ask" aria-selected="false">Ask</button><button role="tab" data-tab="library" aria-selected="false">Library</button><button role="tab" data-tab="maps" aria-selected="false">Maps</button></nav>
  <div id="status" role="status">Starting…</div></header>
 <main>
- <section id="ask"><div class="col">
+ <section id="quick"><div class="col"><p class="fine top">Steps copied word for word from the manuals on this drive. They work even when the assistant is off.</p><div id="cardlist"></div><article id="card" hidden></article></div></section>
+ <section id="ask" hidden><div class="col">
   <form id="askform"><label for="q">What do you need to know?</label>
    <div class="row"><textarea id="q" rows="2" maxlength="1000" placeholder="How do I stop a deep cut from bleeding?"></textarea><button id="go">Ask</button></div></form>
   <div id="examples"></div>
