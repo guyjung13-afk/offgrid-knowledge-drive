@@ -40,7 +40,9 @@ def station(mid, threads=None):
     if threads: S.CFG["threads"] = threads
     S.CFG["use_graphics_chip"] = "--gpu" in sys.argv; st = S.Station(); st.index.load_vectors(); st.ready["vectors"] = 0
     st.llama("embed", S.CFG["embed_model"], "--embeddings", "-c", 512, "-ub", 512, "-t", 2, "-np", 1); st.watch("embed"); st.start_chat(); t = time.time()
-    while not {"chat", "embed"} <= st.ready.keys():
+    gpu = S.CFG["use_graphics_chip"]
+    st.llama("rerank", S.CFG["rerank_model"], "--reranking", "-c", 8192, "-ub", 8192, "-b", 8192, "-np", 1, "-t", 2, *(["-ngl", 99] if gpu else []), gpu=gpu); st.watch("rerank")
+    while not {"chat", "embed", "rerank"} <= st.ready.keys():
         if st.kids["chat"].poll() is not None and st.engine == "processor": sys.exit("chat server exited, see " + str(S.TMP / "chat.log"))
         time.sleep(0.2)
     return st
@@ -64,9 +66,10 @@ def screen(mid, folder=None):
         time.sleep(2)
     save(f"screen-{mid}", res)
 
-def suite(mid, threads=None):
+def suite(mid, threads=None, only=None):
     st = station(mid, threads); ans = []
     for q in json.loads((ROOT / "bench/questions.json").read_text(encoding="utf-8")):
+        if only and q["id"] not in only: continue
         src = done = None
         for ev, d in st.ask(q["q"]):
             if ev == "sources": src = d
@@ -79,4 +82,4 @@ def suite(mid, threads=None):
 
 if __name__ == "__main__":
     a = sys.argv; opt = lambda n: a[a.index(n) + 1] if n in a else None
-    screen(a[2], opt("--load-from")) if a[1] == "screen" else suite(a[2], int(opt("--threads") or 0) or None)
+    screen(a[2], opt("--load-from")) if a[1] == "screen" else suite(a[2], int(opt("--threads") or 0) or None, opt("--only") and opt("--only").split(","))

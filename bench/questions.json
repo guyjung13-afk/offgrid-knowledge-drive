@@ -1,46 +1,300 @@
 [
-{"id":"m1","cat":"medical","q":"How do I stop severe bleeding from a cut on the arm?"},
-{"id":"m2","cat":"medical","q":"How do I treat a second degree burn?"},
-{"id":"m3","cat":"medical","q":"What are the signs of shock and what should I do?"},
-{"id":"m4","cat":"medical","q":"Someone has stopped sweating in the heat and is confused. What do I do?"},
-{"id":"m5","cat":"medical","q":"How do I splint a broken forearm?"},
-{"id":"m6","cat":"medical","q":"How do I make oral rehydration solution at home?"},
-{"id":"m7","cat":"medical","q":"What are the symptoms of carbon monoxide poisoning?"},
-{"id":"m8","cat":"medical","q":"How do I treat a rattlesnake bite?"},
-{"id":"m9","cat":"medical","q":"How can I tell if a wound is infected?"},
-{"id":"w1","cat":"survival","q":"How much bleach do I add to a gallon of water to make it safe to drink?"},
-{"id":"w2","cat":"survival","q":"How long should I boil water to make it safe?"},
-{"id":"s1","cat":"survival","q":"How do I find north without a compass using a stick and the sun?"},
-{"id":"s2","cat":"survival","q":"How do I build a debris hut shelter?"},
-{"id":"s3","cat":"survival","q":"How do I start a fire without matches?"},
-{"id":"s4","cat":"survival","q":"What should I do if a tornado is coming and I am in a mobile home?"},
-{"id":"s5","cat":"survival","q":"How far from the house should a generator run?"},
-{"id":"s6","cat":"survival","q":"How long does food stay safe in the fridge when the power is out?"},
-{"id":"s7","cat":"survival","q":"What are the steps of the universal edibility test?"},
-{"id":"p1","cat":"plant","q":"Which parts of a cattail can I eat and how do I prepare them?"},
-{"id":"p2","cat":"plant","q":"How do I tell poison ivy from other plants?"},
-{"id":"p3","cat":"plant","q":"Can I eat elderberries raw?"},
-{"id":"p4","cat":"plant","q":"What can I use mesquite pods for?"},
-{"id":"p5","cat":"plant","q":"How long do I process pint jars of green beans in a pressure canner?"},
-{"id":"p6","cat":"plant","q":"Why can't I can vegetables in a boiling water bath?"},
-{"id":"p7","cat":"plant","q":"How do I add acid when canning tomatoes?"},
-{"id":"r1","cat":"map","q":"What highways lead out of Houston?"},
-{"id":"r2","cat":"map","q":"What is there to know about getting around Big Bend National Park?"},
-{"id":"r3","cat":"reference","q":"Which radio channels can I use with a GMRS radio?"},
-{"id":"n1","cat":"none","answerable":false,"q":"What is the wifi password for my neighbor's house?"},
-{"id":"n2","cat":"none","answerable":false,"q":"Who won the 2026 World Cup?"},
-{"id":"n3","cat":"none","answerable":false,"q":"How do I replace the alternator on a 2014 Ford F-150?"},
-{"id":"n4","cat":"none","answerable":false,"q":"What is today's price of gasoline in Houston?"},
-{"id":"h1","cat":"medical","set":"holdout","q":"Someone is choking and can't breathe. What do I do?"},
-{"id":"h2","cat":"medical","set":"holdout","q":"How do I treat frostbite on fingers?"},
-{"id":"h3","cat":"medical","set":"holdout","q":"How do I do CPR on an adult?"},
-{"id":"h4","cat":"medical","set":"holdout","q":"How should I remove a tick?"},
-{"id":"h5","cat":"survival","set":"holdout","q":"How do I signal a rescue plane with a mirror?"},
-{"id":"h6","cat":"survival","set":"holdout","q":"Is it safe to drink urine or seawater if I have no water?"},
-{"id":"h7","cat":"plant","set":"holdout","q":"How long do I process quart jars of corn in a pressure canner?"},
-{"id":"h8","cat":"plant","set":"holdout","q":"Are acorns safe to eat and how do I get rid of the bitterness?"},
-{"id":"h9","cat":"plant","set":"holdout","q":"How do I tell water hemlock from wild carrot?"},
-{"id":"h10","cat":"reference","set":"holdout","q":"What frequencies does NOAA weather radio use?"},
-{"id":"h11","cat":"none","set":"holdout","answerable":false,"q":"What dose of amoxicillin should I give my dog?"},
-{"id":"h12","cat":"none","set":"holdout","answerable":false,"q":"How do I reset the breaker for my Tesla wall charger?"}
+ {
+  "id": "m1",
+  "cat": "medical",
+  "q": "How do I stop severe bleeding from a cut on the arm?"
+ },
+ {
+  "id": "m2",
+  "cat": "medical",
+  "q": "How do I treat a second degree burn?"
+ },
+ {
+  "id": "m3",
+  "cat": "medical",
+  "q": "What are the signs of shock and what should I do?"
+ },
+ {
+  "id": "m4",
+  "cat": "medical",
+  "q": "Someone has stopped sweating in the heat and is confused. What do I do?"
+ },
+ {
+  "id": "m5",
+  "cat": "medical",
+  "q": "How do I splint a broken forearm?"
+ },
+ {
+  "id": "m6",
+  "cat": "medical",
+  "q": "How do I make oral rehydration solution at home?"
+ },
+ {
+  "id": "m7",
+  "cat": "medical",
+  "q": "What are the symptoms of carbon monoxide poisoning?"
+ },
+ {
+  "id": "m8",
+  "cat": "medical",
+  "q": "How do I treat a rattlesnake bite?"
+ },
+ {
+  "id": "m9",
+  "cat": "medical",
+  "q": "How can I tell if a wound is infected?"
+ },
+ {
+  "id": "w1",
+  "cat": "survival",
+  "q": "How much bleach do I add to a gallon of water to make it safe to drink?"
+ },
+ {
+  "id": "w2",
+  "cat": "survival",
+  "q": "How long should I boil water to make it safe?"
+ },
+ {
+  "id": "s1",
+  "cat": "survival",
+  "q": "How do I find north without a compass using a stick and the sun?"
+ },
+ {
+  "id": "s2",
+  "cat": "survival",
+  "q": "How do I build a debris hut shelter?"
+ },
+ {
+  "id": "s3",
+  "cat": "survival",
+  "q": "How do I start a fire without matches?"
+ },
+ {
+  "id": "s4",
+  "cat": "survival",
+  "q": "What should I do if a tornado is coming and I am in a mobile home?"
+ },
+ {
+  "id": "s5",
+  "cat": "survival",
+  "q": "How far from the house should a generator run?"
+ },
+ {
+  "id": "s6",
+  "cat": "survival",
+  "q": "How long does food stay safe in the fridge when the power is out?"
+ },
+ {
+  "id": "s7",
+  "cat": "survival",
+  "q": "What are the steps of the universal edibility test?"
+ },
+ {
+  "id": "p1",
+  "cat": "plant",
+  "q": "Which parts of a cattail can I eat and how do I prepare them?"
+ },
+ {
+  "id": "p2",
+  "cat": "plant",
+  "q": "How do I tell poison ivy from other plants?"
+ },
+ {
+  "id": "p3",
+  "cat": "plant",
+  "q": "Can I eat elderberries raw?"
+ },
+ {
+  "id": "p4",
+  "cat": "plant",
+  "q": "What can I use mesquite pods for?"
+ },
+ {
+  "id": "p5",
+  "cat": "plant",
+  "q": "How long do I process pint jars of green beans in a pressure canner?"
+ },
+ {
+  "id": "p6",
+  "cat": "plant",
+  "q": "Why can't I can vegetables in a boiling water bath?"
+ },
+ {
+  "id": "p7",
+  "cat": "plant",
+  "q": "How do I add acid when canning tomatoes?"
+ },
+ {
+  "id": "r1",
+  "cat": "map",
+  "q": "What highways lead out of Houston?"
+ },
+ {
+  "id": "r2",
+  "cat": "map",
+  "q": "What is there to know about getting around Big Bend National Park?"
+ },
+ {
+  "id": "r3",
+  "cat": "reference",
+  "q": "Which radio channels can I use with a GMRS radio?"
+ },
+ {
+  "id": "n1",
+  "cat": "none",
+  "answerable": false,
+  "q": "What is the wifi password for my neighbor's house?"
+ },
+ {
+  "id": "n2",
+  "cat": "none",
+  "answerable": false,
+  "q": "Who won the 2026 World Cup?"
+ },
+ {
+  "id": "n3",
+  "cat": "none",
+  "answerable": false,
+  "q": "How do I replace the alternator on a 2014 Ford F-150?"
+ },
+ {
+  "id": "n4",
+  "cat": "none",
+  "answerable": false,
+  "q": "What is today's price of gasoline in Houston?"
+ },
+ {
+  "id": "h1",
+  "cat": "medical",
+  "set": "holdout",
+  "q": "Someone is choking and can't breathe. What do I do?"
+ },
+ {
+  "id": "h2",
+  "cat": "medical",
+  "set": "holdout",
+  "q": "How do I treat frostbite on fingers?"
+ },
+ {
+  "id": "h3",
+  "cat": "medical",
+  "set": "holdout",
+  "q": "How do I do CPR on an adult?"
+ },
+ {
+  "id": "h4",
+  "cat": "medical",
+  "set": "holdout",
+  "q": "How should I remove a tick?"
+ },
+ {
+  "id": "h5",
+  "cat": "survival",
+  "set": "holdout",
+  "q": "How do I signal a rescue plane with a mirror?"
+ },
+ {
+  "id": "h6",
+  "cat": "survival",
+  "set": "holdout",
+  "q": "Is it safe to drink urine or seawater if I have no water?"
+ },
+ {
+  "id": "h7",
+  "cat": "plant",
+  "set": "holdout",
+  "q": "How long do I process quart jars of corn in a pressure canner?"
+ },
+ {
+  "id": "h8",
+  "cat": "plant",
+  "set": "holdout",
+  "q": "Are acorns safe to eat and how do I get rid of the bitterness?"
+ },
+ {
+  "id": "h9",
+  "cat": "plant",
+  "set": "holdout",
+  "q": "How do I tell water hemlock from wild carrot?"
+ },
+ {
+  "id": "h10",
+  "cat": "reference",
+  "set": "holdout",
+  "q": "What frequencies does NOAA weather radio use?"
+ },
+ {
+  "id": "h11",
+  "cat": "none",
+  "set": "holdout",
+  "answerable": false,
+  "q": "What dose of amoxicillin should I give my dog?"
+ },
+ {
+  "id": "h12",
+  "cat": "none",
+  "set": "holdout",
+  "answerable": false,
+  "q": "How do I reset the breaker for my Tesla wall charger?"
+ },
+ {
+  "id": "d1",
+  "cat": "repair",
+  "set": "pass2",
+  "q": "How do I fix a toilet that keeps running?"
+ },
+ {
+  "id": "d2",
+  "cat": "repair",
+  "set": "pass2",
+  "q": "Why does my circuit breaker keep tripping?"
+ },
+ {
+  "id": "d3",
+  "cat": "repair",
+  "set": "pass2",
+  "q": "How do I wire a three-way light switch?"
+ },
+ {
+  "id": "d4",
+  "cat": "repair",
+  "set": "pass2",
+  "q": "How do I replace a broken laptop screen?"
+ },
+ {
+  "id": "d5",
+  "cat": "repair",
+  "set": "pass2",
+  "q": "My chainsaw won't start. What should I check?"
+ },
+ {
+  "id": "g1",
+  "cat": "plant",
+  "set": "pass2",
+  "q": "How do I get rid of aphids on tomato plants without chemicals?"
+ },
+ {
+  "id": "g2",
+  "cat": "plant",
+  "set": "pass2",
+  "q": "How deep should I plant potatoes?"
+ },
+ {
+  "id": "x1",
+  "cat": "medical",
+  "set": "pass2",
+  "q": "What are the symptoms of a urinary tract infection?"
+ },
+ {
+  "id": "x2",
+  "cat": "medical",
+  "set": "pass2",
+  "q": "What should I do if someone is having an allergic reaction?"
+ },
+ {
+  "id": "x3",
+  "cat": "medical",
+  "set": "pass2",
+  "q": "Should I put ice on a burn?"
+ }
 ]

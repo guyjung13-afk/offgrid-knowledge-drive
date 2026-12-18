@@ -107,10 +107,7 @@ class Station:
                 t = time.time()
                 while time.time() - t < 20 and not ("kiwix" in self.ready or "kiwix" not in self.kids):
                     time.sleep(0.25)
-                try:  # read the search index once, so library searches stay fast while the model loads
-                    with open(ROOT / "index/library.sqlite", "rb") as f:
-                        while f.read(1 << 22) and not self.stopping: pass
-                except OSError: pass
+                self.index.keyword("first aid"); self.index.keyword("first aid", 5, "fts_man")   # touch the index once before the model's big read
                 if not self.stopping: self.start_chat()
                 self.chat_waiting = False
                 t = time.time()

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
 from retrieval import VB, pack
 ROOT = Path(__file__).resolve().parent.parent; STAGING = ROOT / "staging"; LIB = STAGING / "library"; OUT = STAGING / "index"
 DB = OUT / "library.sqlite"; FULL = OUT / "full.sqlite"; CHUNK = 1000; MANUAL_ID = 10_000_000
-SKIP = re.compile(r"^(references|external links|see also|further reading|notes|bibliography|footnotes|sources|citations)$", re.I)
+SKIP = re.compile(r"^(references|external links|see also|further reading|notes|bibliography|footnotes|sources|citations|learn more|clinical trials|journal articles.*|patient handouts|related health topics|find an expert|statistics and research|start here|diagnosis and tests|prevention and risk factors|tools|parts|comments.*|\d+ comments?)$", re.I)
 VOID = {"br","img","hr","input","meta","link","wbr","source","col","area","base","embed","track"}
 
 class Page(HTMLParser):
@@ -150,7 +150,7 @@ REGION = re.compile(r"> (Texas|Oklahoma|New Mexico|Arkansas|Louisiana|Chihuahua|
 def pick(cat, rows):
     """rows: [(id, ord, section, body)]. Returns (ids to keep, ids to embed). Full articles stay readable and searchable in kiwix."""
     if cat.startswith("se-"):          # question, then the top of the answers
-        return [r[0] for r in rows if r[1] < 4], [r[0] for r in rows if r[1] < 2]
+        return [r[0] for r in rows if r[1] < 4], [r[0] for r in rows if r[1] < 1]
     rule = next((z["index"] for z in zim_sources() if z["id"] == cat and "index" in z), None)
     if rule:                           # packs that say in their source entry how much of each page to keep and embed
         return [r[0] for r in rows if r[1] < rule["keep"]], [r[0] for r in rows if r[1] < rule["embed"]]
@@ -210,10 +210,12 @@ def build_vectors(port=8473, batch=64, lanes=4):
     exe = STAGING / "tools/ollama-0.40.23/lib/ollama/llama-server.exe"; env = None
     import os; env = dict(os.environ, GGML_BACKEND_PATH=str(exe.parent / "vulkan/ggml-vulkan.dll")) if "--gpu" in sys.argv else None
     srv = subprocess.Popen([exe, "-m", STAGING / "models/bge-small-en-v1.5-f16.gguf", "--embeddings", "--host", "127.0.0.1", "--port", str(port), "--offline", "--no-webui",
-                            "-c", str(512 * 16), "-np", "16", "-b", "4096", "-ub", "4096", *(["-ngl", "99"] if env else ["-t", "8"])], stdout=open(ROOT / "embed.log", "wb"), stderr=subprocess.STDOUT, env=env)
+                            "-c", str(512 * 8), "-np", "8", "-b", "2048", "-ub", "2048", *(["-ngl", "99"] if env else ["-t", "8"])], stdout=open(ROOT / "embed.log", "wb"), stderr=subprocess.STDOUT, env=env)
     def call(block):
         marks = ",".join("?" * len(block)); con = sqlite3.connect(DB)
-        rows = dict((r[0], f"{r[1]} {r[2]}\n{r[3]}"[:1150]) for r in con.execute(f"SELECT rowid,title,section,body FROM fts_man WHERE rowid IN ({marks}) UNION ALL SELECT rowid,title,section,body FROM fts_enc WHERE rowid IN ({marks})", block * 2)); con.close()
+        q = lambda t: f"SELECT f.rowid,f.title,f.section,f.body,d.category FROM {t} f JOIN chunks c ON c.id=f.rowid JOIN docs d ON d.id=c.doc WHERE f.rowid IN ({marks})"
+        # Q&A packs: the question's title and opening are what a search should match, and short texts embed four times faster
+        rows = dict((r[0], f"{r[1]} {r[2]}\n{r[3]}"[:400 if r[4].startswith("se-") else 1150]) for r in con.execute(q("fts_man") + " UNION ALL " + q("fts_enc"), block * 2)); con.close()
         for size in (1150, 700, 350):  # dense text can exceed the model's 512 tokens, so shorten and retry
             c = http.client.HTTPConnection("127.0.0.1", port, timeout=300)
             c.request("POST", "/v1/embeddings", json.dumps({"input": [rows[i][:size] for i in block]}), {"Content-Type": "application/json"}); r = c.getresponse(); d = json.loads(r.read()); c.close()

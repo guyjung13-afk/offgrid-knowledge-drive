@@ -103,8 +103,9 @@ class Index:
         while len(text) < chars:
             r = self.db().execute("SELECT id, page FROM chunks WHERE id=? AND doc=?", (i + 1, p["doc"])).fetchone()
             n = self.rows([r[0]]).get(r[0]) if r else None
-            if not n or re.sub(r" \(part .*", "", n["section"]) != re.sub(r" \(part .*", "", p["section"]) or r[0] in taken: break  # same section only
-            i = r[0]; taken.add(i); text += "\n" + n["text"]
+            qa = "stackexchange" in p["source"]   # on a Q&A page the answers follow the question in their own section
+            if not n or (not qa and re.sub(r" \(part .*", "", n["section"]) != re.sub(r" \(part .*", "", p["section"])) or r[0] in taken: break  # same section only
+            i = r[0]; taken.add(i); text += "\n" + (f"[{n['section']}]\n" if n["section"] != p["section"] else "") + n["text"]
         return text[:max(chars, len(p["text"]))]
 
     def search(self, q, vec=None, final=5, per_doc=2, chars=0, rerank=None):

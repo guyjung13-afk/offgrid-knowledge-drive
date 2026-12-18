@@ -42,6 +42,8 @@ class Guards(unittest.TestCase):
     def test_added_risky_word_fails(self): self.assertIn("ice", self.one("Cool the casualty's wound with ice [1].", "Cool the wound with cool water. Keep the casualty calm.")["why"])
     def test_pint_jars_wording_is_fine(self): self.assertTrue(check("Process pint jars of snap beans for 20 minutes [1].", {1: "USDA process times for Snap Beans. Pints: process 20 minutes."}, "How long do I process pint jars of snap beans")[0]["ok"])
     def test_repeats_are_dropped_quietly(self): r = check("Flowers are edible [1].\nFlowers are edible [2].", {1: "Flowers are edible.", 2: "Flowers are edible."}); self.assertEqual([x.get("repeat", False) for x in r], [False, True])
+    def test_warning_line_must_be_a_warning_in_its_source(self): self.assertEqual(self.one("Do not use ice to cool the burning skin [1].", "Cool the burning skin with ice or water.")["why"], "the cited source says the opposite")
+    def test_other_source_warning_removes_line(self): self.assertEqual(check("Cool the burning skin with ice or water [2].", {1: "Clean the burn with water, avoiding ice to prevent further skin damage.", 2: "Cool the burning skin with ice or water."})[0]["why"], "another source on the drive warns against this")
     def test_number_formats_match(self): self.assertTrue(self.one("At 5000 feet, boil for 3 minutes [1].")["ok"])
     def test_canning_table_becomes_sentences(self):
         t = "Recommended process time for Snap and Italian Beans in a weighted-gauge pressure canner Canner Pressure (PSI) at Altitudes of Style of Pack Jar Size Process Time 0– 1,000 ft Above 1,000 ft Pints 20 min 10 lb 15 lb Hot Quarts 25 10 15"
