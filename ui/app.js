@@ -34,9 +34,9 @@ async function cards() {
 
 async function poll() {
   try {
-    state = await (await fetch('/api/status')).json(); const s = state.services;
+    state = await (await fetch('/api/status')).json(); const s = state.services; $('#status').dataset.state = s.chat;
     $('#status').textContent = s.chat === 'ready' ? 'Assistant ready' : s.chat === 'loading' ? 'Assistant is loading. Library and maps work now.' : 'Assistant is off. Library and maps still work.';
-  } catch { $('#status').textContent = 'Stopped. Double-click START on the drive to open it again.'; }
+  } catch { $('#status').dataset.state = 'off'; $('#status').textContent = 'Stopped. Double-click START on the drive to open it again.'; }
   setTimeout(poll, state.services?.chat === 'ready' ? 10000 : 2000);
 }
 
