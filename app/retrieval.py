@@ -124,7 +124,7 @@ class Index:
 
     def browse(self, q, n=40):
         """Library search: keyword only, one hit per document. Works with every model stopped."""
-        ids = self.keyword(q, 25, "fts_man") + self.keyword(q, 200); rows = self.rows(list(dict.fromkeys(ids))); seen, out = set(), []
+        ids = self.keyword(q, 25, "fts_man") + self.keyword(q, 80); rows = self.rows(list(dict.fromkeys(ids))); seen, out = set(), []
         for i in ids:
             p = rows.get(i)
             if p and p["doc"] not in seen:

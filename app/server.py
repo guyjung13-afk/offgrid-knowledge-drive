@@ -2,7 +2,7 @@
 
 Binds to 127.0.0.1 only. Writes nothing to the laptop except logs and a state file in %TEMP%/offgrid-drive.
 """
-import http.client, json, mimetypes, os, re, socket, sys, threading, time, urllib.parse, urllib.request, webbrowser
+import http.client, json, secrets, mimetypes, os, re, socket, sys, threading, time, urllib.parse, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -17,6 +17,7 @@ CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 PORT = CFG["ports"]
 TMP = Path(os.environ.get("TEMP", ".")) / "offgrid-drive"
 MARK = "offgrid-knowledge-drive"
+KEY = secrets.token_urlsafe(24)   # per run: other web pages in the browser can't use the model servers
 for ext, t in {".mjs": "text/javascript", ".js": "text/javascript", ".pbf": "application/x-protobuf", ".pmtiles": "application/octet-stream", ".svg": "image/svg+xml", ".json": "application/json"}.items():
     mimetypes.add_type(t, ext)
 
@@ -55,7 +56,7 @@ class Station:
         exe = ROOT / "bin/llama/llama-server.exe"
         env = dict(os.environ, GGML_BACKEND_PATH=str(exe.parent / "vulkan/ggml-vulkan.dll")) if gpu else {k: v for k, v in os.environ.items() if k != "GGML_BACKEND_PATH"}
         self.kids[name] = self.job.spawn([exe, "-m", ROOT / model, "--host", "127.0.0.1", "--port", PORT[name], "--offline",
-                                          "--no-webui", *extra], TMP / f"{name}.log", cwd=exe.parent, env=env)
+                                          "--no-webui", "--api-key", KEY, *extra], TMP / f"{name}.log", cwd=exe.parent, env=env)
 
     def start_chat(self, gpu=None):
         """Use the graphics chip if the config allows it. If that engine ever exits by itself, restart on the processor."""
@@ -97,18 +98,31 @@ class Station:
             except OSError as e: self.ready["kiwix_error"] = str(e)
         try:
             self.llama("embed", CFG["embed_model"], "--embeddings", "-c", 512, "-ub", 512, "-t", 2, "-np", 1); self.watch("embed")
-            self.start_chat()
+            self.chat_waiting = True
+            def chat_later():
+                """The model is the biggest read from a slow stick. Let the library and maps open first, then load it."""
+                t = time.time()
+                while time.time() - t < 20 and not ("kiwix" in self.ready or "kiwix" not in self.kids):
+                    time.sleep(0.25)
+                try:  # read the search index once, so library searches stay fast while the model loads
+                    with open(ROOT / "index/library.sqlite", "rb") as f:
+                        while f.read(1 << 22) and not self.stopping: pass
+                except OSError: pass
+                if not self.stopping: self.start_chat()
+                self.chat_waiting = False
+            threading.Thread(target=chat_later, daemon=True).start()
         except OSError as e: self.ready["chat_error"] = str(e)
 
     def status(self):
         st = {n: ("ready" if n in self.ready else "loading" if p.poll() is None else "failed") for n, p in list(self.kids.items())}
+        if getattr(self, "chat_waiting", False): st["chat"] = "loading"
         for n in ("chat", "embed", "kiwix"): st.setdefault(n, "failed" if f"{n}_error" in self.ready else "stopped")
         return {"app": MARK, "services": st, "engine": self.engine, "seconds": self.ready, "uptime": round(time.time() - self.t0, 1), "kiwix": base(PORT["kiwix"])}
 
     def embed(self, q):
         if "embed" not in self.ready: return None
         body = json.dumps({"input": "Represent this sentence for searching relevant passages: " + q}).encode()
-        r = urllib.request.Request(base(PORT["embed"]) + "/v1/embeddings", body, {"Content-Type": "application/json"})
+        r = urllib.request.Request(base(PORT["embed"]) + "/v1/embeddings", body, {"Content-Type": "application/json", "Authorization": "Bearer " + KEY})
         try:
             with urllib.request.urlopen(r, timeout=20) as f: return json.load(f)["data"][0]["embedding"]
         except (OSError, KeyError): return None
@@ -118,7 +132,7 @@ class Station:
         body = json.dumps({"messages": messages, "stream": stream, "temperature": 0, "max_tokens": max_tokens, "cache_prompt": True, "chat_template_kwargs": {"enable_thinking": False}})
         c = http.client.HTTPConnection("127.0.0.1", PORT["chat"], timeout=900)
         try:
-            c.request("POST", "/v1/chat/completions", body, {"Content-Type": "application/json"}); r = c.getresponse()
+            c.request("POST", "/v1/chat/completions", body, {"Content-Type": "application/json", "Authorization": "Bearer " + KEY}); r = c.getresponse()
             if r.status != 200: raise OSError(r.read(300))
             if not stream: d = json.load(r); yield d["choices"][0]["message"]["content"] or "", d.get("timings", {}); return
             for line in r:

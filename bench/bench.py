@@ -32,7 +32,7 @@ def read_speed(paths):
     s = time.time() - t; return dict(seconds=round(s, 1), mb_per_s=round(total / 1e6 / s, 1), gb=round(total / 1e9, 2))
 
 def chat(body):
-    r = urllib.request.Request(S.base(S.PORT["chat"]) + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
+    r = urllib.request.Request(S.base(S.PORT["chat"]) + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + S.KEY})
     with urllib.request.urlopen(r, timeout=1800) as f: return json.load(f)
 
 def station(mid, threads=None):
