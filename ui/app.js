@@ -73,6 +73,11 @@ async function ask(q) {
       note.textContent = !d.grounded ? 'No source on this drive answers that. The closest pages found are listed below.' : 'Every line below was matched to the source it cites. Open the source to confirm before you act.' + (d.removed ? ` ${d.removed} line${d.removed > 1 ? 's were' : ' was'} left out because the source didn't back ${d.removed > 1 ? 'them' : 'it'} up, so check the source for the full steps.` : '');
       const quotes = d.lines.filter(l => l.ok && l.quote);
       if (d.grounded) out.prepend(readButton(() => d.text));
+      const send = (verdict, msg) => fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, verdict, answer: d.text, cited: d.cited, sources: sources.map(s => `${s.title} ${s.page || s.section || ''}`) }) })
+        .then(r => r.json()).then(r => fb.replaceChildren(r.saved ? msg : 'Could not save that note.')).catch(() => fb.replaceChildren('Could not save that note.'));
+      const fb = el('p', { className: 'fine' }, 'Was this useful? ', el('button', { type: 'button', textContent: 'Yes', onclick: () => send('good', 'Thanks, noted.') }), ' ',
+        el('button', { type: 'button', textContent: 'No, wrong or missing', onclick: () => send('bad', 'Noted. This question goes on the list to fix.') }));
+      out.append(fb);
       if (quotes.length) out.append(el('details', {}, el('summary', { textContent: 'Show the source wording' }), ...quotes.map(l => el('blockquote', { textContent: `[${l.quote_source}] ${l.quote}` }))));
       [...$('#sources').children].forEach((li, i) => li.classList.toggle('unused', !d.cited.includes(i + 1)));
     },

@@ -218,6 +218,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local(): return self.send(403, {"error": "local only"})
         try: n = min(int(self.headers.get("Content-Length") or 0), 20000); body = json.loads(self.rfile.read(n) or b"{}")
         except ValueError: return self.send(400, {"error": "bad request"})
+        if self.path == "/api/feedback":   # kept on the drive, so the search rules can be improved from real use
+            rec = {k: str(body.get(k, ""))[:2000] for k in ("q", "answer", "verdict", "note")} | {"cited": body.get("cited", [])[:6], "sources": [str(x)[:200] for x in body.get("sources", [])[:6]], "time": time.strftime("%Y-%m-%d %H:%M")}
+            try:
+                with open(ROOT / "index/feedback.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(rec) + "\n")
+                return self.send(200, {"saved": True})
+            except OSError: return self.send(200, {"saved": False})
         if self.path == "/api/stop": self.send(200, {"stopping": True}); self.done.set(); return
         if self.path == "/api/model/stop": self.st.stop_chat(); return self.send(200, self.st.status())
         if self.path == "/api/model/start":
