@@ -5,7 +5,14 @@ Tests 4 and 10 also need a person looking at the map; this script checks what a 
 """
 import ctypes, json, os, shutil, socket, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
-DRIVE = Path(sys.argv[1] if len(sys.argv) > 1 else "E:\\"); ROOT = Path(__file__).resolve().parent.parent
+def find_drive():
+    """The drive given on the command line if it's there, else any letter that holds the station."""
+    want = [sys.argv[1]] if len(sys.argv) > 1 else []
+    for d in want + [f"{c}:\\" for c in "DEFGHIJKLMNOPQRSTUVWXYZ"]:
+        if (Path(d) / "bin/app/server.py").is_file() and (Path(d) / "bin/python/python.exe").is_file(): return Path(d)
+    print("\n  The knowledge drive isn't connected, or Windows can't read it.\n  Plug the Lexar stick straight into the laptop, wait for it to show up in File Explorer, then run this again.\n")
+    sys.exit(2)
+DRIVE = find_drive(); ROOT = Path(__file__).resolve().parent.parent
 UI = "http://127.0.0.1:8460"; log, results = [], []
 def say(*a): line = " ".join(str(x) for x in a); print(line, flush=True); log.append(line)
 def result(n, name, ok, detail): results.append((n, name, ok, detail)); say(f"TEST {n} {'PASS' if ok else 'FAIL'}: {name}. {detail}")
@@ -25,12 +32,17 @@ def offline():
         except OSError: pass
     return True
 def ours():
-    out = subprocess.run(["tasklist", "/fo", "csv", "/nh"], capture_output=True, text=True).stdout
-    return [l.split(",")[0].strip('"') for l in out.splitlines() if any(n in l.lower() for n in ("llama-server", "kiwix-serve", "pythonw"))]
+    """Only this drive's programs. Other software on the laptop also uses pythonw, so match on the station's own ports and file names."""
+    ps = "Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'llama-server.exe','kiwix-serve.exe' -or ($_.Name -like 'python*' -and $_.CommandLine -like '*bin\\app\\server.py*') } | ForEach-Object { $_.Name + ' ' + $_.ProcessId }"
+    return subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True).stdout.split("\n")[:-1]
+def stop():
+    """Ask the station to stop. Never fails the run: a stopped or missing station is fine."""
+    try: subprocess.run([str(DRIVE / "bin/python/python.exe"), "-B", str(DRIVE / "bin/app/stop.py")], cwd=DRIVE, timeout=120, capture_output=True)
+    except (OSError, subprocess.TimeoutExpired) as e: say(f"Stop step: {e}")
 
 say(f"# Acceptance run {time.strftime('%Y-%m-%d %H:%M')} from {DRIVE}"); say(f"Airplane mode / no internet: {offline()}")
 say(f"Running elevated (admin): {bool(ctypes.windll.shell32.IsUserAnAdmin())}")
-if ours(): say("Station was already running; stopping it first."); subprocess.run([str(DRIVE / "bin/python/python.exe"), "-B", str(DRIVE / "bin/app/stop.py")], cwd=DRIVE)
+if ours(): say("Station was already running; stopping it first."); stop()
 before = set(ours())
 # 1: cold start
 t0 = time.time(); subprocess.Popen(["cmd", "/c", str(DRIVE / "START.bat")], cwd=DRIVE, creationflags=0x08000000)
