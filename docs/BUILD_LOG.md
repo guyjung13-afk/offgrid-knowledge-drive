@@ -69,3 +69,14 @@ Twelve questions were added after these changes were written, so they test the c
 11 of 11 automated checks passed (`bench/results/acceptance-20261218-1154.md`), with internet still connected. Not yet done: a run in airplane mode after a restart, which is the real test of whether Windows lets the unsigned kiwix-serve start offline.
 Fixed along the way: the first run failed test 1 because the model and the library read the stick at the same time (library 91 s). The model now loads after the library is up and the search index has been read once.
 Known content issue: the 1992 and 2002 Army survival manuals say to cool burns "with ice or water". Current first-aid advice is water, not ice. The assistant reports what its source says, so this needs a content decision.
+
+## Second pass (2026-12-18)
+- Emergency tab: 13 cards copied word for word from the manuals (`build/cards.py`), with page links. Read-aloud uses Windows' own offline voices.
+- Voice input: Qwen3-ASR 1.7B (Apache 2.0) on the signed engine. Voxtral Mini 3B was tried first and dropped: with this engine's chat template it answered spoken questions instead of writing them down.
+- Reranker: bge-reranker-v2-m3 (Apache 2.0) re-orders the top 24 passages before the model sees them.
+- Library: Stack Exchange DIY, Electrical Engineering and Gardening (CC BY-SA). Two personal-use packs are on the drive and listed in its own MANIFEST, but kept out of this repo by the owner's choice.
+- First aid prefers ATP 4-02.11 (2026) over the 1992 and 2002 manuals, which still say to cool burns with ice.
+- Answer check now also drops a line when any source on the drive warns against it, or when a "do not" line has no matching warning in its source.
+- Feedback: "Was this useful?" notes are saved on the drive; `bench/feedback.py` turns the misses into test questions.
+- Acceptance from the stick: 11 of 11 (`bench/results/acceptance-20261218-1842.md`), internet connected. The airplane-mode run after a restart is still to be done by the owner.
+- Known weak answers: allergic reaction (picked a transfusion-reaction page), laptop screen (repair-guide filler), second-degree burn (most lines removed by the check).
