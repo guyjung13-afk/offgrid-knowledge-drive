@@ -56,7 +56,8 @@ def build(model):
         link(STAGING / "index" / n, DIST / "index" / n)
     cfg = json.loads((ROOT / "app/config.json").read_text()); cfg["chat_model"] = [m["dest"] for m in models if m["id"] not in extra][0]
     (DIST / "bin/app/config.json").write_text(json.dumps(cfg, indent=1))
-    for f in (ROOT / "drive").iterdir(): shutil.copy2(f, DIST / f.name)
+    for f in (ROOT / "drive").iterdir():   # Windows line endings always: cmd.exe can lose its place in a batch file without them
+        (DIST / f.name).write_bytes(f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     rows = [(x["title"] if "title" in x else x["dest"].split("/")[-1], x["publisher"], x["source"], x["license"], x["size"], x["sha256"], x.get("fetched") or day(STAGING / x["dest"]), x["dest"]) for x in items + [t for t in tools.values() if t["id"] != "go-pmtiles"]]
     m = json.loads((ROOT / "build/sources-maps.json").read_text())
     rows += [(x["title"], "OpenStreetMap contributors, Protomaps", x["source"], "ODbL 1.0. Credit: (c) OpenStreetMap contributors", (STAGING / x["dest"]).stat().st_size, sha256(STAGING / x["dest"]), day(STAGING / x["dest"]), x["dest"]) for x in m]
@@ -70,16 +71,35 @@ def build(model):
 
 def day(p): return datetime.date.fromtimestamp(p.stat().st_mtime).isoformat()
 
+DROPS = []
+def steady(fn, target, tries=6):
+    """Run fn; if the drive drops out mid-read or mid-write, wait for it to come back and try again. Every drop is counted."""
+    import time
+    for n in range(tries):
+        try: return fn()
+        except OSError as e:
+            DROPS.append(time.strftime("%H:%M:%S")); print(f"  drive dropped out at {DROPS[-1]} ({e.__class__.__name__} {e.errno}); waiting for it to return", flush=True)
+            t = time.time()
+            def back():
+                try: return (Path(target) / "bin").is_dir()
+                except OSError: return False
+            while time.time() - t < 180 and not back(): time.sleep(3)
+            time.sleep(5)
+    raise SystemExit(f"the drive dropped out {tries} times on one file: it is not reliable in this port")
+
 def copy(to, skip=()):
     to = Path(to); files = [p for p in DIST.rglob("*") if p.is_file() and p.relative_to(DIST).parts[0] not in skip]
     need = sum(p.stat().st_size for p in files if not (to / p.relative_to(DIST)).exists())
     if shutil.disk_usage(to).free - need < 6 * 10**9: sys.exit("not enough room: would leave under 6 GB free")
+    want = {p: sha256(p) for p in files}                      # hash the build once
+    def put(p, d):
+        d.parent.mkdir(parents=True, exist_ok=True); part = d.with_name(d.name + ".part"); shutil.copyfile(p, part); os.replace(part, d)
     for p in sorted(files, key=lambda p: p.stat().st_size):
         d = to / p.relative_to(DIST)
-        if d.exists() and d.stat().st_size == p.stat().st_size and sha256(d) == sha256(p): continue
-        d.parent.mkdir(parents=True, exist_ok=True); part = d.with_name(d.name + ".part"); shutil.copyfile(p, part); os.replace(part, d); print("copied", d, flush=True)
-    bad = [str(p) for p in files if sha256(to / p.relative_to(DIST)) != sha256(p)]
-    print("verified", len(files) - len(bad), "of", len(files)); sys.exit("\n".join(bad) if bad else 0)
+        if steady(lambda: d.exists() and d.stat().st_size == p.stat().st_size and sha256(d) == want[p], to): continue
+        steady(lambda: put(p, d), to); print("copied", d, flush=True)
+    bad = [str(p) for p in files if steady(lambda: sha256(to / p.relative_to(DIST)), to) != want[p]]
+    print("verified", len(files) - len(bad), "of", len(files), "| drive dropouts during this run:", len(DROPS), DROPS); sys.exit("\n".join(bad) if bad else 0)
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--model"); a.add_argument("--to"); a.add_argument("--skip", default="", help="comma-separated top-level names to leave for later"); a.add_argument("--draft", action="store_true", help="allow a build without vectors, for testing"); a = a.parse_args()

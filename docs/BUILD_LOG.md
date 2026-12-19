@@ -80,3 +80,9 @@ Known content issue: the 1992 and 2002 Army survival manuals say to cool burns "
 - Feedback: "Was this useful?" notes are saved on the drive; `bench/feedback.py` turns the misses into test questions.
 - Acceptance from the stick: 11 of 11 (`bench/results/acceptance-20261218-1842.md`), internet connected. The airplane-mode run after a restart is still to be done by the owner.
 - Known weak answers: allergic reaction (picked a transfusion-reaction page), laptop screen (repair-guide filler), second-degree burn (most lines removed by the check).
+
+## Sweep (2026-12-18, evening)
+- The flash drive used for testing disconnected by itself five times under reading load, at full and at gentle speed, and came back as an empty generic device. Treated as failing hardware. The copy step now waits out dropouts and counts them.
+- Faults found and fixed: official manuals were being crowded out of search results by the much larger Q&A packs (manuals now come first when they cover the question); engines that stopped were not restarted (a supervisor now restarts them); launcher files had Unix line endings; a malformed feedback note dropped the connection; the acceptance script crashed when the drive was missing.
+- After the fixes: 33 unit tests pass, 11 of 11 acceptance checks pass against the build folder, and a 26-question re-run answered every safety question from an official manual.
+- Still open: manuals can take the top slots on home-repair questions where they add nothing; the airplane-mode run after a restart.

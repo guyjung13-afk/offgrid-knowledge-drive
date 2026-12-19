@@ -122,6 +122,10 @@ class Index:
         if rerank:   # a reranker model reads the top 24 against the question; ties keep the fused order
             top = order[:24]; got = rerank(top)
             if got: order = [top[i] for i in sorted(range(len(top)), key=lambda i: -got.get(i, -99))] + order[24:]
+        order = [p for p in order if not p["path"].startswith("questions/tagged")]      # forum index pages are not answers
+        # Official manuals come first. Forum threads are far more numerous and would otherwise crowd them out on safety questions.
+        official = [p for p in sorted(rows.values(), key=lambda p: -p["score"]) if p["kind"] == "pdf" and coverage(q, f"{p['title']} {p['section']} {p['text']}") >= 0.5][:3]
+        order = official + [p for p in order if all(p is not o for o in official)]
         out, count, taken = [], {}, set()
         for p in order:
             if p["id"] in taken or count.get(p["doc"], 0) >= per_doc: continue

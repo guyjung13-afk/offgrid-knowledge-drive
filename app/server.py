@@ -53,11 +53,13 @@ class Station:
         TMP.mkdir(exist_ok=True)
         self.job, self.kids, self.t0 = Job(), {}, time.time()
         self.ready, self.stopping, self.engine = {}, False, None
+        self.specs, self.restarts, self.was_ready = {}, {}, set()
         self.index = Index(ROOT / "index", base(PORT["kiwix"]))
 
     def llama(self, name, model, *extra, gpu=False):
         exe = ROOT / "bin/llama/llama-server.exe"
         env = dict(os.environ, GGML_BACKEND_PATH=str(exe.parent / "vulkan/ggml-vulkan.dll")) if gpu else {k: v for k, v in os.environ.items() if k != "GGML_BACKEND_PATH"}
+        self.specs[name] = (model, extra, gpu)
         self.kids[name] = self.job.spawn([exe, "-m", ROOT / model, "--host", "127.0.0.1", "--port", PORT[name], "--offline",
                                           "--no-webui", "--api-key", KEY, *extra], TMP / f"{name}.log", cwd=exe.parent, env=env)
 
@@ -66,11 +68,7 @@ class Station:
         gpu = CFG.get("use_graphics_chip", False) and (ROOT / "bin/llama/vulkan/ggml-vulkan.dll").exists() if gpu is None else gpu
         self.ready.pop("chat", None); self.engine = "graphics chip" if gpu else "processor"
         self.llama("chat", CFG["chat_model"], "-c", CFG["context"], "-t", CFG["threads"], "-np", 1, "--reasoning-budget", 0, *(["-ngl", 99] if gpu else []), gpu=gpu)
-        self.watch("chat"); kid = self.kids["chat"]
-        def guard():
-            kid.wait()
-            if gpu and not self.stopping and self.kids.get("chat") is kid: self.start_chat(gpu=False)
-        threading.Thread(target=guard, daemon=True).start()
+        self.watch("chat")
 
     def stop_chat(self):
         p = self.kids.pop("chat", None); self.ready.pop("chat", None)
@@ -82,9 +80,38 @@ class Station:
             t = time.time()
             while kid.poll() is None and self.kids.get(name) is kid:
                 if up(PORT[name], path):
-                    self.ready[name] = round(time.time() - t, 1); return
+                    self.ready[name] = round(time.time() - t, 1); self.was_ready.add(name); return
                 time.sleep(0.5)
         threading.Thread(target=run, daemon=True).start()
+
+    def start_kiwix(self):
+        zims = sorted((ROOT / "library/zim").glob("*.zim")); exe = ROOT / "bin/kiwix/kiwix-serve.exe"
+        if zims:
+            self.kids["kiwix"] = self.job.spawn([exe, "-i", "127.0.0.1", "-p", PORT["kiwix"], "-b", *zims], TMP / "kiwix.log", cwd=exe.parent)
+            self.watch("kiwix", "/")
+
+    def supervise(self):
+        """Bring back any engine that stops by itself, for example when the drive drops out for a moment.
+        An engine that had been working restarts the same way; a chat model that never got going on the graphics chip falls back to the processor."""
+        while not self.stopping:
+            time.sleep(3)
+            for name, kid in list(self.kids.items()):
+                if kid.poll() is None or self.kids.get(name) is not kid: continue
+                self.ready.pop(name, None)
+                if not (ROOT / "bin/llama/llama-server.exe").exists() or self.restarts.get(name, 0) >= 5: continue   # drive away: wait for it
+                self.restarts[name] = self.restarts.get(name, 0) + 1; time.sleep(2)
+                try:
+                    if name == "chat": self.start_chat(gpu=self.specs[name][2] if name in self.was_ready else False)
+                    elif name == "kiwix": self.start_kiwix()
+                    else: model, extra, gpu = self.specs[name]; self.llama(name, model, *extra, gpu=gpu); self.watch(name)
+                except OSError: pass
+
+    def late_engines(self, gpu):
+        """The reranker and the voice model load after the chat model, so they never slow its start."""
+        if not self.stopping and (ROOT / CFG.get("rerank_model", "-")).is_file():
+            self.llama("rerank", CFG["rerank_model"], "--reranking", "-c", 8192, "-ub", 8192, "-b", 8192, "-np", 1, "-t", 2, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("rerank")
+        if not self.stopping and (ROOT / CFG.get("voice_model", "-")).is_file():
+            self.llama("voice", CFG["voice_model"], "--mmproj", ROOT / CFG["voice_mmproj"], "-c", 4096, "-np", 1, "-t", 4, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("voice")
 
     def start(self):
         def vectors():
@@ -92,13 +119,9 @@ class Station:
             try: self.index.load_vectors(); self.ready["vectors"] = round(time.time() - t, 1)
             except OSError: pass
         threading.Thread(target=vectors, daemon=True).start()
-        zims = sorted((ROOT / "library/zim").glob("*.zim"))
-        if zims:
-            try:
-                exe = ROOT / "bin/kiwix/kiwix-serve.exe"
-                self.kids["kiwix"] = self.job.spawn([exe, "-i", "127.0.0.1", "-p", PORT["kiwix"], "-b", *zims], TMP / "kiwix.log", cwd=exe.parent)
-                self.watch("kiwix", "/")
-            except OSError as e: self.ready["kiwix_error"] = str(e)
+        try: self.start_kiwix()
+        except OSError as e: self.ready["kiwix_error"] = str(e)
+        threading.Thread(target=self.supervise, daemon=True).start()
         try:
             self.llama("embed", CFG["embed_model"], "--embeddings", "-c", 512, "-ub", 512, "-t", 2, "-np", 1); self.watch("embed")
             self.chat_waiting = True
@@ -107,16 +130,17 @@ class Station:
                 t = time.time()
                 while time.time() - t < 20 and not ("kiwix" in self.ready or "kiwix" not in self.kids):
                     time.sleep(0.25)
-                self.index.keyword("first aid"); self.index.keyword("first aid", 5, "fts_man")   # touch the index once before the model's big read
-                if not self.stopping: self.start_chat()
-                self.chat_waiting = False
+                try: self.index.keyword("first aid"); self.index.keyword("first aid", 5, "fts_man")   # touch the index once before the model's big read
+                except Exception: pass
+                try:
+                    if not self.stopping: self.start_chat()
+                except OSError as e: self.ready["chat_error"] = str(e)
+                finally: self.chat_waiting = False
                 t = time.time()
                 while not self.stopping and "chat" not in self.ready and time.time() - t < 600: time.sleep(1)
                 gpu = self.engine == "graphics chip"
-                if not self.stopping and (ROOT / CFG.get("rerank_model", "-")).exists():
-                    self.llama("rerank", CFG["rerank_model"], "--reranking", "-c", 8192, "-ub", 8192, "-b", 8192, "-np", 1, "-t", 2, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("rerank")
-                if not self.stopping and (ROOT / CFG.get("voice_model", "-")).exists():
-                    self.llama("voice", CFG["voice_model"], "--mmproj", ROOT / CFG["voice_mmproj"], "-c", 4096, "-np", 1, "-t", 4, *(["-ngl", 99] if gpu else []), gpu=gpu); self.watch("voice")
+                try: self.late_engines(gpu)
+                except OSError: pass
             threading.Thread(target=chat_later, daemon=True).start()
         except OSError as e: self.ready["chat_error"] = str(e)
 
@@ -210,6 +234,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
 
+    def handle_one_request(self):
+        try: super().handle_one_request()
+        except (ConnectionError, TimeoutError): self.close_connection = True
+        except Exception as e:                      # a bug in one request must not take the page down or hang the browser
+            try: self.send(500, {"error": "something went wrong on the drive; try again"})
+            except Exception: pass
+            self.close_connection = True
+            try:
+                with open(TMP / "errors.log", "a", encoding="utf-8") as f: f.write(f"{time.strftime('%H:%M:%S')} {self.path} {type(e).__name__}: {e}\n")
+            except OSError: pass
+
     def do_GET(self):
         if not self.local(): return self.send(403, {"error": "local only"})
         u = urllib.parse.urlsplit(self.path); path = urllib.parse.unquote(u.path); q = urllib.parse.parse_qs(u.query).get("q", [""])[0][:500]
@@ -243,10 +278,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local(): return self.send(403, {"error": "local only"})
         try: n = min(int(self.headers.get("Content-Length") or 0), 8_000_000 if self.path == "/api/transcribe" else 20000); body = json.loads(self.rfile.read(n) or b"{}")
         except ValueError: return self.send(400, {"error": "bad request"})
+        lst = lambda v: v if isinstance(v, list) else []
+        if not isinstance(body, dict): return self.send(400, {"error": "bad request"})
         if self.path == "/api/transcribe":
             return self.send(200, {"text": self.st.transcribe(str(body.get("wav", "")))})
         if self.path == "/api/feedback":   # kept on the drive, so the search rules can be improved from real use
-            rec = {k: str(body.get(k, ""))[:2000] for k in ("q", "answer", "verdict", "note")} | {"cited": body.get("cited", [])[:6], "sources": [str(x)[:200] for x in body.get("sources", [])[:6]], "time": time.strftime("%Y-%m-%d %H:%M")}
+            rec = {k: str(body.get(k, ""))[:2000] for k in ("q", "answer", "verdict", "note")} | {"cited": [c for c in lst(body.get("cited")) if isinstance(c, int)][:6], "sources": [str(x)[:200] for x in lst(body.get("sources"))[:6]], "time": time.strftime("%Y-%m-%d %H:%M")}
             try:
                 with open(ROOT / "index/feedback.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(rec) + "\n")
                 return self.send(200, {"saved": True})

@@ -71,5 +71,36 @@ class Search(unittest.TestCase):
         db = sqlite3.connect(self.i.path / "library.sqlite"); db.executescript("INSERT INTO chunks VALUES(3,2,1,NULL); INSERT INTO fts_enc(rowid,title,section,body) VALUES(3,'Cattail','Uses','Boil them first');"); db.commit(); db.close()
         self.i.db().close(); del self.i._l.db; p = self.i.search("edible roots", chars=500)[0][0]; self.assertIn("Boil them first", p["context"])
     def test_empty(self): self.assertEqual(self.i.search("???")[0], [])
+    def test_official_manual_stays_first_even_if_reranker_prefers_a_forum_post(self):
+        ps, _ = self.i.search("pressure wound roots edible", rerank=lambda c: {i: (5 if p["kind"] == "zim" else 0) for i, p in enumerate(c)})
+        self.assertEqual(ps[0]["kind"], "pdf")
 
 if __name__ == "__main__": unittest.main()
+
+
+class Http(unittest.TestCase):
+    """The request handler against odd input, with no models running."""
+    @classmethod
+    def setUpClass(cls):
+        import threading, tempfile, json as j
+        cls.t = tempfile.TemporaryDirectory(); root = Path(cls.t.name); (root / "index").mkdir(); (root / "ui").mkdir(); (root / "ui/index.html").write_text("hi")
+        (root / "index/cards.json").write_text("[]"); server.ROOT = root; server.TMP = root
+        class St:
+            index = None
+            def status(self): return {"app": server.MARK}
+            def transcribe(self, w): return None
+        server.Handler.st = St(); server.Handler.done = threading.Event()
+        cls.srv = server.Server(("127.0.0.1", 0), server.Handler); cls.port = cls.srv.server_address[1]; server.PORT = dict(server.PORT, ui=cls.port)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+    @classmethod
+    def tearDownClass(cls): cls.srv.shutdown(); cls.srv.server_close(); cls.t.cleanup()
+    def call(self, path, body=None, raw=None):
+        import urllib.request, urllib.error, json as j
+        data = raw if raw is not None else (j.dumps(body).encode() if body is not None else None)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data, {"Content-Type": "application/json"}), timeout=10) as f: return f.status
+        except urllib.error.HTTPError as e: return e.code
+    def test_odd_feedback_is_saved_not_fatal(self): self.assertEqual(self.call("/api/feedback", {"cited": "zz", "sources": 5, "q": ["x"]}), 200)
+    def test_non_object_body(self): self.assertEqual(self.call("/api/feedback", [1, 2]), 400); self.assertEqual(self.call("/api/ask", raw=b"{broken"), 400)
+    def test_internal_error_answers_500(self): self.assertEqual(self.call("/api/search?q=x"), 500)   # no index in this test: must answer, not hang up
+    def test_files_stay_inside_their_folder(self): self.assertEqual(self.call("/ui/../index/cards.json"), 404); self.assertEqual(self.call("/ui/index.html"), 200)
